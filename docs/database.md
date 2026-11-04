@@ -1,0 +1,118 @@
+# Accesslyn database — Day 2
+
+Supabase project: `accesslyn` (`ocpyayypewetbrsydqxi`), Frankfurt.
+PostgreSQL authentication is provided by Supabase Auth. PostGIS lives in
+`extensions`. Never commit passwords, service-role keys, or signed photo URLs.
+
+## Reproducing the database
+
+Run each migration once, in order, in a Supabase SQL Editor session as `postgres`:
+
+1. `database/migrations/001_enable_postgis.sql`
+2. `database/migrations/002_create_core_tables.sql`
+3. `database/migrations/003_auth_and_security.sql`
+4. `database/migrations/004_private_report_storage.sql`
+5. `database/migrations/005_safe_table_defaults.sql`
+
+Migrations 002–005 use transactions. Do not rerun successfully applied files.
+Do not drop tables to resolve a migration error. Inspect the error first.
+The dashboard SQL snippets are a convenience; repository migrations are the
+reproducible source. SQL Editor execution does not populate Supabase CLI migration
+history automatically.
+
+## Tables and relationships
+
+| Table | Relationship and purpose |
+|---|---|
+| profiles | One per `auth.users` account; name and `user` / `admin` role |
+| facilities | Medical facilities with generated PostGIS geography |
+| accessibility_features | Unique feature type per facility |
+| accessibility_reports | Facility reports linked to their submitting profile |
+| report_images | Private Storage paths linked to reports |
+| ai_verifications | At most one AI verification per report |
+| accessibility_ratings | At most one calculated rating per facility |
+| audit_logs | Trusted records of facility/report status changes |
+
+All eight tables have RLS. Nine named lookup indexes include a GiST geography
+index. Primary keys and unique constraints create additional indexes.
+Missing scores remain NULL. This setup does not implement an AI model, ontology
+thresholds, or a scoring formula; those belong to later project work.
+
+## Authentication and roles
+
+The `on_auth_user_created` trigger creates a profile after registration.
+`full_name` is copied from user metadata, but `role` always starts as `user`.
+Existing accounts are backfilled without overwriting profiles.
+Users may update only their own `full_name`. They cannot write their role.
+Administrator checks use a security-definer function in the unexposed `private`
+schema with a fixed empty search path and explicitly restricted execution.
+
+No permanent administrator account was selected or promoted during Day 2.
+After the intended administrator has registered, a trusted operator can run the
+following in the SQL Editor, replacing the UUID with the intended account ID:
+
+```sql
+UPDATE public.profiles SET role = 'admin' WHERE id = '<registered-user-uuid>'::uuid;
+```
+
+Never expose an unrestricted role-changing function to clients. A client-supplied
+role or metadata field is not trusted. Privileged credentials stay on the server.
+
+## Access matrix
+
+| Data / operation | Visitor | Signed-in user | Administrator |
+|---|---|---|---|
+| Verified facilities, features, ratings | Read | Read | Read / manage |
+| Pending facilities and related data | None | None | Read / manage |
+| Profiles | None | Read own; edit own name | Read profiles; edit own name |
+| Reports | None | Submit pending report for verified facility; read own | Read / review |
+| Photo references | None | Read own; add/remove while report pending | Read for review |
+| AI results | None | Read own | Read for review |
+| Audit records | None | None | Read |
+
+AI results, audit records, and role assignments are written only through trusted
+operations. Status changes automatically write an audit record. The service-role
+backend can bypass RLS and must validate requests itself.
+
+## Private photos
+
+Bucket: `report-images`, private, maximum 10 MiB per image, JPEG / PNG / WebP.
+Object path: `<user UUID>/<report UUID>/<filename>`.
+The report must exist and belong to the uploading user. Upload/removal is allowed
+only while the report is pending. Owners and administrators may read images;
+anonymous access is denied. No update policy is provided, so evidence cannot be
+overwritten through an upsert. Use the Storage API for object operations; never
+insert/delete rows in `storage.objects` directly.
+
+An authenticated client with read permission may use Supabase Storage's
+`createSignedUrl(path, 60)` for a short-lived URL. Anyone possessing an unexpired
+signed URL can use it, so do not publish or log those URLs. File content validation
+and the eventual mobile upload/view flow are later application work.
+
+## Verification
+
+Run `database/tests/day2_security.sql` as `postgres`. It creates temporary Auth
+and application fixtures inside a transaction, impersonates anonymous, owner,
+second-user and administrator roles, and rolls everything back. It fails with an
+exception if an assertion fails. Successful output is one `PASS` row.
+
+Coverage: profile creation; ignoring a metadata admin claim; own-profile update;
+role-escalation denial; anonymous visibility/write restrictions; report submission;
+report impersonation and self-verification denial; cross-user report/photo privacy;
+administrator review; audit attribution; locked reviewed evidence; private bucket
+limits; presence of Storage policies; generated PostGIS geography.
+
+These are database integration tests, including the authorization helper used by
+Storage policies. They do not perform an HTTP photo upload/download or a real
+email signup. Those flows require the later application and real login sessions.
+All test users and reports are rolled back; no verified real-world accessibility
+claims or invented medical facilities are retained.
+
+References: [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security),
+[Storage access control](https://supabase.com/docs/guides/storage/security/access-control),
+[Private buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals).
+
+New public tables automatically receive RLS through an event trigger. Default
+client table grants are revoked for tables created by `postgres`, so future
+migrations must explicitly grant intended operations. The test suite verifies
+this using a probe table that is rolled back.

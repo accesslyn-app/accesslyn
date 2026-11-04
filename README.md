@@ -57,6 +57,11 @@ submit infrastructure reports, and view accessibility ratings.
 
 Day 1: Initial project setup.
 
+Day 2: Supabase/PostGIS database, core tables, authentication profiles,
+access policies, private report-image Storage and database security tests.
+See [database documentation](docs/database.md) and the
+[Day 2 checklist](docs/day2-checklist.md).
+
 ## Team
 
 Two Computer Science students.
