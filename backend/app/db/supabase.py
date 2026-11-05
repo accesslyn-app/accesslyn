@@ -39,19 +39,29 @@ class Supabase:
         self.client = client
         self.settings = settings
 
-    async def _get(self, path: str, token: str, **params: str) -> httpx.Response:
+    async def request(
+        self, method: str, path: str, token: str, *, headers=None, **options
+    ) -> httpx.Response:
         url = self.settings.supabase_url
         key = self.settings.supabase_publishable_key
         if not url or url.scheme != "https" or not key:
             raise unavailable()
         try:
-            response = await self.client.get(
+            return await self.client.request(
+                method,
                 f"{str(url).rstrip('/')}{path}",
-                headers={"apikey": key, "Authorization": f"Bearer {token}"},
-                params=params,
+                headers={
+                    "apikey": key,
+                    "Authorization": f"Bearer {token}",
+                    **(headers or {}),
+                },
+                **options,
             )
         except httpx.RequestError:
             raise unavailable() from None
+
+    async def _get(self, path: str, token: str, **params: str) -> httpx.Response:
+        response = await self.request("GET", path, token, params=params)
         if response.status_code in (401, 403):
             if path == "/auth/v1/user" or response.status_code == 401:
                 raise invalid_credentials()

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
 type Result<T> =
@@ -36,5 +36,6 @@ export function useBackendRequest<T>(load: (signal: AbortSignal) => Promise<T>) 
   const result: Result<T> = finished && finished.token === token && finished.attempt === attempt && finished.load === load
     ? finished.result
     : { kind: "loading" };
-  return { result, retry: () => setAttempt((value) => value + 1) };
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
+  return { result, retry };
 }

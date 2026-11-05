@@ -32,6 +32,7 @@ jest.mock("@/contexts/AuthContext", () => ({
 }));
 jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
 jest.mock("@/components/map/AccesslynMap", () => ({ AccesslynMap: () => null }));
+jest.mock("@/services/reportService", () => ({ reportPageSize: 20, loadMyReports: async () => ({ data: [] }) }));
 jest.mock("@/services/facilityService", () => ({ facilityPageSize: 25, loadFacilityPage: async () => [] }));
 jest.mock("@/services/mapService", () => ({ loadMapMarkers: async () => [] }));
 jest.mock("@/services/backendService", () => ({
@@ -60,6 +61,8 @@ const routes = {
   "(admin)/manage-facilities": ManageFacilities,
   "(admin)/admin-profile": AdminProfile,
   "facilities/[id]": () => <Text>Protected facility details</Text>,
+  "facilities/[id]/report": () => <Text>Protected report form</Text>,
+  "reports/[id]": () => <Text>Protected report details</Text>,
   "auth/callback": Login,
   "update-password": Login,
 };

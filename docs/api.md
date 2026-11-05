@@ -13,6 +13,11 @@ The default local base address is `http://localhost:8000`.
 | `GET /api/v1/facilities/geojson` | Signed in | `{"type":"FeatureCollection","features":[...]}` |
 | `GET /api/v1/facilities/{id}` | Signed in | Published facility details |
 | `GET /api/v1/facilities/{id}/accessibility-features` | Signed in | Recorded features and public measurements |
+| `POST /api/v1/facilities/{id}/reports` | Signed in | Create pending accessibility report |
+| `GET /api/v1/reports/me` | Signed in | Own report history |
+| `GET /api/v1/reports/{id}` | Owner or authorized reviewer | Private report details |
+| `PUT /api/v1/reports/{id}/images/{slot}` | Pending report owner | Attach a private photo |
+| `GET /api/v1/reports/{id}/images` | Owner or authorized reviewer | Short-lived photo links |
 | `GET /docs`, `GET /openapi.json` | Development when enabled | Interactive API and schema |
 
 Send a current Supabase access token as `Authorization: Bearer <access_token>`
@@ -32,3 +37,5 @@ Health endpoints check the API process and do not require Supabase. Successful
 protected responses include `Cache-Control: no-store`.
 
 See [the facilities API](facilities-api.md) for filtering, radius and bounding-box searches, and GeoJSON.
+
+See the [reporting guide](reporting.md) for request fields, private photos, and retry behavior.

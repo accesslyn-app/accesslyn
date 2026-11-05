@@ -80,6 +80,9 @@ GeoJSON. See the [facility API](docs/facilities-api.md) and [data sources](docs/
 
 Day 8: Facility directory and details with read-only accessibility information.
 
+Day 9: Accessibility reports, private photo attachments, and report history.
+See the [reporting guide](docs/reporting.md).
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

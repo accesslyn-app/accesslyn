@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.facilities import router as facilities_router
+from app.api.reports import router as reports_router
 from app.api.routes import router
 from app.core.config import Settings, get_settings
 from app.db.supabase import Supabase
@@ -31,8 +32,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
-        allow_methods=["GET"],
-        allow_headers=["Authorization"],
+        allow_methods=["GET", "POST", "PUT"],
+        allow_headers=["Authorization", "Content-Type"],
         expose_headers=["X-Result-Count", "X-Limit", "X-Offset"],
     )
 
@@ -42,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(router)
     app.include_router(facilities_router)
+    app.include_router(reports_router)
     return app
 
 

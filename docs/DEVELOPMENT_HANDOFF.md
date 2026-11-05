@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–8
+## Days 1–9
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -26,7 +26,19 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 5 | FastAPI health, identity, profile, and admin API; authenticated Expo requests | [PR #3](https://github.com/accesslyn-app/accesslyn/pull/3), merged to `main` as `a8766dd` |
 | 6 | Interactive Yerevan maps on web and Android with starter demo pins | [PR #4](https://github.com/accesslyn-app/accesslyn/pull/4), merged to `main` as `9ba1c48` |
 | 7 | Real PostGIS pins, radius and viewport searches, GeoJSON, and five sourced facility records | [PR #5](https://github.com/accesslyn-app/accesslyn/pull/5), merged to `main` as `f46534e` |
-| 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [GitHub PR status and merge commit](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday8%2Ffacility-details) |
+| 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [PR #6](https://github.com/accesslyn-app/accesslyn/pull/6), merged as `d4a7a09` |
+| 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [GitHub PR status and merge commit](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday9%2Faccessibility-reports) |
+
+## Day 9 verification
+
+- Passed 44 backend tests and 37 app tests, Ruff, TypeScript, Expo lint, and web
+  and Android bundle exports.
+- Verified the report form, required observation validation, and private empty
+  history on the signed-in web preview. Day 8 owner acceptance passed.
+- Applied migration 007 and reran the live database checks. The bucket is
+  private and its limit is 5 MiB. Automated upload checks used mock Storage.
+- Owner submission, live photo upload, and Android picker checks are pending.
+  [Day 9 reporting and acceptance guide](reporting.md)
 
 ## Day 8 verification
 
@@ -37,23 +49,25 @@ the caller's role. Existing row-level security (RLS) protects records.
 - Passed live Day 2, Day 7, and Day 8 database checks. Test fixtures rolled back.
 - Existing facilities have sourced location records. Accessibility measurements
   were exercised with synthetic fixtures only.
-- Owner Day 8 acceptance, Android device checks, and native email callbacks are
-  tracked separately. The owner previously confirmed the Day 5 profile and Day 7 map.
+- The owner confirmed Day 8 worked. Android device checks and native email
+  callbacks are tracked separately. The owner previously confirmed the Day 5 profile and Day 7 map.
 
 ## Database and API
 
 The eight tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–006 applied. Day 8 adds no migration. Public facility discovery
+migrations 001–007 applied. Day 8 added no migration. Day 9 added nullable report
+availability and a private photo size limit. Public facility discovery
 uses published locations and preserves existing RLS. [Database guide](database.md)
 
 The API exposes health, signed-in identity and profile, admin status, facility
-list and GeoJSON, facility detail, and facility accessibility features.
+list and GeoJSON, facility detail, accessibility features, and report submission,
+history, details, and private photos.
 Development documentation is available at `/docs` when enabled. [API inventory](api.md)
 
 Community routes include `/home`, `/map`, `/facilities`, `/facilities/[id]`,
-`/reports`, and `/profile`. Admin routes include `/dashboard`,
+`/facilities/[id]/report`, `/reports`, `/reports/[id]`, and `/profile`. Admin routes include `/dashboard`,
 `/review-reports`, `/manage-facilities`, and `/admin-profile`. Sign-in,
 registration, recovery, and email callbacks use their separate routes.
 
@@ -77,7 +91,7 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 9 starts accessibility reporting. It depends on signed-in accounts, stable
-facility IDs, and the Day 2 report policies. Confirm Day 9's scope in Project
-before adding report submission or images. The [Day 7 handoff](handoffs/day-07.md)
-includes the starter facility import and map references.
+Day 10 can build on pending reports and private evidence for the administrator
+review workflow. Confirm Day 10's scope in Project before adding review
+or publication actions. The [Day 7 handoff](handoffs/day-07.md) covers the
+starter facility import.

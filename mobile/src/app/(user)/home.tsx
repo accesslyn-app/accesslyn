@@ -20,7 +20,7 @@ export default function Home() {
         </View>
       </AppCard>
       <AppCard title="Contribute to the community">
-        <Text style={styles.body}>See where you’ll track reports about accessibility at medical facilities.</Text>
+        <Text style={styles.body}>Share an accessibility observation from a facility page and track its review status in My Reports.</Text>
         <View style={styles.row}>
           <WorkspaceLink href="/(user)/reports" label="Go to My Reports" />
         </View>

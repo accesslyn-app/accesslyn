@@ -6,6 +6,7 @@ import { authenticatedGet } from "@/services/apiClient";
 const id = "94cc7100-65f3-5635-923d-07fdde6923f1";
 const get = jest.mocked(authenticatedGet);
 
+jest.mock("@/components/layout/WorkspaceLinks", () => ({ WorkspaceLink: () => null }));
 jest.mock("expo-router", () => ({
   useLocalSearchParams: () => ({ id: "94cc7100-65f3-5635-923d-07fdde6923f1" }),
 }));
