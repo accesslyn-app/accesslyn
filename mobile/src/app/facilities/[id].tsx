@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
+import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
 import { markerCategories } from "@/constants/map";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
@@ -89,6 +90,9 @@ function Details({ id }: { id: string }) {
             {!!facility.description && <Text style={styles.body}>{facility.description}</Text>}
             <Text style={styles.body}>Map coordinates: {facility.latitude.toFixed(5)}, {facility.longitude.toFixed(5)}</Text>
           </AppCard>
+          <View style={styles.row}>
+            <WorkspaceLink href={{ pathname: "/facilities/[id]/report", params: { id } }} label="Report accessibility" />
+          </View>
           <Accessibility id={id} />
         </>
       )}

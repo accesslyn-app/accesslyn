@@ -1,6 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 
-type ApiProblem = "configuration" | "unauthorized" | "forbidden" | "not_found" | "unavailable";
+type ApiProblem = "configuration" | "unauthorized" | "forbidden" | "not_found" | "invalid" | "conflict" | "unavailable";
 
 export class ApiError extends Error {
   constructor(public readonly problem: ApiProblem, message: string) {
@@ -9,7 +9,13 @@ export class ApiError extends Error {
   }
 }
 
-export async function authenticatedGet<T>(path: string, signal: AbortSignal): Promise<T> {
+export function authenticatedGet<T>(path: string, signal: AbortSignal) {
+  return authenticatedRequest<T>(path, signal);
+}
+
+export async function authenticatedRequest<T>(
+  path: string, signal: AbortSignal, options: { method?: "POST" | "PUT"; body?: string | ArrayBuffer; contentType?: string } = {},
+): Promise<T> {
   let apiUrl: URL;
   try {
     apiUrl = new URL(process.env.EXPO_PUBLIC_API_URL?.trim() ?? "");
@@ -34,7 +40,13 @@ export async function authenticatedGet<T>(path: string, signal: AbortSignal): Pr
     }
 
     const response = await fetch(`${apiUrl.origin}${path}`, {
-      headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}` },
+      method: options.method,
+      body: options.body,
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${data.session.access_token}`,
+        ...(options.contentType ? { "Content-Type": options.contentType } : {}),
+      },
       signal: controller.signal,
       redirect: "error",
     });
@@ -47,6 +59,10 @@ export async function authenticatedGet<T>(path: string, signal: AbortSignal): Pr
     if (response.status === 404) {
       throw new ApiError("not_found", "This information could not be found.");
     }
+    if (response.status === 413) throw new ApiError("invalid", "Choose a photo of 5 MB or less.");
+    if (response.status === 415) throw new ApiError("invalid", "Choose a valid JPEG, PNG, or WebP photo.");
+    if (response.status === 422) throw new ApiError("invalid", "Check the observation and measurements.");
+    if (response.status === 409) throw new ApiError("conflict", "This submission or photo slot is already in use.");
     if (!response.ok) {
       throw new ApiError("unavailable", "The Accesslyn API could not load this information. Try again.");
     }

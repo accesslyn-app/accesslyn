@@ -116,3 +116,8 @@ New public tables automatically receive RLS through an event trigger. Default
 client table grants are revoked for tables created by `postgres`, so future
 migrations must explicitly grant intended operations. The test suite verifies
 this using a probe table that is rolled back.
+
+Day 9 migration `007_report_observation.sql` adds nullable `is_available` to
+accessibility reports and sets the private `report-images` bucket size limit
+to 5 MiB. The existing owner and reviewer policies remain in force.
+See the [reporting guide](reporting.md).

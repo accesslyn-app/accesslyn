@@ -92,7 +92,11 @@ DO $$ BEGIN
  IF (SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity) <> 8
  THEN RAISE EXCEPTION 'Expected 8 RLS-protected tables'; END IF;
  IF NOT EXISTS(SELECT 1 FROM storage.buckets WHERE id='report-images' AND NOT public
- AND file_size_limit=10485760 AND allowed_mime_types=ARRAY['image/jpeg','image/png','image/webp'])
+ AND file_size_limit = CASE WHEN EXISTS (
+     SELECT 1 FROM information_schema.columns
+     WHERE table_schema='public' AND table_name='accessibility_reports' AND column_name='is_available'
+ ) THEN 5242880 ELSE 10485760 END
+ AND allowed_mime_types=ARRAY['image/jpeg','image/png','image/webp'])
  THEN RAISE EXCEPTION 'Private bucket configuration failed'; END IF;
  IF (SELECT count(*) FROM pg_policies WHERE schemaname='storage' AND policyname IN
  ('report_photos_read','report_photos_upload','report_photos_remove')) <> 3
