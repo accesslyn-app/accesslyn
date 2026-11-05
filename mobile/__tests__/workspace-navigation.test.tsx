@@ -1,0 +1,84 @@
+import { beforeEach, expect, jest, test } from "@jest/globals";
+import { renderRouter } from "expo-router/testing-library";
+import { Text } from "react-native";
+import Root from "@/app/_layout";
+import Entry from "@/app/index";
+import UserLayout from "@/app/(user)/_layout";
+import AdminLayout from "@/app/(admin)/_layout";
+import Home from "@/app/(user)/home";
+import Map from "@/app/(user)/map";
+import Profile from "@/app/(user)/profile";
+import Dashboard from "@/app/(admin)/dashboard";
+import ReviewReports from "@/app/(admin)/review-reports";
+
+import AuthLayout from "@/app/(auth)/_layout";
+
+import Facilities from "@/app/(user)/facilities";
+
+import Reports from "@/app/(user)/reports";
+
+import ManageFacilities from "@/app/(admin)/manage-facilities";
+
+import AdminProfile from "@/app/(admin)/admin-profile";
+
+let mockRole: "user" | "admin" | undefined;
+jest.mock("@/contexts/AuthContext", () => ({
+  AuthProvider: ({ children }: { children: React.ReactNode }) => children,
+  useAuth: () => ({
+    loading: false,
+    session: mockRole ? { user: { email: "test@example.invalid" } } : null,
+    profile: mockRole ? { full_name: "Test Member", role: mockRole } : null,
+  }),
+}));
+jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
+
+function Login() {
+  return <Text>Sign in</Text>;
+}
+
+const routes = {
+  _layout: Root,
+  index: Entry,
+  "(auth)/_layout": AuthLayout,
+  "(auth)/login": Login,
+  "(user)/_layout": UserLayout,
+  "(user)/home": Home,
+  "(user)/map": Map,
+  "(user)/facilities": Facilities,
+  "(user)/reports": Reports,
+  "(user)/profile": Profile,
+  "(admin)/_layout": AdminLayout,
+  "(admin)/dashboard": Dashboard,
+  "(admin)/review-reports": ReviewReports,
+  "(admin)/manage-facilities": ManageFacilities,
+  "(admin)/admin-profile": AdminProfile,
+  "auth/callback": Login,
+  "update-password": Login,
+};
+
+beforeEach(() => { mockRole = undefined; });
+
+test("signed-out users cannot open community routes directly", async () => {
+  const app = await renderRouter(routes, { initialUrl: "/map" });
+  expect(await app.findByText("Sign in")).toBeTruthy();
+  expect(app.getPathname()).toBe("/login");
+});
+
+test("a community member cannot open an admin review route directly", async () => {
+  mockRole = "user";
+  const app = await renderRouter(routes, { initialUrl: "/review-reports" });
+  expect(await app.findByText("Hello, Test.")).toBeTruthy();
+  expect(app.getPathname()).toBe("/home");
+});
+
+test.each([
+  ["/dashboard", "Admin Overview"],
+  ["/review-reports", "The review queue is coming later"],
+  ["/manage-facilities", "Manage Facilities"],
+  ["/admin-profile", "Email: test@example.invalid"],
+])("an administrator can open %s directly", async (path, visibleText) => {
+  mockRole = "admin";
+  const app = await renderRouter(routes, { initialUrl: path });
+  expect(await app.findByText(visibleText)).toBeTruthy();
+  expect(app.getPathname()).toBe(path);
+});
