@@ -159,3 +159,27 @@ def test_upstream_failure_returns_safe_error(api):
     response = client.get("/api/v1/users/me", headers=headers)
     assert response.status_code == 503
     assert response.json() == {"detail": "Account service temporarily unavailable."}
+
+
+def test_map_markers_require_a_verified_caller(api):
+    client, calls, state, headers = api
+    assert client.get("/api/v1/map/markers").status_code == 401
+    assert not calls
+    state["auth_status"] = 403
+    assert client.get("/api/v1/map/markers", headers=headers).status_code == 401
+
+
+def test_map_returns_labeled_demo_markers_without_querying_the_database(api):
+    client, calls, _, headers = api
+    response = client.get("/api/v1/map/markers", headers=headers)
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["source"] == "demo"
+    assert payload["count"] == len(payload["data"]) == 3
+    assert len({marker["id"] for marker in payload["data"]}) == 3
+    for marker in payload["data"]:
+        assert marker["status"] == "demo"
+        assert marker["is_demo"] is True
+        assert 40 < marker["latitude"] < 41
+        assert 44 < marker["longitude"] < 45
+    assert [request.url.path for request in calls] == ["/auth/v1/user"]

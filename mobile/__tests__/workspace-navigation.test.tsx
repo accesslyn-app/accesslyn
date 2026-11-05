@@ -31,6 +31,8 @@ jest.mock("@/contexts/AuthContext", () => ({
   }),
 }));
 jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
+jest.mock("@/components/map/AccesslynMap", () => ({ AccesslynMap: () => null }));
+jest.mock("@/services/mapService", () => ({ loadMapMarkers: async () => [] }));
 jest.mock("@/services/backendService", () => ({
   getBackendProfile: async () => ({ full_name: "Test Member", role: mockRole }),
   getAdminStatus: async () => ({ authorized: true, role: "admin" }),
