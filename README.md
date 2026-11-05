@@ -78,6 +78,8 @@ See the [map setup and testing guide](docs/map.md).
 Day 7: Real Supabase/PostGIS facility markers, radius and viewport queries, and
 GeoJSON. See the [facility API](docs/facilities-api.md) and [data sources](docs/data-sources.md).
 
+Teammate handoffs are in [docs/handoffs](docs/handoffs).
+
 ## Team
 
 Two Computer Science students.
