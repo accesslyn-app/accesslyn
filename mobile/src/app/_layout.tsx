@@ -13,12 +13,16 @@ function Routes() {
       <Stack.Protected guard={!session && !loading}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && !!profile && !loading}>
+      {/* Keep incoming workspace URLs while auth loads. WorkspaceTabs shows only
+          the loading screen until these guards can evaluate the profile. */}
+      <Stack.Protected guard={loading || (!!session && !!profile)}>
         <Stack.Screen name="(user)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && !!profile && !loading}>
         <Stack.Screen name="update-password" />
       </Stack.Protected>
       <Stack.Protected
-        guard={!!session && !loading && canOpenAdmin(profile?.role)}
+        guard={loading || (!!session && canOpenAdmin(profile?.role))}
       >
         <Stack.Screen name="(admin)" />
       </Stack.Protected>

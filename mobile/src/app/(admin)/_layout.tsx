@@ -1,4 +1,5 @@
-import { Stack } from "expo-router";
+import { WorkspaceTabs } from "@/components/layout/WorkspaceTabs";
+
 export default function AdminLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <WorkspaceTabs admin />;
 }

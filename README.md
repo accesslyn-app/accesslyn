@@ -66,6 +66,9 @@ Day 3: Expo authentication with Supabase, email confirmation and recovery,
 session restoration, and protected community and administrator screens.
 See the [Day 3 setup and acceptance checklist](docs/day3-authentication.md).
 
+Day 4: Community and administrator navigation, account profiles, and screen
+layouts for upcoming features. See the [navigation guide](docs/navigation.md).
+
 ## Team
 
 Two Computer Science students.
