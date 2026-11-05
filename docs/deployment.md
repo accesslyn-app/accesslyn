@@ -1,0 +1,31 @@
+# Local web and Android setup
+
+1. Start FastAPI using the [backend instructions](../backend/README.md).
+2. Add `EXPO_PUBLIC_API_URL` to your ignored `mobile/.env`. Retain the two
+   existing Supabase settings.
+3. From `mobile`, start the preview with `npx expo start --web --port 8082`.
+   Restart Expo after changing the API URL.
+
+| Expo client | API URL |
+| --- | --- |
+| Desktop browser | `http://localhost:8000` |
+| Standard Android emulator | `http://10.0.2.2:8000` |
+| Physical Android phone | `http://<computer-lan-ip>:8000` |
+
+For a physical device, use a trusted private network, connect both devices to it,
+and run Uvicorn with `--host 0.0.0.0`. Local Android HTTP support depends on the
+build's network settings. Use HTTPS for production and avoid transmitting test
+access tokens over shared networks. CORS origins must match the browser origin
+exactly, including the port. Set `API_DOCS_ENABLED=false` for production.
+
+## Owner acceptance
+
+- Open `http://localhost:8000/health`. Expect `status: ok`.
+- Open `http://localhost:8082`, sign in, and select **Profile**. Verify that
+  your name and role load from FastAPI and your email matches your session.
+- Stop FastAPI, reopen Profile, and check the error. Restart the server and
+  tap **Retry profile**.
+- With an authorized test administrator, open **Admin Overview** and check the
+  API confirmation. Restore the test profile's original role after testing.
+- Repeat Profile on Android with its API URL. Earlier Android navigation and
+  native email callback checks are tracked in the Day 3 and Day 4 guides.
