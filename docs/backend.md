@@ -25,3 +25,6 @@ later milestones.
 
 References: [Supabase JWTs](https://supabase.com/docs/guides/auth/jwts) and
 [FastAPI CORS](https://fastapi.tiangolo.com/tutorial/cors/).
+
+Day 10 adds an admin role dependency and the [moderation API](moderation.md).
+The database owns the conditional decision and audit transaction.

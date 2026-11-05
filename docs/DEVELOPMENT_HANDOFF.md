@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–9
+## Days 1–10
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -28,6 +28,19 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 7 | Real PostGIS pins, radius and viewport searches, GeoJSON, and five sourced facility records | [PR #5](https://github.com/accesslyn-app/accesslyn/pull/5), merged to `main` as `f46534e` |
 | 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [PR #6](https://github.com/accesslyn-app/accesslyn/pull/6), merged as `d4a7a09` |
 | 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [PR #7](https://github.com/accesslyn-app/accesslyn/pull/7), merged as `b0f636d` |
+| 10 | Admin counts, report queue, private evidence, review decisions, and audit records | `day10/admin-review` targets `main`. [GitHub PR and merge status](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday10%2Fadmin-review) |
+
+## Day 10 verification
+
+- Passed 48 backend tests and 40 app tests, Ruff, TypeScript, Expo lint, and
+  web and Android bundle exports.
+- Applied migration 008. Live rollback fixtures verified both decisions,
+  repeat-decision conflicts, admin-only notes, and audit-failure rollback.
+  Day 2, 7, 8, and 9 database regression checks passed.
+- The web community session rejected a direct admin review URL and still
+  loaded facility pins. Admin decision and photo flows were exercised with
+  automated fixtures. Owner admin and Android acceptance are pending.
+  [Day 10 moderation and testing guide](moderation.md)
 
 ## Day 9 verification
 
@@ -57,18 +70,20 @@ the caller's role. Existing row-level security (RLS) protects records.
 The eight tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–007 applied. Day 8 added no migration. Day 9 added nullable report
-availability and a private photo size limit. Public facility discovery
+migrations 001–008 applied. Day 8 added no migration. Day 9 added nullable report
+availability and a private photo size limit. Day 10 adds database-backed
+moderation decisions and keeps review notes in admin-only audit entries. Public facility discovery
 uses published locations and preserves existing RLS. [Database guide](database.md)
 
 The API exposes health, signed-in identity and profile, admin status, facility
 list and GeoJSON, facility detail, accessibility features, and report submission,
-history, details, and private photos.
+history, details, and private photos. Day 10 adds admin counts, queue,
+review details, signed evidence, and a decision endpoint.
 Development documentation is available at `/docs` when enabled. [API inventory](api.md)
 
 Community routes include `/home`, `/map`, `/facilities`, `/facilities/[id]`,
 `/facilities/[id]/report`, `/reports`, `/reports/[id]`, and `/profile`. Admin routes include `/dashboard`,
-`/review-reports`, `/manage-facilities`, and `/admin-profile`. Sign-in,
+`/review-reports`, `/review-reports/[id]`, `/manage-facilities`, and `/admin-profile`. Sign-in,
 registration, recovery, and email callbacks use their separate routes.
 
 ## Local setup and security
@@ -91,7 +106,6 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 10 can build on pending reports and private evidence for the administrator
-review workflow. Confirm Day 10's scope in Project before adding review
-or publication actions. The [Day 7 handoff](handoffs/day-07.md) covers the
-starter facility import.
+Day 11 can build on audited report decisions for controlled publication and
+ontology groundwork. Confirm scope in Project before changing published features,
+ratings, or facility data.

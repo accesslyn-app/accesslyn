@@ -76,7 +76,13 @@ DO $$ BEGIN
  IF NOT private.can_access_report_image('d2000000-0000-4000-8000-000000000001/d2200000-0000-4000-8000-000000000001/entrance.jpg',false)
  THEN RAISE EXCEPTION 'Administrator photo review denied'; END IF;
 END $$;
-UPDATE public.accessibility_reports SET status='verified' WHERE id='d2200000-0000-4000-8000-000000000001';
+DO $$ BEGIN
+ IF to_regprocedure('public.decide_accessibility_report(uuid,text,text)') IS NOT NULL THEN
+  PERFORM public.decide_accessibility_report('d2200000-0000-4000-8000-000000000001','approve','Day 2 security fixture');
+ ELSE
+  UPDATE public.accessibility_reports SET status='verified' WHERE id='d2200000-0000-4000-8000-000000000001';
+ END IF;
+END $$;
 DO $$ BEGIN
  IF NOT EXISTS(SELECT 1 FROM public.audit_logs WHERE entity_id='d2200000-0000-4000-8000-000000000001'
  AND details->>'new_status'='verified' AND actor_id=auth.uid())

@@ -1,30 +1,32 @@
-import { Text, View } from "react-native";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
-import { useBackendRequest } from "@/hooks/useBackendRequest";
-import { getAdminStatus } from "@/services/backendService";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
+import { useBackendRequest } from "@/hooks/useBackendRequest";
+import { loadDashboard } from "@/services/moderationService";
 
 export default function Dashboard() {
-  const status = useBackendRequest(getAdminStatus);
+  const { result, retry } = useBackendRequest(loadDashboard);
+  useFocusEffect(useCallback(() => { retry(); }, [retry]));
+  const counts = result.kind === "success" ? result.data : null;
   return (
-    <AppScreen admin title="Admin Overview" description="Keep accessibility information useful, reliable, and grounded in the community.">
-      <AppCard title="Backend access">
-        {status.result.kind === "loading" && (
-          <Text accessibilityLiveRegion="polite" style={styles.body}>Checking administrator access…</Text>
-        )}
-        {status.result.kind === "success" && (
-          <Text style={styles.body}>Administrator access confirmed by the API.</Text>
-        )}
-        {status.result.kind === "error" && (
-          <>
-            <Notice text={status.result.message} error />
-            <Action label="Retry access check" secondary onPress={status.retry} />
-          </>
-        )}
+    <AppScreen admin title="Admin Overview" description="Track community submissions and review pending accessibility reports.">
+      <AppCard title="Moderation summary">
+        {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading moderation summary" />}
+        {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry summary" onPress={retry} /></>}
+        {counts && <View style={styles.row}>
+          {([
+            ["Total reports", counts.total_reports], ["Pending", counts.pending_reports],
+            ["Verified", counts.verified_reports], ["Rejected", counts.rejected_reports],
+            ["Facility records", counts.total_facilities],
+          ] as const).map(([label, value]) => (
+            <View key={label} style={styles.control}><Text style={styles.body}>{label}</Text><Text style={styles.link}>{value}</Text></View>
+          ))}
+        </View>}
       </AppCard>
       <AppCard title="Your review workspace">
-        <Text style={styles.body}>Open the spaces for community reports and facility management.</Text>
         <View style={styles.row}>
           <WorkspaceLink href="/(admin)/review-reports" label="Review reports" />
           <WorkspaceLink href="/(admin)/manage-facilities" label="Manage facilities" />

@@ -28,6 +28,7 @@ function Routes() {
         guard={loading || (!!session && canOpenAdmin(profile?.role))}
       >
         <Stack.Screen name="(admin)" />
+        <Stack.Screen name="review-reports/[id]" />
       </Stack.Protected>
     </Stack>
   );

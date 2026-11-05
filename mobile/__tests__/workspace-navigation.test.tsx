@@ -32,7 +32,13 @@ jest.mock("@/contexts/AuthContext", () => ({
 }));
 jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
 jest.mock("@/components/map/AccesslynMap", () => ({ AccesslynMap: () => null }));
-jest.mock("@/services/reportService", () => ({ reportPageSize: 20, loadMyReports: async () => ({ data: [] }) }));
+jest.mock("@/services/reportService", () => ({
+  reportPageSize: 20, loadMyReports: async () => ({ data: [] }),
+  reportStatuses: { pending: "Pending", verified: "Verified", rejected: "Rejected" },
+}));
+jest.mock("@/services/moderationService", () => ({
+  reviewPageSize: 20, loadDashboard: async () => ({}), loadReviewQueue: async () => ({ data: [] }),
+}));
 jest.mock("@/services/facilityService", () => ({ facilityPageSize: 25, loadFacilityPage: async () => [] }));
 jest.mock("@/services/mapService", () => ({ loadMapMarkers: async () => [] }));
 jest.mock("@/services/backendService", () => ({
@@ -63,6 +69,7 @@ const routes = {
   "facilities/[id]": () => <Text>Protected facility details</Text>,
   "facilities/[id]/report": () => <Text>Protected report form</Text>,
   "reports/[id]": () => <Text>Protected report details</Text>,
+  "review-reports/[id]": () => <Text>Protected moderation details</Text>,
   "auth/callback": Login,
   "update-password": Login,
 };
@@ -84,7 +91,7 @@ test("a community member cannot open an admin review route directly", async () =
 
 test.each([
   ["/dashboard", "Admin Overview"],
-  ["/review-reports", "The review queue is coming later"],
+  ["/review-reports", "No reports on this page"],
   ["/manage-facilities", "Manage Facilities"],
   ["/admin-profile", "Email: test@example.invalid"],
 ])("an administrator can open %s directly", async (path, visibleText) => {
@@ -98,4 +105,11 @@ test("signed-out users cannot open facility details directly", async () => {
   const app = await renderRouter(routes, { initialUrl: "/facilities/94cc7100-65f3-5635-923d-07fdde6923f1" });
   expect(await app.findByText("Sign in")).toBeTruthy();
   expect(app.getPathname()).toBe("/login");
+});
+
+test("a community member cannot open an admin report deep link", async () => {
+  mockRole = "user";
+  const app = await renderRouter(routes, { initialUrl: "/review-reports/94cc7100-65f3-5635-923d-07fdde6923f1" });
+  expect(await app.findByText("Hello, Test.")).toBeTruthy();
+  expect(app.getPathname()).toBe("/home");
 });

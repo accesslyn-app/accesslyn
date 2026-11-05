@@ -42,6 +42,57 @@ def report_api():
         assert request.headers["authorization"] == f"Bearer {token}"
         if path == "/auth/v1/user":
             return httpx.Response(200, json={"id": USER_ID})
+        if path == "/rest/v1/profiles":
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "id": USER_ID,
+                        "full_name": "Test reviewer",
+                        "role": state.get("role", "user"),
+                    }
+                ],
+            )
+        if path == "/rest/v1/rpc/moderation_summary":
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "total_reports": 1,
+                        "pending_reports": 1,
+                        "verified_reports": 0,
+                        "rejected_reports": 0,
+                        "total_facilities": 5,
+                    }
+                ],
+            )
+        if path == "/rest/v1/rpc/decide_accessibility_report":
+            body = json.loads(request.content)
+            if state["row"] is None or state["row"]["id"] != body["p_report_id"]:
+                return httpx.Response(404)
+            if state["row"]["status"] != "pending":
+                return httpx.Response(409)
+            status = "verified" if body["p_decision"] == "approve" else "rejected"
+            state["row"]["status"] = status
+            state["audit"] = {
+                "actor_id": USER_ID,
+                "created_at": "2026-11-05T12:30:00Z",
+                "details": {"review_note": body["p_review_note"]},
+            }
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "report_id": ID,
+                        "status": status,
+                        "reviewed_at": "2026-11-05T12:30:00Z",
+                    }
+                ],
+            )
+        if path == "/rest/v1/audit_logs":
+            return httpx.Response(
+                200, json=[state["audit"]] if state.get("audit") else []
+            )
         if path == "/rest/v1/facilities":
             return httpx.Response(
                 200,
@@ -70,6 +121,16 @@ def report_api():
                     "facilities": {"name": "Test Clinic"},
                 }
                 return httpx.Response(201, json=[state["row"]])
+            if request.url.params.get("status"):
+                assert request.url.params["order"] == "created_at.desc,id.desc"
+                if (
+                    not state["row"]
+                    or request.url.params["status"] != f"eq.{state['row']['status']}"
+                ):
+                    return httpx.Response(200, json=[])
+                return httpx.Response(
+                    200, json=[state["row"] | {"report_images": [{"count": 1}]}]
+                )
             if request.url.params.get("id") is None:
                 assert request.url.params["user_id"] == f"eq.{USER_ID}"
                 assert request.url.params["order"] == "created_at.desc,id.desc"
@@ -205,6 +266,91 @@ def test_photos_validate_and_resume_after_metadata_failure(report_api):
     state["metadata_failure"] = False
     assert client.put(url, headers=headers, content=png_bytes()).status_code == 201
     response = client.get(f"/api/v1/reports/{ID}/images", headers=headers)
+    assert response.status_code == 200
+    assert response.json()[0]["url"].startswith(
+        PROJECT + "/storage/v1/object/sign/report-images/"
+    )
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_normal_user_is_denied_all_moderation_endpoints(report_api):
+    client, calls, _, headers = report_api
+    for path in (
+        "/dashboard/summary",
+        "/reports",
+        f"/reports/{ID}",
+        f"/reports/{ID}/images",
+    ):
+        assert client.get(f"/api/v1/admin{path}", headers=headers).status_code == 403
+    assert (
+        client.post(
+            f"/api/v1/admin/reports/{ID}/decision",
+            headers=headers,
+            json={"decision": "approve", "review_note": "Forbidden"},
+        ).status_code
+        == 403
+    )
+    assert client.get("/api/v1/admin/reports").status_code == 401
+    assert all(
+        call.url.path in ("/auth/v1/user", "/rest/v1/profiles") for call in calls
+    )
+
+
+@pytest.mark.parametrize(
+    ("action", "status"), [("approve", "verified"), ("reject", "rejected")]
+)
+def test_admin_can_decide_once_and_owner_only_sees_status(report_api, action, status):
+    client, calls, state, headers = report_api
+    assert create(client, headers).status_code == 201
+    state["role"] = "admin"
+    assert (
+        client.get("/api/v1/admin/dashboard/summary", headers=headers).json()[
+            "pending_reports"
+        ]
+        == 1
+    )
+    result = client.get(
+        f"/api/v1/admin/reports?facility_id={OTHER_ID}&limit=2&offset=1",
+        headers=headers,
+    )
+    assert result.json()["data"][0]["image_count"] == 1
+    assert calls[-1].url.params["facility_id"] == f"eq.{OTHER_ID}"
+    assert calls[-1].url.params["limit"] == "2"
+    url = f"/api/v1/admin/reports/{ID}/decision"
+    assert (
+        client.post(
+            url, headers=headers, json={"decision": "unknown", "review_note": "Test"}
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            url, headers=headers, json={"decision": "reject", "review_note": "  "}
+        ).status_code
+        == 422
+    )
+    body = {"decision": action, "review_note": "Review rationale"}
+    assert client.post(url, headers=headers, json=body).json()["status"] == status
+    assert client.post(url, headers=headers, json=body).status_code == 409
+    details = client.get(f"/api/v1/admin/reports/{ID}", headers=headers).json()
+    assert details["review"]["review_note"] == "Review rationale"
+    assert details["review"]["reviewed_by"] == USER_ID
+    state["role"] = "user"
+    own = client.get(f"/api/v1/reports/{ID}", headers=headers).json()
+    assert own["status"] == status and "review" not in own
+
+
+def test_admin_evidence_uses_existing_short_lived_private_links(report_api):
+    client, _, state, headers = report_api
+    assert create(client, headers).status_code == 201
+    assert (
+        client.put(
+            f"/api/v1/reports/{ID}/images/1", headers=headers, content=png_bytes()
+        ).status_code
+        == 201
+    )
+    state["role"] = "admin"
+    response = client.get(f"/api/v1/admin/reports/{ID}/images", headers=headers)
     assert response.status_code == 200
     assert response.json()[0]["url"].startswith(
         PROJECT + "/storage/v1/object/sign/report-images/"
