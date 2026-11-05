@@ -55,8 +55,7 @@ async def profile(caller: Caller, supabase: SupabaseClient) -> Profile:
     return await supabase.profile(caller.identity, caller.token)
 
 
-@router.get("/admin/status", tags=["admin"])
-async def admin_status(caller: Caller, supabase: SupabaseClient) -> AdminStatus:
+async def require_admin(caller: Caller, supabase: SupabaseClient) -> VerifiedRequest:
     try:
         account = await supabase.profile(caller.identity, caller.token)
     except HTTPException as error:
@@ -67,4 +66,12 @@ async def admin_status(caller: Caller, supabase: SupabaseClient) -> AdminStatus:
         ) from None
     if account.role != "admin":
         raise HTTPException(status_code=403, detail="Administrator access required.")
+    return caller
+
+
+AdminCaller = Annotated[VerifiedRequest, Depends(require_admin)]
+
+
+@router.get("/admin/status", tags=["admin"])
+async def admin_status(_caller: AdminCaller) -> AdminStatus:
     return AdminStatus()

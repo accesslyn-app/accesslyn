@@ -83,6 +83,9 @@ Day 8: Facility directory and details with read-only accessibility information.
 Day 9: Accessibility reports, private photo attachments, and report history.
 See the [reporting guide](docs/reporting.md).
 
+Day 10: Live admin dashboard, report review, private evidence, and audit trail.
+See the [moderation guide](docs/moderation.md).
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

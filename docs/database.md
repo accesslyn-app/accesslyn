@@ -121,3 +121,7 @@ Day 9 migration `007_report_observation.sql` adds nullable `is_available` to
 accessibility reports and sets the private `report-images` bucket size limit
 to 5 MiB. The existing owner and reviewer policies remain in force.
 See the [reporting guide](reporting.md).
+
+Migration `008_report_moderation.sql` adds the decision and summary functions
+and records review notes in existing admin-only audit entries. It routes
+client report updates through the decision function. See [moderation](moderation.md).
