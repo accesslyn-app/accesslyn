@@ -27,7 +27,7 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 6 | Interactive Yerevan maps on web and Android with starter demo pins | [PR #4](https://github.com/accesslyn-app/accesslyn/pull/4), merged to `main` as `9ba1c48` |
 | 7 | Real PostGIS pins, radius and viewport searches, GeoJSON, and five sourced facility records | [PR #5](https://github.com/accesslyn-app/accesslyn/pull/5), merged to `main` as `f46534e` |
 | 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [PR #6](https://github.com/accesslyn-app/accesslyn/pull/6), merged as `d4a7a09` |
-| 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [GitHub PR status and merge commit](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday9%2Faccessibility-reports) |
+| 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [PR #7](https://github.com/accesslyn-app/accesslyn/pull/7), merged as `b0f636d` |
 
 ## Day 9 verification
 
