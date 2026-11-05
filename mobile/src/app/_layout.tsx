@@ -1,18 +1,37 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { canOpenAdmin } from "@/lib/auth-rules";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function Routes() {
+  const { session, profile, loading } = useAuth();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="auth/callback" />
+      <Stack.Protected guard={!session && !loading}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && !!profile && !loading}>
+        <Stack.Screen name="(user)" />
+        <Stack.Screen name="update-password" />
+      </Stack.Protected>
+      <Stack.Protected
+        guard={!!session && !loading && canOpenAdmin(profile?.role)}
+      >
+        <Stack.Screen name="(admin)" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <AuthProvider>
+        <StatusBar style="dark" />
+        <Routes />
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }

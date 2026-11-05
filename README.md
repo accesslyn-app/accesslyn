@@ -62,6 +62,10 @@ access policies, private report-image Storage and database security tests.
 See [database documentation](docs/database.md) and the
 [Day 2 checklist](docs/day2-checklist.md).
 
+Day 3: Expo authentication with Supabase, email confirmation and recovery,
+session restoration, and protected community and administrator screens.
+See the [Day 3 setup and acceptance checklist](docs/day3-authentication.md).
+
 ## Team
 
 Two Computer Science students.
