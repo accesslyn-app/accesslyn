@@ -4,7 +4,7 @@ import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { yerevan, yerevanZoom } from "@/constants/map";
 import { palette } from "@/constants/accesslyn";
-import type { AccesslynMapProps } from "@/types/map";
+import type { AccesslynMapProps, Bounds } from "@/types/map";
 
 const center: [number, number] = [yerevan.latitude, yerevan.longitude];
 
@@ -20,11 +20,28 @@ function pin(color: string) {
 const defaultPin = pin(palette.ink);
 const selectedPin = pin(palette.teal);
 
-function Viewport({ resetVersion }: { resetVersion: number }) {
+function Viewport({ resetVersion, onViewport }: { resetVersion: number; onViewport: (bounds: Bounds) => void }) {
   const map = useMap();
   useEffect(() => {
     if (resetVersion > 0) map.setView(center, yerevanZoom);
   }, [map, resetVersion]);
+
+  useEffect(() => {
+    const reportBounds = () => {
+      const bounds = map.getBounds();
+      const centerLon = map.getCenter().lng;
+      const shift = 360 * Math.floor((centerLon + 180) / 360);
+      onViewport({
+        min_lat: Math.max(-90, bounds.getSouth()),
+        min_lon: bounds.getWest() - shift,
+        max_lat: Math.min(90, bounds.getNorth()),
+        max_lon: bounds.getEast() - shift,
+      });
+    };
+    reportBounds();
+    map.on("moveend", reportBounds);
+    return () => { map.off("moveend", reportBounds); };
+  }, [map, onViewport]);
 
   useEffect(() => {
     const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
@@ -34,7 +51,7 @@ function Viewport({ resetVersion }: { resetVersion: number }) {
   return null;
 }
 
-export function AccesslynMap({ markers, selectedId, onSelect, resetVersion }: AccesslynMapProps) {
+export function AccesslynMap({ markers, selectedId, onSelect, onViewport, resetVersion }: AccesslynMapProps) {
   const [tileFailure, setTileFailure] = useState(false);
   const [tileAttempt, setTileAttempt] = useState(0);
 
@@ -46,7 +63,7 @@ export function AccesslynMap({ markers, selectedId, onSelect, resetVersion }: Ac
         scrollWheelZoom={false}
         style={{ width: "100%", height: "100%", background: palette.mint, isolation: "isolate" }}
       >
-        <Viewport resetVersion={resetVersion} />
+        <Viewport resetVersion={resetVersion} onViewport={onViewport} />
         <TileLayer
           key={tileAttempt}
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"

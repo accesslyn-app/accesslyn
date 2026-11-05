@@ -13,6 +13,7 @@ export function useBackendRequest<T>(load: (signal: AbortSignal) => Promise<T>) 
   const [finished, setFinished] = useState<{
     token: string;
     attempt: number;
+    load: (signal: AbortSignal) => Promise<T>;
     result: Result<T>;
   }>();
 
@@ -20,7 +21,7 @@ export function useBackendRequest<T>(load: (signal: AbortSignal) => Promise<T>) 
     if (!token) return;
     const controller = new AbortController();
     const complete = (result: Result<T>) => {
-      if (!controller.signal.aborted) setFinished({ token, attempt, result });
+      if (!controller.signal.aborted) setFinished({ token, attempt, load, result });
     };
     void load(controller.signal).then(
       (data) => complete({ kind: "success", data }),
@@ -32,7 +33,7 @@ export function useBackendRequest<T>(load: (signal: AbortSignal) => Promise<T>) 
     return () => controller.abort();
   }, [attempt, load, token]);
 
-  const result: Result<T> = finished && finished.token === token && finished.attempt === attempt
+  const result: Result<T> = finished && finished.token === token && finished.attempt === attempt && finished.load === load
     ? finished.result
     : { kind: "loading" };
   return { result, retry: () => setAttempt((value) => value + 1) };

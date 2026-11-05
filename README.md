@@ -72,8 +72,11 @@ layouts for upcoming features. See the [navigation guide](docs/navigation.md).
 Day 5: FastAPI health, identity, profile, and administrator status endpoints,
 with authenticated Expo requests. See the [backend setup](backend/README.md).
 
-Day 6: Interactive map of Yerevan with selectable demo markers from FastAPI.
+Day 6: Interactive map of Yerevan on web and Android.
 See the [map setup and testing guide](docs/map.md).
+
+Day 7: Real Supabase/PostGIS facility markers, radius and viewport queries, and
+GeoJSON. See the [facility API](docs/facilities-api.md) and [data sources](docs/data-sources.md).
 
 ## Team
 

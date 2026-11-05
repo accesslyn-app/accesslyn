@@ -38,7 +38,24 @@ def api():
         cors_allowed_origins="http://localhost:8082",
     )
     calls = []
-    state = {"auth_status": 200, "role": "user", "profile_exists": True}
+    state = {
+        "auth_status": 200,
+        "role": "user",
+        "profile_exists": True,
+        "facility_status": 200,
+        "facilities": [
+            {
+                "id": OTHER_ID,
+                "name": "Test Clinic",
+                "category": "clinic",
+                "address": "Test street",
+                "latitude": 40.17,
+                "longitude": 44.5,
+                "status": "verified",
+                "distance_m": None,
+            }
+        ],
+    }
     expected = access_token()
 
     def upstream(request):
@@ -49,6 +66,9 @@ def api():
                 state["auth_status"],
                 json={"id": USER_ID, "email": "test@example.invalid"},
             )
+        if request.url.path == "/rest/v1/rpc/discover_facilities":
+            assert request.headers["authorization"] == f"Bearer {expected}"
+            return httpx.Response(state["facility_status"], json=state["facilities"])
         assert request.url.path == "/rest/v1/profiles"
         assert request.url.params["id"] == f"eq.{USER_ID}"
         assert request.headers["authorization"] == f"Bearer {expected}"
@@ -161,25 +181,94 @@ def test_upstream_failure_returns_safe_error(api):
     assert response.json() == {"detail": "Account service temporarily unavailable."}
 
 
-def test_map_markers_require_a_verified_caller(api):
+def test_facility_routes_require_valid_credentials(api):
     client, calls, state, headers = api
-    assert client.get("/api/v1/map/markers").status_code == 401
+    for endpoint in ("/api/v1/facilities", "/api/v1/facilities/geojson"):
+        assert client.get(endpoint).status_code == 401
     assert not calls
     state["auth_status"] = 403
-    assert client.get("/api/v1/map/markers", headers=headers).status_code == 401
+    assert client.get("/api/v1/facilities", headers=headers).status_code == 401
 
 
-def test_map_returns_labeled_demo_markers_without_querying_the_database(api):
+@pytest.mark.parametrize(
+    "query",
+    [
+        "lat=91&lon=44&radius_m=10",
+        "lat=40&lon=44&radius_m=-1",
+        "lat=40&lon=44&radius_m=20001",
+        "lat=40&radius_m=1000",
+        "min_lat=40&max_lat=41&min_lon=45&max_lon=44",
+        "min_lat=40&max_lat=41&min_lon=43&max_lon=46",
+        "lat=40&lon=44&radius_m=10&min_lat=40&max_lat=41&min_lon=44&max_lon=45",
+        "category=clinic%27%20OR%201%3D1",
+        "limit=101",
+    ],
+)
+def test_invalid_geographic_filters_are_rejected(api, query):
     client, calls, _, headers = api
-    response = client.get("/api/v1/map/markers", headers=headers)
+    assert client.get(f"/api/v1/facilities?{query}", headers=headers).status_code == 422
+    assert all(call.url.path == "/auth/v1/user" for call in calls)
+
+
+@pytest.mark.parametrize(
+    ("filters", "rpc"),
+    [
+        (
+            "category=clinic&limit=2&offset=1",
+            {"p_category": "clinic", "p_limit": "2", "p_offset": "1"},
+        ),
+        (
+            "lat=40&lon=44&radius_m=2500",
+            {"p_lat": "40.0", "p_lon": "44.0", "p_radius_m": "2500.0"},
+        ),
+        (
+            "min_lat=40.1&max_lat=40.2&min_lon=44.4&max_lon=44.6",
+            {
+                "p_min_lat": "40.1",
+                "p_max_lat": "40.2",
+                "p_min_lon": "44.4",
+                "p_max_lon": "44.6",
+            },
+        ),
+    ],
+)
+def test_facility_queries_forward_bounded_params_and_caller_token(api, filters, rpc):
+    client, calls, _, headers = api
+    response = client.get(f"/api/v1/facilities?{filters}", headers=headers)
     assert response.status_code == 200
-    payload = response.json()
-    assert payload["source"] == "demo"
-    assert payload["count"] == len(payload["data"]) == 3
-    assert len({marker["id"] for marker in payload["data"]}) == 3
-    for marker in payload["data"]:
-        assert marker["status"] == "demo"
-        assert marker["is_demo"] is True
-        assert 40 < marker["latitude"] < 41
-        assert 44 < marker["longitude"] < 45
-    assert [request.url.path for request in calls] == ["/auth/v1/user"]
+    assert response.json()["data"][0]["name"] == "Test Clinic"
+    assert response.json()["count"] == 1
+    assert response.json()["limit"] == int(rpc.get("p_limit", "50"))
+    assert response.json()["offset"] == int(rpc.get("p_offset", "0"))
+    assert dict(calls[-1].url.params).items() >= rpc.items()
+
+
+def test_geojson_coordinates_are_longitude_first(api):
+    client, _, _, headers = api
+    response = client.get("/api/v1/facilities/geojson", headers=headers)
+    assert response.headers["content-type"] == "application/geo+json"
+    assert response.headers["x-result-count"] == "1"
+    assert response.json()["type"] == "FeatureCollection"
+    feature = response.json()["features"][0]
+    assert feature["geometry"] == {"type": "Point", "coordinates": [44.5, 40.17]}
+    assert feature["properties"]["status"] == "verified"
+
+
+def test_empty_results_and_unpublished_records(api):
+    client, _, state, headers = api
+    state["facilities"][0]["status"] = "pending"
+    assert client.get("/api/v1/facilities", headers=headers).status_code == 503
+    state["facilities"] = []
+    assert client.get("/api/v1/facilities", headers=headers).json()["data"] == []
+    assert (
+        client.get("/api/v1/facilities/geojson", headers=headers).json()["features"]
+        == []
+    )
+
+
+def test_facility_upstream_failure_is_safe(api):
+    client, _, state, headers = api
+    state["facility_status"] = 500
+    response = client.get("/api/v1/facilities", headers=headers)
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Facility directory temporarily unavailable."}
