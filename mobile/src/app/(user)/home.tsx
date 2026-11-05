@@ -13,7 +13,7 @@ export default function Home() {
       description="You’re part of a community making medical care in Yerevan easier to reach."
     >
       <AppCard title="Discover accessible care">
-        <Text style={styles.body}>Explore where the medical facility map and directory will live.</Text>
+        <Text style={styles.body}>Explore Yerevan on the map or visit the facilities directory preview.</Text>
         <View style={styles.row}>
           <WorkspaceLink href="/(user)/map" label="Open map" />
           <WorkspaceLink href="/(user)/facilities" label="Browse facilities" />

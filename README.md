@@ -72,6 +72,9 @@ layouts for upcoming features. See the [navigation guide](docs/navigation.md).
 Day 5: FastAPI health, identity, profile, and administrator status endpoints,
 with authenticated Expo requests. See the [backend setup](backend/README.md).
 
+Day 6: Interactive map of Yerevan with selectable demo markers from FastAPI.
+See the [map setup and testing guide](docs/map.md).
+
 ## Team
 
 Two Computer Science students.

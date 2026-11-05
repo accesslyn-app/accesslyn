@@ -4,6 +4,7 @@ import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.map import router as map_router
 from app.api.routes import router
 from app.core.config import Settings, get_settings
 from app.db.supabase import Supabase
@@ -39,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return Health()
 
     app.include_router(router)
+    app.include_router(map_router)
     return app
 
 

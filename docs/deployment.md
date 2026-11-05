@@ -29,3 +29,24 @@ exactly, including the port. Set `API_DOCS_ENABLED=false` for production.
   API confirmation. Restore the test profile's original role after testing.
 - Repeat Profile on Android with its API URL. Earlier Android navigation and
   native email callback checks are tracked in the Day 3 and Day 4 guides.
+
+
+## Android map provider
+
+React Native Maps is included in the matching Expo Go version. For your own
+Android binary, choose the Android package ID, enable Maps SDK for Android,
+and restrict the Maps key to the package ID and signing certificate SHA-1.
+Set `GOOGLE_MAPS_API_KEY` in the build environment. The Expo config reads it
+for the React Native Maps plugin. Rebuild the binary after setting the key.
+
+See [Expo's React Native Maps setup](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/).
+
+## Day 30 web delivery
+
+The project must have a shareable HTTPS web URL linked from the GitHub
+repository. The GitHub release flow should build the Expo web app from the
+merged repository and publish it to a host with SPA routing, including direct
+access to `/map` and the authentication callback. Run FastAPI on a Python-capable
+host over HTTPS, set the production API URL at web build time, and configure
+backend CORS and Supabase email redirects for the web domain. The final handoff
+should include the deployed URL and an acceptance check from a separate device.
