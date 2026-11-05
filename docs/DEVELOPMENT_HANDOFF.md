@@ -1,0 +1,83 @@
+# Accesslyn development handoff
+
+Accesslyn helps people find medical facilities and learn about accessibility
+in Yerevan. The app uses Expo and React Native for web and Android, FastAPI for
+the API, and Supabase Auth and PostgreSQL/PostGIS for accounts and location data.
+
+## Project layout
+
+- `mobile/` contains Expo Router screens, authentication, and web and native maps.
+- `backend/` contains the FastAPI app, authorization, and backend tests.
+- `database/` contains ordered migrations, sourced facility seeds, and SQL tests.
+- `docs/` contains API, deployment, data provenance, and daily handoff documents.
+
+Expo signs users in through Supabase and sends the current access token to
+FastAPI. FastAPI verifies the token with Supabase and queries the database under
+the caller's role. Existing row-level security (RLS) protects records.
+
+## Days 1–8
+
+| Day | Completed implementation | GitHub |
+| --- | --- | --- |
+| 1 | Repository, Expo starter, backend and database folders | `main`, `ef62e0f` |
+| 2 | PostGIS, eight core tables, roles, audit triggers, RLS, and private report-image storage | `main`, `2d382e1` |
+| 3 | Registration, confirmation, sign-in, recovery, persistent sessions, protected routes | [PR #1](https://github.com/accesslyn-app/accesslyn/pull/1), merged to `main` as `5607cbe` |
+| 4 | Community and admin workspaces, nine screens, profiles, and sign-out | [PR #2](https://github.com/accesslyn-app/accesslyn/pull/2), merged to `main` as `7b4e0e3` |
+| 5 | FastAPI health, identity, profile, and admin API; authenticated Expo requests | [PR #3](https://github.com/accesslyn-app/accesslyn/pull/3), merged to `main` as `a8766dd` |
+| 6 | Interactive Yerevan maps on web and Android with starter demo pins | [PR #4](https://github.com/accesslyn-app/accesslyn/pull/4), merged to `main` as `9ba1c48` |
+| 7 | Real PostGIS pins, radius and viewport searches, GeoJSON, and five sourced facility records | [PR #5](https://github.com/accesslyn-app/accesslyn/pull/5), merged to `main` as `f46534e` |
+| 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [GitHub PR status and merge commit](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday8%2Ffacility-details) |
+
+## Day 8 verification
+
+- Passed 34 backend tests, 35 app tests, Ruff, TypeScript, and Expo lint.
+- Exported web and Android bundles.
+- Verified signed-in web navigation from a map pin and the Facilities directory,
+  Back to Map, detail refresh, real facility information, and the unknown-data state.
+- Passed live Day 2, Day 7, and Day 8 database checks. Test fixtures rolled back.
+- Existing facilities have sourced location records. Accessibility measurements
+  were exercised with synthetic fixtures only.
+- Owner Day 8 acceptance, Android device checks, and native email callbacks are
+  tracked separately. The owner previously confirmed the Day 5 profile and Day 7 map.
+
+## Database and API
+
+The eight tables are `profiles`, `facilities`, `accessibility_features`,
+`accessibility_reports`, `report_images`, `ai_verifications`,
+`accessibility_ratings`, and `audit_logs`. The shared Supabase project has
+migrations 001–006 applied. Day 8 adds no migration. Public facility discovery
+uses published locations and preserves existing RLS. [Database guide](database.md)
+
+The API exposes health, signed-in identity and profile, admin status, facility
+list and GeoJSON, facility detail, and facility accessibility features.
+Development documentation is available at `/docs` when enabled. [API inventory](api.md)
+
+Community routes include `/home`, `/map`, `/facilities`, `/facilities/[id]`,
+`/reports`, and `/profile`. Admin routes include `/dashboard`,
+`/review-reports`, `/manage-facilities`, and `/admin-profile`. Sign-in,
+registration, recovery, and email callbacks use their separate routes.
+
+## Local setup and security
+
+1. Pull `main`. In `backend/`, create a Python virtual environment, install
+   `requirements.txt`, and copy `.env.example` to `.env`. Set `SUPABASE_URL`,
+   `SUPABASE_PUBLISHABLE_KEY`, and the browser's `CORS_ALLOWED_ORIGINS` as needed.
+2. Start FastAPI from `backend/` with
+   `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`.
+3. In `mobile/`, run `npm ci` and copy `.env.example` to `.env`. Set
+   `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and
+   `EXPO_PUBLIC_API_URL`. Run `npx expo start --web --port 8082`.
+4. For Android, follow the [LAN and map provider setup](deployment.md).
+   The localhost preview is for development. The Day 30 release requires a
+   hosted HTTPS frontend and FastAPI service.
+
+Keep private keys, passwords, access tokens, and local environment files out of
+Git and team handoffs. Use publishable keys in the app. Administrator access
+comes from the database profile and should be granted by an authorized maintainer.
+
+## Next day
+
+Day 9 starts accessibility reporting. It depends on signed-in accounts, stable
+facility IDs, and the Day 2 report policies. Confirm Day 9's scope in Project
+before adding report submission or images. The [Day 7 handoff](handoffs/day-07.md)
+includes the starter facility import and map references.

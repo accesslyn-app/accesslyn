@@ -1,7 +1,7 @@
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Category = Literal["hospital", "clinic", "pharmacy", "medical_center", "other"]
 
@@ -58,3 +58,48 @@ class FacilityPage(BaseModel):
     count: int
     limit: int
     offset: int
+
+
+class FacilityDetail(Facility):
+    description: str | None = None
+
+
+FeatureType = Literal[
+    "wheelchair_ramp",
+    "elevator",
+    "accessible_entrance",
+    "accessible_toilet",
+    "tactile_paving",
+    "handrail",
+    "accessible_parking",
+]
+Measurement = Literal[
+    "width_cm", "height_cm", "length_cm", "door_width_cm", "slope_percent"
+]
+
+
+class AccessibilityFeature(BaseModel):
+    id: UUID
+    feature_type: FeatureType
+    is_available: bool
+    condition: Literal["good", "moderate", "poor", "unknown"] | None
+    details: dict[Measurement, float] = Field(default_factory=dict)
+
+    @field_validator("details", mode="before")
+    @classmethod
+    def public_measurements(cls, value):
+        if not isinstance(value, dict):
+            return {}
+        return {
+            key: amount
+            for key, amount in value.items()
+            if key in get_args(Measurement)
+            and type(amount) in (int, float)
+            and 0 <= amount <= 100000
+        }
+
+
+class FacilityFeatures(BaseModel):
+    facility_id: UUID
+    features: list[AccessibilityFeature]
+    count: int

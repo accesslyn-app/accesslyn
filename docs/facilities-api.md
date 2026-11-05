@@ -31,3 +31,19 @@ Run [the PostGIS checks](../database/tests/day7_facilities.sql) in the Supabase
 SQL Editor as the database owner. The checks roll back their fixtures. The
 representative EXPLAIN queries show that each spatial predicate can use its
 index.
+
+
+## Facility details and accessibility features
+
+`GET /api/v1/facilities/{id}` returns the published facility with its UUID, name,
+category, nullable address and description, coordinates, and publication status.
+`GET /api/v1/facilities/{id}/accessibility-features` returns `facility_id`,
+`features`, and `count`. Both routes require authentication, return 422 for an
+invalid UUID, and return 404 for a missing or unpublished facility.
+
+Feature responses include the recorded type, availability, condition, and
+supported numeric measurements. The API allows width, height, length, and door
+width in centimeters and slope in percent. Free-form JSON fields stay out of
+the response. A missing record means unknown. Existing feature records have no
+independent verification field, so the UI labels recorded availability as
+unverified. Facility publication applies to the location.

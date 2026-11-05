@@ -1,6 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 
-type ApiProblem = "configuration" | "unauthorized" | "forbidden" | "unavailable";
+type ApiProblem = "configuration" | "unauthorized" | "forbidden" | "not_found" | "unavailable";
 
 export class ApiError extends Error {
   constructor(public readonly problem: ApiProblem, message: string) {
@@ -43,6 +43,9 @@ export async function authenticatedGet<T>(path: string, signal: AbortSignal): Pr
     }
     if (response.status === 403) {
       throw new ApiError("forbidden", "Your account does not have access to this resource.");
+    }
+    if (response.status === 404) {
+      throw new ApiError("not_found", "This information could not be found.");
     }
     if (!response.ok) {
       throw new ApiError("unavailable", "The Accesslyn API could not load this information. Try again.");

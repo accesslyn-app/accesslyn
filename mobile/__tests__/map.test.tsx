@@ -1,10 +1,12 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
+import { router } from "expo-router";
 import { fireEvent, render } from "@testing-library/react-native";
 import Map from "@/app/(user)/map";
 import { authenticatedGet } from "@/services/apiClient";
 import { initialBounds } from "@/constants/map";
 import { loadMapMarkers } from "@/services/mapService";
 
+jest.mock("expo-router", () => ({ router: { push: jest.fn() } }));
 jest.mock("@/services/apiClient", () => ({ authenticatedGet: jest.fn() }));
 jest.mock("@/components/map/AccesslynMap", () => ({ AccesslynMap: () => null }));
 jest.mock("@/contexts/AuthContext", () => ({
@@ -43,11 +45,11 @@ test.each([
   await expect(loadMapMarkers(initialBounds, signal)).rejects.toThrow("invalid records");
 });
 
-test("shows details when a facility is selected from the accessible list", async () => {
+test("opens facility details when selected from the accessible map list", async () => {
   get.mockResolvedValue(response);
   const app = await render(<Map />);
   await fireEvent.press(await app.findByRole("button", { name: marker.name }));
-  expect(await app.findByText("Clinic · Test Street")).toBeTruthy();
+  expect(router.push).toHaveBeenCalledWith({ pathname: "/facilities/[id]", params: { id: marker.id } });
 });
 
 test("offers retry after a failure and handles an empty response", async () => {

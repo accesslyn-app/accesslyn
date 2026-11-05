@@ -1,6 +1,7 @@
 import base64
 import json
 from time import time
+from uuid import UUID
 
 import httpx
 from fastapi import HTTPException
@@ -8,9 +9,15 @@ from pydantic import TypeAdapter
 
 from app.core.config import Settings
 from app.schemas.account import Identity, Profile
-from app.schemas.facility import Facility, FacilityQuery
+from app.schemas.facility import (
+    AccessibilityFeature,
+    Facility,
+    FacilityDetail,
+    FacilityQuery,
+)
 
 facility_list = TypeAdapter(list[Facility])
+feature_list = TypeAdapter(list[AccessibilityFeature])
 
 
 def invalid_credentials() -> HTTPException:
@@ -135,3 +142,44 @@ class Supabase:
                 status_code=503, detail="Facility directory returned invalid records."
             ) from None
         return rows
+
+    async def facility_detail(self, facility_id: UUID, token: str) -> FacilityDetail:
+        response = await self._get(
+            "/rest/v1/facilities",
+            token,
+            select="id,name,category,address,latitude,longitude,status,description",
+            id=f"eq.{facility_id}",
+            status="eq.verified",
+            limit="1",
+        )
+        try:
+            rows = response.json()
+            if not isinstance(rows, list):
+                raise TypeError
+            if not rows:
+                raise HTTPException(status_code=404, detail="Facility not found.")
+            facility = FacilityDetail.model_validate(rows[0])
+            if facility.id != facility_id:
+                raise ValueError
+        except (ValueError, TypeError):
+            raise unavailable() from None
+        return facility
+
+    async def facility_features(
+        self, facility_id: UUID, token: str
+    ) -> list[AccessibilityFeature]:
+        # Check publication first, including for callers who can administer
+        # unpublished records through other tools.
+        await self.facility_detail(facility_id, token)
+        response = await self._get(
+            "/rest/v1/accessibility_features",
+            token,
+            select="id,feature_type,is_available,condition,details,facilities!inner(status)",
+            facility_id=f"eq.{facility_id}",
+            order="feature_type",
+            **{"facilities.status": "eq.verified"},
+        )
+        try:
+            return feature_list.validate_json(response.content)
+        except ValueError:
+            raise unavailable() from None
