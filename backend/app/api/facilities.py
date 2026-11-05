@@ -1,10 +1,16 @@
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Query, Response
 from fastapi.responses import JSONResponse
 
 from app.api.routes import Caller, SupabaseClient
-from app.schemas.facility import FacilityPage, FacilityQuery
+from app.schemas.facility import (
+    FacilityDetail,
+    FacilityFeatures,
+    FacilityPage,
+    FacilityQuery,
+)
 
 router = APIRouter(prefix="/api/v1/facilities", tags=["facilities"])
 Filters = Annotated[FacilityQuery, Query()]
@@ -49,3 +55,20 @@ async def geojson(
             for row in rows
         ],
     }
+
+
+@router.get("/{facility_id}", response_model_exclude={"distance_m"})
+async def facility_detail(
+    facility_id: UUID, caller: Caller, supabase: SupabaseClient
+) -> FacilityDetail:
+    return await supabase.facility_detail(facility_id, caller.token)
+
+
+@router.get("/{facility_id}/accessibility-features")
+async def accessibility_features(
+    facility_id: UUID, caller: Caller, supabase: SupabaseClient
+) -> FacilityFeatures:
+    features = await supabase.facility_features(facility_id, caller.token)
+    return FacilityFeatures(
+        facility_id=facility_id, features=features, count=len(features)
+    )

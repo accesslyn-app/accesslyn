@@ -32,6 +32,7 @@ jest.mock("@/contexts/AuthContext", () => ({
 }));
 jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
 jest.mock("@/components/map/AccesslynMap", () => ({ AccesslynMap: () => null }));
+jest.mock("@/services/facilityService", () => ({ facilityPageSize: 25, loadFacilityPage: async () => [] }));
 jest.mock("@/services/mapService", () => ({ loadMapMarkers: async () => [] }));
 jest.mock("@/services/backendService", () => ({
   getBackendProfile: async () => ({ full_name: "Test Member", role: mockRole }),
@@ -58,6 +59,7 @@ const routes = {
   "(admin)/review-reports": ReviewReports,
   "(admin)/manage-facilities": ManageFacilities,
   "(admin)/admin-profile": AdminProfile,
+  "facilities/[id]": () => <Text>Protected facility details</Text>,
   "auth/callback": Login,
   "update-password": Login,
 };
@@ -87,4 +89,10 @@ test.each([
   const app = await renderRouter(routes, { initialUrl: path });
   expect(await app.findByText(visibleText)).toBeTruthy();
   expect(app.getPathname()).toBe(path);
+});
+
+test("signed-out users cannot open facility details directly", async () => {
+  const app = await renderRouter(routes, { initialUrl: "/facilities/94cc7100-65f3-5635-923d-07fdde6923f1" });
+  expect(await app.findByText("Sign in")).toBeTruthy();
+  expect(app.getPathname()).toBe("/login");
 });

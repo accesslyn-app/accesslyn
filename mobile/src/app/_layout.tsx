@@ -17,6 +17,7 @@ function Routes() {
           the loading screen until these guards can evaluate the profile. */}
       <Stack.Protected guard={loading || (!!session && !!profile)}>
         <Stack.Screen name="(user)" />
+        <Stack.Screen name="facilities/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={!!session && !!profile && !loading}>
         <Stack.Screen name="update-password" />

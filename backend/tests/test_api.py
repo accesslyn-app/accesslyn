@@ -69,6 +69,22 @@ def api():
         if request.url.path == "/rest/v1/rpc/discover_facilities":
             assert request.headers["authorization"] == f"Bearer {expected}"
             return httpx.Response(state["facility_status"], json=state["facilities"])
+        if request.url.path == "/rest/v1/facilities":
+            assert request.url.params["status"] == "eq.verified"
+            assert request.url.params["id"].startswith("eq.")
+            return httpx.Response(
+                state["facility_status"],
+                json=[
+                    row | {"description": "Public description", "created_by": USER_ID}
+                    for row in state["facilities"]
+                    if row["status"] == "verified"
+                    and request.url.params["id"] == f"eq.{row['id']}"
+                ],
+            )
+        if request.url.path == "/rest/v1/accessibility_features":
+            assert request.url.params["facility_id"] == f"eq.{OTHER_ID}"
+            assert request.url.params["facilities.status"] == "eq.verified"
+            return httpx.Response(200, json=state.get("features", []))
         assert request.url.path == "/rest/v1/profiles"
         assert request.url.params["id"] == f"eq.{USER_ID}"
         assert request.headers["authorization"] == f"Bearer {expected}"
@@ -272,3 +288,74 @@ def test_facility_upstream_failure_is_safe(api):
     response = client.get("/api/v1/facilities", headers=headers)
     assert response.status_code == 503
     assert response.json() == {"detail": "Facility directory temporarily unavailable."}
+
+
+def test_detail_exposes_only_public_fields(api):
+    client, calls, _, headers = api
+    response = client.get(f"/api/v1/facilities/{OTHER_ID}", headers=headers)
+    assert response.status_code == 200
+    assert response.json()["description"] == "Public description"
+    assert response.json()["id"] == OTHER_ID
+    assert "created_by" not in response.json()
+    assert "distance_m" not in response.json()
+    assert calls[-1].headers["authorization"] == headers["Authorization"]
+
+
+def test_details_and_features_require_authentication_and_uuid(api):
+    client, _, _, headers = api
+    for suffix in ("", "/accessibility-features"):
+        assert client.get(f"/api/v1/facilities/{OTHER_ID}{suffix}").status_code == 401
+        assert (
+            client.get(
+                f"/api/v1/facilities/not-a-uuid{suffix}", headers=headers
+            ).status_code
+            == 422
+        )
+
+
+def test_hidden_and_nonexistent_facility_details_do_not_leak_features(api):
+    client, calls, state, headers = api
+    state["facilities"][0]["status"] = "pending"
+    for facility_id in (OTHER_ID, USER_ID):
+        for suffix in ("", "/accessibility-features"):
+            result = client.get(
+                f"/api/v1/facilities/{facility_id}{suffix}", headers=headers
+            )
+            assert result.status_code == 404
+    assert not any(call.url.path == "/rest/v1/accessibility_features" for call in calls)
+
+
+def test_empty_and_reported_accessibility_records(api):
+    client, _, state, headers = api
+    endpoint = f"/api/v1/facilities/{OTHER_ID}/accessibility-features"
+    assert client.get(endpoint, headers=headers).json() == {
+        "facility_id": OTHER_ID,
+        "features": [],
+        "count": 0,
+    }
+    state["features"] = [
+        {
+            "id": USER_ID,
+            "feature_type": "wheelchair_ramp",
+            "is_available": True,
+            "condition": "good",
+            "details": {
+                "width_cm": 120,
+                "slope_percent": 6.5,
+                "door_width_cm": True,
+                "private_notes": "Internal metadata",
+                "height_cm": -1,
+            },
+        }
+    ]
+    result = client.get(endpoint, headers=headers).json()
+    assert result["count"] == 1
+    assert result["features"][0]["details"] == {"width_cm": 120, "slope_percent": 6.5}
+
+
+def test_unavailable_facility_details_return_safe_error(api):
+    client, _, state, headers = api
+    state["facility_status"] = 502
+    assert (
+        client.get(f"/api/v1/facilities/{OTHER_ID}", headers=headers).status_code == 503
+    )

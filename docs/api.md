@@ -11,6 +11,8 @@ The default local base address is `http://localhost:8000`.
 | `GET /api/v1/admin/status` | Administrator | `{"authorized":true,"role":"admin"}` |
 | `GET /api/v1/facilities` | Signed in | `{"data":[...],"count":1,"limit":50,"offset":0}` |
 | `GET /api/v1/facilities/geojson` | Signed in | `{"type":"FeatureCollection","features":[...]}` |
+| `GET /api/v1/facilities/{id}` | Signed in | Published facility details |
+| `GET /api/v1/facilities/{id}/accessibility-features` | Signed in | Recorded features and public measurements |
 | `GET /docs`, `GET /openapi.json` | Development when enabled | Interactive API and schema |
 
 Send a current Supabase access token as `Authorization: Bearer <access_token>`

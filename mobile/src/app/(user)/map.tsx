@@ -1,10 +1,11 @@
+import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles } from "@/components/layout/AppScreen";
 import { AccesslynMap } from "@/components/map/AccesslynMap";
 import { palette } from "@/constants/accesslyn";
-import { initialBounds, markerCategories, nearbyRadiusMeters } from "@/constants/map";
+import { initialBounds, nearbyRadiusMeters } from "@/constants/map";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
 import { loadMapMarkers, validBounds } from "@/services/mapService";
 import type { Bounds, FacilitySearch } from "@/types/map";
@@ -34,6 +35,10 @@ export default function Map() {
   const { result, retry } = useBackendRequest(load);
   const markers = search && result.kind === "success" ? result.data : [];
   const selected = markers.find((marker) => marker.id === selectedId);
+  const openFacility = (id: string) => {
+    setSelectedId(id);
+    router.push({ pathname: "/facilities/[id]", params: { id } });
+  };
   const showNearby = () => {
     const { min_lat, max_lat, min_lon, max_lon } = viewport;
     const lon = (min_lon + max_lon) / 2;
@@ -45,7 +50,7 @@ export default function Map() {
   return (
     <AppScreen title="Map" description="Find published facility locations in Yerevan. Accessibility information is not yet available for these locations.">
       <View style={[styles.map, { height: Math.min(530, Math.max(300, height * 0.56)) }]}>
-        <AccesslynMap markers={markers} selectedId={selected?.id} onSelect={setSelectedId} onViewport={onViewport} resetVersion={resetVersion} />
+        <AccesslynMap markers={markers} selectedId={selected?.id} onSelect={openFacility} onViewport={onViewport} resetVersion={resetVersion} />
       </View>
       <Text
         accessibilityRole="link"
@@ -75,14 +80,6 @@ export default function Map() {
       {search && result.kind === "success" && markers.length === 0 && (
         <EmptyState title="No facilities found" description="Move the map or try searching within 5 km of the map center." />
       )}
-      {!!selected && (
-        <AppCard title={selected.name}>
-          <Text accessibilityLiveRegion="polite" style={appScreenStyles.body}>
-            {markerCategories[selected.category]} · {selected.address || "Address unavailable"}
-          </Text>
-          <Text style={appScreenStyles.body}>Accessibility information unavailable.</Text>
-        </AppCard>
-      )}
       {markers.length > 0 && (
         <AppCard title="Facilities in this area">
           {markers.map((marker) => (
@@ -91,7 +88,7 @@ export default function Map() {
               accessibilityRole="button"
               accessibilityState={{ selected: marker.id === selected?.id }}
               style={[appScreenStyles.control, marker.id === selected?.id && styles.selected]}
-              onPress={() => setSelectedId(marker.id)}
+              onPress={() => openFacility(marker.id)}
             >
               <Text style={appScreenStyles.link}>{marker.name}</Text>
             </Pressable>

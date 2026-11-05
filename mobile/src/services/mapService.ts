@@ -10,9 +10,13 @@ function inRange(value: unknown, maximum: number) {
   return typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= maximum;
 }
 
-function isMarker(value: unknown): value is MapMarker {
+export function isFacilityId(value: unknown): value is string {
+  return typeof value === "string" && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value);
+}
+
+export function isMarker(value: unknown): value is MapMarker {
   return isRecord(value)
-    && typeof value.id === "string" && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value.id)
+    && isFacilityId(value.id)
     && typeof value.name === "string" && value.name.trim() !== ""
     && typeof value.category === "string" && Object.hasOwn(markerCategories, value.category)
     && inRange(value.latitude, 90) && inRange(value.longitude, 180)
