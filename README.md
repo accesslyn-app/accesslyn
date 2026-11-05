@@ -69,6 +69,9 @@ See the [Day 3 setup and acceptance checklist](docs/day3-authentication.md).
 Day 4: Community and administrator navigation, account profiles, and screen
 layouts for upcoming features. See the [navigation guide](docs/navigation.md).
 
+Day 5: FastAPI health, identity, profile, and administrator status endpoints,
+with authenticated Expo requests. See the [backend setup](backend/README.md).
+
 ## Team
 
 Two Computer Science students.

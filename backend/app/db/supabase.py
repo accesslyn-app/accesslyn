@@ -1,0 +1,109 @@
+import base64
+import json
+from time import time
+
+import httpx
+from fastapi import HTTPException
+
+from app.core.config import Settings
+from app.schemas.account import Identity, Profile
+
+
+def invalid_credentials() -> HTTPException:
+    return HTTPException(
+        status_code=401,
+        detail="A valid access token is required.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+def unavailable() -> HTTPException:
+    return HTTPException(
+        status_code=503, detail="Account service temporarily unavailable."
+    )
+
+
+class Supabase:
+    def __init__(self, client: httpx.AsyncClient, settings: Settings):
+        self.client = client
+        self.settings = settings
+
+    async def _get(self, path: str, token: str, **params: str) -> httpx.Response:
+        url = self.settings.supabase_url
+        key = self.settings.supabase_publishable_key
+        if not url or url.scheme != "https" or not key:
+            raise unavailable()
+        try:
+            response = await self.client.get(
+                f"{str(url).rstrip('/')}{path}",
+                headers={"apikey": key, "Authorization": f"Bearer {token}"},
+                params=params,
+            )
+        except httpx.RequestError:
+            raise unavailable() from None
+        if response.status_code in (401, 403):
+            if path == "/auth/v1/user" or response.status_code == 401:
+                raise invalid_credentials()
+            raise HTTPException(status_code=403, detail="Profile access denied.")
+        if not response.is_success:
+            raise unavailable()
+        return response
+
+    async def verify(self, token: str) -> Identity:
+        # The project's Auth server verifies the signature with its own signing
+        # keys, including legacy symmetric keys. Apply this API's claim checks
+        # only after Auth has authenticated the exact same token.
+        response = await self._get("/auth/v1/user", token)
+        try:
+            user = Identity.model_validate(response.json())
+        except (ValueError, TypeError):
+            raise unavailable() from None
+
+        issuer = self.settings.supabase_jwt_issuer or (
+            f"{str(self.settings.supabase_url).rstrip('/')}/auth/v1"
+        )
+        try:
+            _, payload, _ = token.split(".")
+            claims = json.loads(
+                base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))
+            )
+            if not isinstance(claims, dict):
+                raise TypeError
+            audience = claims.get("aud")
+            expires = claims.get("exp")
+            if (
+                claims.get("iss") != issuer
+                or not (
+                    audience == self.settings.supabase_jwt_audience
+                    or isinstance(audience, list)
+                    and self.settings.supabase_jwt_audience in audience
+                )
+                or type(expires) is not int
+                or expires <= time()
+                or claims.get("sub") != str(user.id)
+            ):
+                raise ValueError
+        except (ValueError, TypeError):
+            raise invalid_credentials() from None
+        return user
+
+    async def profile(self, identity: Identity, token: str) -> Profile:
+        response = await self._get(
+            "/rest/v1/profiles",
+            token,
+            select="id,full_name,role",
+            id=f"eq.{identity.id}",
+            limit="1",
+        )
+        try:
+            rows = response.json()
+            if not isinstance(rows, list):
+                raise TypeError
+            if not rows:
+                raise HTTPException(status_code=404, detail="Profile unavailable.")
+            profile = Profile.model_validate(rows[0])
+            if profile.id != identity.id:
+                raise ValueError
+        except (ValueError, TypeError):
+            raise unavailable() from None
+        return profile

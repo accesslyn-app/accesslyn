@@ -26,11 +26,15 @@ jest.mock("@/contexts/AuthContext", () => ({
   AuthProvider: ({ children }: { children: React.ReactNode }) => children,
   useAuth: () => ({
     loading: false,
-    session: mockRole ? { user: { email: "test@example.invalid" } } : null,
+    session: mockRole ? { access_token: "mock-token", user: { email: "test@example.invalid" } } : null,
     profile: mockRole ? { full_name: "Test Member", role: mockRole } : null,
   }),
 }));
 jest.mock("@/services/authService", () => ({ signOut: jest.fn() }));
+jest.mock("@/services/backendService", () => ({
+  getBackendProfile: async () => ({ full_name: "Test Member", role: mockRole }),
+  getAdminStatus: async () => ({ authorized: true, role: "admin" }),
+}));
 
 function Login() {
   return <Text>Sign in</Text>;

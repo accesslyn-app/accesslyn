@@ -1,0 +1,45 @@
+from contextlib import asynccontextmanager
+
+import httpx
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.routes import router
+from app.core.config import Settings, get_settings
+from app.db.supabase import Supabase
+from app.schemas.account import Health
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        async with httpx.AsyncClient(timeout=5, follow_redirects=False) as client:
+            app.state.supabase = Supabase(client, settings)
+            yield
+
+    app = FastAPI(
+        title="Accesslyn API",
+        version="1.0.0",
+        docs_url="/docs" if settings.api_docs_enabled else None,
+        openapi_url="/openapi.json" if settings.api_docs_enabled else None,
+        redoc_url=None,
+        lifespan=lifespan,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.origins,
+        allow_methods=["GET"],
+        allow_headers=["Authorization"],
+    )
+
+    @app.get("/health", tags=["health"])
+    def health() -> Health:
+        return Health()
+
+    app.include_router(router)
+    return app
+
+
+app = create_app()
