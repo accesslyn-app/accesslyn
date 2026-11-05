@@ -5,7 +5,7 @@ import { yerevan } from "@/constants/map";
 import { palette } from "@/constants/accesslyn";
 import type { AccesslynMapProps } from "@/types/map";
 
-export function AccesslynMap({ markers, selectedId, onSelect, resetVersion }: AccesslynMapProps) {
+export function AccesslynMap({ markers, selectedId, onSelect, onViewport, resetVersion }: AccesslynMapProps) {
   const map = useRef<MapView>(null);
 
   useEffect(() => {
@@ -17,6 +17,12 @@ export function AccesslynMap({ markers, selectedId, onSelect, resetVersion }: Ac
       ref={map}
       accessibilityLabel="Map of Yerevan"
       initialRegion={yerevan}
+      onRegionChangeComplete={({ latitude, longitude, latitudeDelta, longitudeDelta }) => onViewport({
+        min_lat: Math.max(-90, latitude - latitudeDelta / 2),
+        min_lon: longitude - longitudeDelta / 2,
+        max_lat: Math.min(90, latitude + latitudeDelta / 2),
+        max_lon: longitude + longitudeDelta / 2,
+      })}
       style={StyleSheet.absoluteFill}
     >
       {markers.map((marker) => (

@@ -1,0 +1,33 @@
+# Day 7 facilities API
+
+Send the signed-in Supabase bearer token to `GET /api/v1/facilities` or
+`GET /api/v1/facilities/geojson`. Both endpoints return only published facilities.
+
+| Parameters | Rules |
+| --- | --- |
+| `limit`, `offset` | Default 50 and 0. Limit 1–100. Offset 0–10,000. |
+| `category` | Optional. One of hospital, clinic, pharmacy, medical_center, other. |
+| `lat`, `lon`, `radius_m` | Supply all three. Latitude ±90, longitude ±180, radius over 0 and at most 20,000 meters. |
+| `min_lat`, `min_lon`, `max_lat`, `max_lon` | Supply all four. Strictly ordered, at most two degrees per axis. Bounds that cross the antimeridian are rejected. |
+
+Radius and bounds cannot be combined. Invalid queries return 422. Missing or
+invalid tokens return 401. The JSON list returns `data`, `count` (this page),
+`limit`, and `offset`. Rows contain ID, name, category, optional address,
+latitude, longitude, and publication status. Radius results also include
+`distance_m` and sort by distance then ID. Other results sort by name then ID.
+
+GeoJSON uses `application/geo+json` and returns a FeatureCollection of Point
+features with `[longitude, latitude]`. Pagination is available through
+`X-Result-Count`, `X-Limit`, and `X-Offset` response headers.
+
+FastAPI forwards bounded parameters and the caller's token to the
+`discover_facilities` Supabase function. The function runs as the caller and
+uses the existing RLS policy plus an explicit publication filter. A
+`ST_DWithin` geography search uses meters and the existing geography GiST
+index. Bounding-box searches use a geometry GiST expression index on published
+points. Apply migration 006 before deploying the Day 7 API.
+
+Run [the PostGIS checks](../database/tests/day7_facilities.sql) in the Supabase
+SQL Editor as the database owner. The checks roll back their fixtures. The
+representative EXPLAIN queries show that each spatial predicate can use its
+index.

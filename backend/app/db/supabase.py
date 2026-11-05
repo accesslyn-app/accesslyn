@@ -4,9 +4,13 @@ from time import time
 
 import httpx
 from fastapi import HTTPException
+from pydantic import TypeAdapter
 
 from app.core.config import Settings
 from app.schemas.account import Identity, Profile
+from app.schemas.facility import Facility, FacilityQuery
+
+facility_list = TypeAdapter(list[Facility])
 
 
 def invalid_credentials() -> HTTPException:
@@ -107,3 +111,27 @@ class Supabase:
         except (ValueError, TypeError):
             raise unavailable() from None
         return profile
+
+    async def facilities(self, query: FacilityQuery, token: str) -> list[Facility]:
+        params = {
+            f"p_{key}": str(value)
+            for key, value in query.model_dump(exclude_none=True).items()
+        }
+        try:
+            response = await self._get(
+                "/rest/v1/rpc/discover_facilities", token, **params
+            )
+            rows = facility_list.validate_json(response.content)
+            if len(rows) > query.limit:
+                raise ValueError
+        except HTTPException as error:
+            if error.status_code == 401:
+                raise
+            raise HTTPException(
+                status_code=503, detail="Facility directory temporarily unavailable."
+            ) from None
+        except ValueError:
+            raise HTTPException(
+                status_code=503, detail="Facility directory returned invalid records."
+            ) from None
+        return rows
