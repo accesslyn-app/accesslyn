@@ -44,8 +44,9 @@ the caller's role. Existing row-level security (RLS) protects records.
 - Passed 108 backend and 48 app tests, Ruff, TypeScript, Expo lint, and web
   and Android exports. The live scoped PostgreSQL login accepted a heartbeat
   and graceful stop and rejected updates after the instance stopped.
-- Day 14 and 15 owner acceptance remains pending. Day 16 owner acceptance
-  is pending. [Worker setup and operations](verification-worker.md)
+- The owner confirmed the Day 16 web preview worked. Android acceptance was
+  not separately reported. Day 14 and 15 owner acceptance remains pending.
+  [Worker setup and operations](verification-worker.md)
 
 ## Day 15 verification
 
