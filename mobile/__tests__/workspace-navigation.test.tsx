@@ -74,6 +74,8 @@ const routes = {
   "publication-queue/index": () => <Text>Protected publication queue</Text>,
   "publication-queue/[id]": () => <Text>Protected publication preview</Text>,
   "publication-history": () => <Text>Protected publication history</Text>,
+  "ontology-evaluations/index": () => <Text>Protected ontology evaluations</Text>,
+  "ontology-evaluations/[id]": () => <Text>Protected ontology details</Text>,
   "auth/callback": Login,
   "update-password": Login,
 };
@@ -114,6 +116,13 @@ test("signed-out users cannot open facility details directly", async () => {
 test("a community member cannot open an admin report deep link", async () => {
   mockRole = "user";
   const app = await renderRouter(routes, { initialUrl: "/review-reports/94cc7100-65f3-5635-923d-07fdde6923f1" });
+  expect(await app.findByText("Hello, Test.")).toBeTruthy();
+  expect(app.getPathname()).toBe("/home");
+});
+
+test("a community member cannot open the ontology inspection deep link", async () => {
+  mockRole = "user";
+  const app = await renderRouter(routes, { initialUrl: "/ontology-evaluations/94cc7100-65f3-5635-923d-07fdde6923f1" });
   expect(await app.findByText("Hello, Test.")).toBeTruthy();
   expect(app.getPathname()).toBe("/home");
 });

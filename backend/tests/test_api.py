@@ -359,3 +359,75 @@ def test_unavailable_facility_details_return_safe_error(api):
     assert (
         client.get(f"/api/v1/facilities/{OTHER_ID}", headers=headers).status_code == 503
     )
+
+
+def test_ontology_catalog_and_evaluation_authorization(api):
+    client, calls, state, headers = api
+    assert client.get("/api/v1/ontology").status_code == 401
+    assert (
+        "AccessibilityRule"
+        in client.get("/api/v1/ontology", headers=headers).json()["classes"]
+    )
+    rules = client.get(
+        "/api/v1/ontology/rules?feature_type=wheelchair_ramp", headers=headers
+    ).json()
+    assert len(rules["rules"]) == 2
+    route = f"/api/v1/facilities/{OTHER_ID}/accessibility-evaluation"
+    assert client.get(route, headers=headers).status_code == 403
+    assert not any(call.url.path == "/rest/v1/accessibility_features" for call in calls)
+    state["role"] = "admin"
+    assert (
+        client.get(
+            "/api/v1/facilities/invalid/accessibility-evaluation", headers=headers
+        ).status_code
+        == 422
+    )
+    assert client.get(route, headers=headers).json()["results"] == []
+    state["facilities"][0]["status"] = "pending"
+    assert client.get(route, headers=headers).status_code == 404
+
+
+def test_evaluation_uses_only_published_fields_and_does_not_write(api):
+    client, calls, state, headers = api
+    state["role"] = "admin"
+    state["features"] = [
+        {
+            "id": OTHER_ID,
+            "feature_type": "wheelchair_ramp",
+            "is_available": False,
+            "condition": None,
+            "published_at": "2026-11-06T12:00:00Z",
+            "published_fields": ["slope_percent"],
+            "details": {"slope_percent": 11.5, "width_cm": 50},
+        },
+        {
+            "id": USER_ID,
+            "feature_type": "accessible_entrance",
+            "is_available": True,
+            "condition": None,
+            "details": {"door_width_cm": 100},
+        },
+    ]
+    response = client.get(
+        f"/api/v1/facilities/{OTHER_ID}/accessibility-evaluation", headers=headers
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["facility_name"] == "Test Clinic"
+    assert "overall_compliance" not in payload
+    assert [result["outcome"] for result in payload["results"]] == ["fail", "unknown"]
+    assert payload["results"][0]["input_value"] == 11.5
+    assert all(call.method == "GET" for call in calls)
+    assert not any("reports" in call.url.path for call in calls)
+
+
+def test_invalid_ontology_catalog_is_a_controlled_failure(api, monkeypatch):
+    client, _, _, headers = api
+
+    def invalid():
+        raise ValueError("private path")
+
+    monkeypatch.setattr("app.api.ontology.load_assets", invalid)
+    response = client.get("/api/v1/ontology", headers=headers)
+    assert response.status_code == 503
+    assert "private path" not in response.text

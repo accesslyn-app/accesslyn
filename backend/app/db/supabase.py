@@ -176,11 +176,12 @@ class Supabase:
         return facility
 
     async def facility_features(
-        self, facility_id: UUID, token: str
+        self, facility_id: UUID, token: str, *, check_facility: bool = True
     ) -> list[AccessibilityFeature]:
         # Check publication first, including for callers who can administer
         # unpublished records through other tools.
-        await self.facility_detail(facility_id, token)
+        if check_facility:
+            await self.facility_detail(facility_id, token)
         response = await self._get(
             "/rest/v1/accessibility_features",
             token,

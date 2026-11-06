@@ -1,0 +1,33 @@
+@prefix ax: <https://accesslyn.example/ontology/accessibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://accesslyn.example/ontology/accessibility> a owl:Ontology ;
+  owl:versionInfo "1.0.0" ;
+  rdfs:comment "Accesslyn's local accessibility vocabulary. Publication and rule evaluation are separate." .
+
+ax:MedicalFacility a owl:Class .
+ax:AccessibilityFeature a owl:Class .
+ax:Measurement a owl:Class .
+ax:AccessibilityRule a owl:Class .
+ax:Evidence a owl:Class .
+ax:AccessibilityReport a owl:Class .
+ax:PublicationRecord a owl:Class .
+ax:EvaluationResult a owl:Class .
+ax:StandardSource a owl:Class .
+
+ax:hasFeature a owl:ObjectProperty ; rdfs:domain ax:MedicalFacility ; rdfs:range ax:AccessibilityFeature .
+ax:hasMeasurement a owl:ObjectProperty ; rdfs:domain ax:AccessibilityFeature ; rdfs:range ax:Measurement .
+ax:supportedByEvidence a owl:ObjectProperty ; rdfs:domain ax:Measurement ; rdfs:range ax:Evidence .
+ax:derivedFromReport a owl:ObjectProperty ; rdfs:domain ax:PublicationRecord ; rdfs:range ax:AccessibilityReport .
+ax:publishedThrough a owl:ObjectProperty ; rdfs:domain ax:Measurement ; rdfs:range ax:PublicationRecord .
+ax:definedByStandard a owl:ObjectProperty ; rdfs:domain ax:AccessibilityRule ; rdfs:range ax:StandardSource .
+ax:evaluatesFeature a owl:ObjectProperty ; rdfs:domain ax:EvaluationResult ; rdfs:range ax:AccessibilityFeature .
+ax:appliesRule a owl:ObjectProperty ; rdfs:domain ax:EvaluationResult ; rdfs:range ax:AccessibilityRule .
+
+ax:measurementProperty a owl:DatatypeProperty ; rdfs:domain ax:Measurement ; rdfs:range xsd:string .
+ax:measurementUnit a owl:DatatypeProperty ; rdfs:domain ax:Measurement ; rdfs:range xsd:string .
+ax:measurementValue a owl:DatatypeProperty ; rdfs:domain ax:Measurement .
+ax:targetFeatureType a owl:DatatypeProperty ; rdfs:domain ax:AccessibilityRule ; rdfs:range xsd:string .
+ax:ruleVersion a owl:DatatypeProperty ; rdfs:domain ax:AccessibilityRule ; rdfs:range xsd:string .
