@@ -31,3 +31,10 @@ The database owns the conditional decision and audit transaction.
 
 Day 11 adds the [controlled publication API](publication.md). The database
 validates and applies the selected fields and writes the audit entry atomically.
+
+## Day 13 evidence analysis worker
+
+When explicitly enabled, FastAPI runs a bounded worker alongside the API.
+PostgreSQL owns the queue, lease, and attempt counter. The worker retrieves
+one private photo at a time and saves advisory findings through the job table.
+The bundled provider is a local mock. [Configuration and processing](ai.md)

@@ -55,3 +55,19 @@ See [admin moderation](moderation.md) for queue filters, decision inputs, and pr
 See the [publication API](publication.md) for preview tokens and selected fields.
 
 See the [ontology API](ontology.md#api) for vocabulary metadata, rule filtering, and administrator evaluation.
+
+## Advisory evidence analysis
+
+All three routes require an administrator session.
+
+- `POST /api/v1/admin/reports/{report_id}/ai-analysis` accepts
+  `{"image_ids":["<photo UUID>"]}` and returns `202` with the queued job ID.
+  An unrelated photo returns `422`, an already-active photo returns `409`,
+  and a disabled worker returns `503`.
+- `GET /api/v1/admin/ai-analysis/{job_id}` returns status, timestamps, versions,
+  validated findings, and a sanitized failure code when relevant.
+- `GET /api/v1/admin/reports/{report_id}/ai-analyses?limit=20&offset=0`
+  returns the report's analysis history, newest first, and whether new
+  requests are enabled.
+
+See the [evidence analysis guide](ai.md) for configuration and privacy.

@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import AnyHttpUrl
+from pydantic import AnyHttpUrl, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +13,15 @@ class Settings(BaseSettings):
     supabase_jwt_audience: str = "authenticated"
     cors_allowed_origins: str = "http://localhost:8082,http://localhost:8081"
     api_docs_enabled: bool = False
+    ai_evidence_enabled: bool = False
+    ai_evidence_timeout: float = Field(15, gt=0, le=30)
+    supabase_worker_key: SecretStr = SecretStr("")
+
+    @property
+    def ai_evidence_available(self) -> bool:
+        return self.ai_evidence_enabled and bool(
+            self.supabase_worker_key.get_secret_value()
+        )
 
     @property
     def origins(self) -> list[str]:

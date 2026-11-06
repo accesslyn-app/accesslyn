@@ -92,6 +92,9 @@ See the [publication guide](docs/publication.md).
 Day 12 adds an accessibility ontology, a versioned rule catalog, and
 read-only administrator evaluation. See the [ontology guide](docs/ontology.md).
 
+Day 13 adds an administrator-only photo analysis queue and advisory findings
+using a local mock. See the [evidence analysis guide](docs/ai.md).
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

@@ -4,13 +4,13 @@ import { ActivityIndicator, Text, TextInput, View } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
-import { ReportPhotos } from "@/components/reports/ReportPhotos";
+import { ReviewEvidence } from "@/components/reports/ReviewEvidence";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
 import { ApiError } from "@/services/apiClient";
 import { measurements } from "@/services/facilityService";
 import { isFacilityId } from "@/services/mapService";
-import { loadReviewDetail, loadReviewPhotos, submitDecision, type Decision } from "@/services/moderationService";
+import { loadReviewDetail, submitDecision, type Decision } from "@/services/moderationService";
 import { reportFeatureLabel, reportStatuses } from "@/services/reportService";
 
 function Review({ id }: { id: string }) {
@@ -82,7 +82,7 @@ function Review({ id }: { id: string }) {
           })}
           {!!report.facility_name && <WorkspaceLink href={{ pathname: "/facilities/[id]", params: { id: report.facility_id } }} label="Open facility" />}
         </AppCard>
-        <ReportPhotos id={id} loadPhotos={loadReviewPhotos} />
+        <ReviewEvidence id={id} />
         {report.status === "pending" ? (
           <AppCard title="Moderation decision">
             <Text style={styles.body}>A decision updates the report status. Facility accessibility data stays separate.</Text>

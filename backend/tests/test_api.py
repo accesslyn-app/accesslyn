@@ -81,6 +81,9 @@ def api():
                     and request.url.params["id"] == f"eq.{row['id']}"
                 ],
             )
+        if request.url.path == "/rest/v1/ai_analysis_jobs":
+            assert request.headers["authorization"] == f"Bearer {expected}"
+            return httpx.Response(200, json=state.get("analysis_jobs", []))
         if request.url.path == "/rest/v1/accessibility_features":
             assert request.url.params["facility_id"] == f"eq.{OTHER_ID}"
             assert request.url.params["facilities.status"] == "eq.verified"
@@ -431,3 +434,77 @@ def test_invalid_ontology_catalog_is_a_controlled_failure(api, monkeypatch):
     response = client.get("/api/v1/ontology", headers=headers)
     assert response.status_code == 503
     assert "private path" not in response.text
+
+
+def test_evidence_analysis_admin_guard_and_disabled(api):
+    client, _, state, headers = api
+    path = f"/api/v1/admin/reports/{OTHER_ID}/ai-analysis"
+    payload = {"image_ids": [USER_ID]}
+    assert client.post(path, json=payload).status_code == 401
+    assert client.post(path, headers=headers, json=payload).status_code == 403
+    state["role"] = "admin"
+    assert client.post(path, headers=headers, json={"image_ids": []}).status_code == 422
+    assert client.post(path, headers=headers, json=payload).status_code == 503
+
+
+def test_admin_queues_analysis_with_verified_identity(api):
+    from unittest.mock import AsyncMock
+
+    client, _, state, headers = api
+    state["role"] = "admin"
+    with patch(
+        "app.api.ai_analysis.AnalysisStore.enqueue", new_callable=AsyncMock
+    ) as enqueue:
+        enqueue.return_value = OTHER_ID
+        response = client.post(
+            f"/api/v1/admin/reports/{OTHER_ID}/ai-analysis",
+            headers=headers,
+            json={"image_ids": [USER_ID]},
+        )
+    assert response.status_code == 202
+    assert response.json() == {
+        "job_id": OTHER_ID,
+        "report_id": OTHER_ID,
+        "status": "queued",
+    }
+    assert enqueue.await_args.args[0]["p_admin"] == USER_ID
+    assert enqueue.await_args.args[0]["p_image"] == USER_ID
+
+
+def test_analysis_results_are_admin_only(api):
+    client, _, state, headers = api
+    path = f"/api/v1/admin/ai-analysis/{OTHER_ID}"
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=headers).status_code == 403
+    state["role"] = "admin"
+    assert client.get(path, headers=headers).status_code == 404
+    state["analysis_jobs"] = [
+        {
+            "id": OTHER_ID,
+            "report_id": OTHER_ID,
+            "image_id": USER_ID,
+            "status": "completed",
+            "model_id": "accesslyn-mock",
+            "model_version": "1",
+            "prompt_version": "evidence-v1",
+            "created_at": "2026-11-06T00:00:00Z",
+            "started_at": "2026-11-06T00:00:01Z",
+            "completed_at": "2026-11-06T00:00:02Z",
+            "attempt_count": 1,
+            "error_code": None,
+            "storage_path": "private",
+            "findings": [
+                {
+                    "feature_type": "wheelchair_ramp",
+                    "visual_presence": "uncertain",
+                    "limitations": ["no_scale"],
+                    "requires_human_review": True,
+                }
+            ],
+        }
+    ]
+    response = client.get(path, headers=headers)
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.json()["findings"][0]["requires_human_review"]
+    assert "storage_path" not in response.json()

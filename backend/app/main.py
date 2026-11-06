@@ -1,9 +1,12 @@
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.ai.evidence import MockEvidenceProvider
+from app.api.ai_analysis import router as ai_analysis_router
 from app.api.facilities import router as facilities_router
 from app.api.moderation import router as moderation_router
 from app.api.ontology import router as ontology_router
@@ -11,8 +14,10 @@ from app.api.publication import router as publication_router
 from app.api.reports import router as reports_router
 from app.api.routes import router
 from app.core.config import Settings, get_settings
+from app.db.ai_analysis import AnalysisStore
 from app.db.supabase import Supabase
 from app.schemas.account import Health
+from app.workers.ai_analysis import run_analysis_worker
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -22,7 +27,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         async with httpx.AsyncClient(timeout=5, follow_redirects=False) as client:
             app.state.supabase = Supabase(client, settings)
-            yield
+            worker = None
+            if settings.ai_evidence_available:
+                worker = asyncio.create_task(
+                    run_analysis_worker(
+                        AnalysisStore(app.state.supabase),
+                        MockEvidenceProvider(),
+                        settings.ai_evidence_timeout,
+                    )
+                )
+            try:
+                yield
+            finally:
+                if worker is not None:
+                    worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await worker
 
     app = FastAPI(
         title="Accesslyn API",
@@ -50,6 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(moderation_router)
     app.include_router(publication_router)
     app.include_router(ontology_router)
+    app.include_router(ai_analysis_router)
     return app
 
 
