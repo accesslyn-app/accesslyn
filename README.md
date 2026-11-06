@@ -95,6 +95,12 @@ read-only administrator evaluation. See the [ontology guide](docs/ontology.md).
 Day 13 adds an administrator-only photo analysis queue and advisory findings
 using a local mock. See the [evidence analysis guide](docs/ai.md).
 
+Day 14 adds advisory verification assessments, saved history, and stale-result
+indicators for administrators. [Assessment setup and testing](docs/verification.md)
+
+Day 15 adds a dry-run verification worker, a durable job queue with retry
+recovery, and an administrator monitoring screen. [Worker setup and testing](docs/verification-worker.md)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team
