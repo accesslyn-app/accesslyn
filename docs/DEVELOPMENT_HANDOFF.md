@@ -31,12 +31,14 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 10 | Admin counts, report queue, private evidence, review decisions, and audit records | `day10/admin-review` targets `main`. [PR #8](https://github.com/accesslyn-app/accesslyn/pull/8), merged as `2119b68` |
 | 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [PR #9](https://github.com/accesslyn-app/accesslyn/pull/9), merged as `9e2562d` |
 | 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
-| 13 | Private photo analysis queue, local mock provider, and advisory admin results | `feature/day13-ai-evidence-analysis` |
+| 13 | Private photo analysis queue, local mock provider, and advisory admin results | [PR #11](https://github.com/accesslyn-app/accesslyn/pull/11), merged as `be068c3` |
 
 ## Day 13 verification
 
-- Started from Day 12 PR #10. Migration 010 and the rollback regression
-  passed on Accesslyn Supabase.
+- Branch `feature/day13-ai-evidence-analysis` started from Day 12 PR #10.
+  Migration 010 and the rollback regression passed on Accesslyn Supabase.
+- Passed 89 backend tests, 47 app tests, Ruff, TypeScript, Expo lint, and web
+  and Android bundle exports.
 - The mock provider is `accesslyn-mock` version 1 with contract
   `evidence-v1`. Enable the worker with a server-side Supabase secret.
   External inference is disabled pending consent and privacy review.
