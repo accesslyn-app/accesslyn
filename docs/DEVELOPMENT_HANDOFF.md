@@ -30,13 +30,13 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [PR #7](https://github.com/accesslyn-app/accesslyn/pull/7), merged as `b0f636d` |
 | 10 | Admin counts, report queue, private evidence, review decisions, and audit records | `day10/admin-review` targets `main`. [PR #8](https://github.com/accesslyn-app/accesslyn/pull/8), merged as `2119b68` |
 | 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [PR #9](https://github.com/accesslyn-app/accesslyn/pull/9), merged as `9e2562d` |
-| 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | `day12/ontology-foundation` |
+| 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
 
 ## Day 12 verification
 
-- Backend and app suites cover rule boundaries, missing inputs, published-field
-  filtering, and administrator access. Ruff, TypeScript, Expo lint, and the web
-  and Android exports passed.
+- Passed 70 backend tests and 45 app tests, including rule boundaries, missing
+  inputs, published-field filtering, and administrator access. Ruff, TypeScript,
+  Expo lint, and web and Android exports passed.
 - No database migration is required. Administrator web and Android acceptance
   are pending. [Ontology and evaluation guide](ontology.md)
 
