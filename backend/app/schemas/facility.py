@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal, get_args
 from uuid import UUID
 
@@ -84,6 +85,8 @@ class AccessibilityFeature(BaseModel):
     is_available: bool
     condition: Literal["good", "moderate", "poor", "unknown"] | None
     details: dict[Measurement, float] = Field(default_factory=dict)
+    published_at: datetime | None = None
+    published_fields: list[str] = Field(default_factory=list)
 
     @field_validator("details", mode="before")
     @classmethod

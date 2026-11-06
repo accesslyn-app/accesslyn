@@ -29,6 +29,9 @@ function Routes() {
       >
         <Stack.Screen name="(admin)" />
         <Stack.Screen name="review-reports/[id]" />
+        <Stack.Screen name="publication-queue/index" />
+        <Stack.Screen name="publication-queue/[id]" />
+        <Stack.Screen name="publication-history" />
       </Stack.Protected>
     </Stack>
   );

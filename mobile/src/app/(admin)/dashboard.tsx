@@ -5,11 +5,13 @@ import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
+import { loadPublicationCount } from "@/services/publicationService";
 import { loadDashboard } from "@/services/moderationService";
 
 export default function Dashboard() {
   const { result, retry } = useBackendRequest(loadDashboard);
-  useFocusEffect(useCallback(() => { retry(); }, [retry]));
+  const { result: publication, retry: refreshPublications } = useBackendRequest(loadPublicationCount);
+  useFocusEffect(useCallback(() => { retry(); refreshPublications(); }, [retry, refreshPublications]));
   const counts = result.kind === "success" ? result.data : null;
   return (
     <AppScreen admin title="Admin Overview" description="Track community submissions and review pending accessibility reports.">
@@ -25,6 +27,15 @@ export default function Dashboard() {
             <View key={label} style={styles.control}><Text style={styles.body}>{label}</Text><Text style={styles.link}>{value}</Text></View>
           ))}
         </View>}
+      </AppCard>
+      <AppCard title="Accessibility publication">
+        {publication.kind === "success" && <Text style={styles.body}>Awaiting a decision: {publication.data.total}</Text>}
+        {publication.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading publication count" />}
+        {publication.kind === "error" && <><Notice error text={publication.message} /><Action secondary label="Retry publication count" onPress={refreshPublications} /></>}
+        <View style={styles.row}>
+          <WorkspaceLink href="/publication-queue" label="Publication queue" />
+          <WorkspaceLink href="/publication-history" label="Publication history" />
+        </View>
       </AppCard>
       <AppCard title="Your review workspace">
         <View style={styles.row}>

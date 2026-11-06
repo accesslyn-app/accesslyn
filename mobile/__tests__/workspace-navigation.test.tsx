@@ -36,6 +36,7 @@ jest.mock("@/services/reportService", () => ({
   reportPageSize: 20, loadMyReports: async () => ({ data: [] }),
   reportStatuses: { pending: "Pending", verified: "Verified", rejected: "Rejected" },
 }));
+jest.mock("@/services/publicationService", () => ({ loadPublicationCount: async () => ({ total: 0 }) }));
 jest.mock("@/services/moderationService", () => ({
   reviewPageSize: 20, loadDashboard: async () => ({}), loadReviewQueue: async () => ({ data: [] }),
 }));
@@ -70,6 +71,9 @@ const routes = {
   "facilities/[id]/report": () => <Text>Protected report form</Text>,
   "reports/[id]": () => <Text>Protected report details</Text>,
   "review-reports/[id]": () => <Text>Protected moderation details</Text>,
+  "publication-queue/index": () => <Text>Protected publication queue</Text>,
+  "publication-queue/[id]": () => <Text>Protected publication preview</Text>,
+  "publication-history": () => <Text>Protected publication history</Text>,
   "auth/callback": Login,
   "update-password": Login,
 };

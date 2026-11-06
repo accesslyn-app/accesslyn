@@ -86,6 +86,9 @@ See the [reporting guide](docs/reporting.md).
 Day 10: Live admin dashboard, report review, private evidence, and audit trail.
 See the [moderation guide](docs/moderation.md).
 
+Day 11: Administrator-controlled accessibility publication and audit history.
+See the [publication guide](docs/publication.md).
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team
