@@ -42,24 +42,34 @@ END $$;
 RESET ROLE;
 
 SET LOCAL ROLE accesslyn_verification_worker;
-DO $$ DECLARE claimed jsonb; evidence jsonb; job uuid; token uuid; BEGIN
+DO $$ DECLARE claimed jsonb; evidence jsonb; job uuid; token uuid; w uuid := gen_random_uuid(); BEGIN
  BEGIN
   PERFORM id FROM public.report_images LIMIT 1;
   RAISE EXCEPTION 'Worker read photos directly';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
- claimed := public.claim_verification_job(gen_random_uuid());
+ claimed := public.claim_verification_job(w);
  job := (claimed->>'id')::uuid;
  token := (claimed->>'claim_token')::uuid;
  evidence := public.verification_claim_evidence(job,token);
  IF evidence->>'report_id' IS DISTINCT FROM 'd1500000-0000-4000-8000-000000000004' THEN
   RAISE EXCEPTION 'Wrong evidence';
  END IF;
+ IF to_regprocedure('public.settle_verification_job_owned(uuid,uuid,uuid,jsonb,jsonb,text)') IS NOT NULL THEN
+ IF public.settle_verification_job_owned(w,job,gen_random_uuid(),NULL,NULL,'timeout') THEN
+  RAISE EXCEPTION 'Wrong token settled job';
+ END IF;
+ IF NOT public.settle_verification_job_owned(w,job,token,
+     jsonb_build_object('input_fingerprint',repeat('a',64),'outcome','insufficient_evidence'),evidence,NULL) THEN
+  RAISE EXCEPTION 'Valid claim did not complete';
+ END IF;
+ ELSE
  IF public.settle_verification_job(job,gen_random_uuid(),NULL,NULL,'timeout') THEN
   RAISE EXCEPTION 'Wrong token settled job';
  END IF;
  IF NOT public.settle_verification_job(job,token,
      jsonb_build_object('input_fingerprint',repeat('a',64),'outcome','insufficient_evidence'),evidence,NULL) THEN
   RAISE EXCEPTION 'Valid claim did not complete';
+ END IF;
  END IF;
 END $$;
 RESET ROLE;

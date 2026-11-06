@@ -60,3 +60,19 @@ def test_worker_compares_snapshot_and_settles_claim(case, error):
         None if error else EvidenceSnapshot.model_validate(EVIDENCE),
         error,
     )
+
+
+@pytest.mark.parametrize(
+    ("enabled", "age", "expected"),
+    [
+        (False, 0, "disabled"),
+        (True, None, "offline"),
+        (True, 44, "online"),
+        (True, 45, "stale"),
+        (True, 120, "offline"),
+    ],
+)
+def test_operational_health_thresholds(enabled, age, expected):
+    from app.api.verification_jobs import health_state
+
+    assert health_state(enabled, age, 45, 120) == expected

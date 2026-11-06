@@ -1,13 +1,40 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
 import { AssessmentDetails } from "@/components/reports/VerificationAssessment";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
-import { enqueueVerificationBatch, loadAutomation, loadVerificationJob, queueStates, stateLabels } from "@/services/verificationAutomationService";
+import { enqueueVerificationBatch, loadAutomation, loadJobEvents, loadVerificationJob, queueStates, retryVerificationJob, stateLabels } from "@/services/verificationAutomationService";
 
-function JobDetails({ id }: { id: string }) {
+function JobDetails({ id, onSelect, canRecover }: { id: string; onSelect: (id: string) => void; canRecover: boolean }) {
+  const [offset, setOffset] = useState(0);
+  const [reason, setReason] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const [error, setError] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const action = useRef<AbortController | null>(null);
+  useEffect(() => () => action.current?.abort(), []);
+  const eventLoad = useCallback((signal: AbortSignal) => loadJobEvents(id, offset, signal), [id, offset]);
+  const { result: events, retry: refreshEvents } = useBackendRequest(eventLoad);
+  const recovered = events.kind === "success" && events.data.data.some((event) => event.details.replacement_id);
+
+  async function recover() {
+    if (!reason.trim() || action.current) return;
+    const controller = new AbortController();
+    action.current = controller;
+    setBusy(true);
+    setError(false);
+    try {
+      const saved = await retryVerificationJob(id, reason.trim(), controller.signal);
+      if (!controller.signal.aborted) onSelect(saved.new_job_id);
+    } catch {
+      if (!controller.signal.aborted) setError(true);
+    } finally {
+      action.current = null;
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
   const load = useCallback((signal: AbortSignal) => loadVerificationJob(id, signal), [id]);
   const { result, retry } = useBackendRequest(load);
   return <AppCard title="Job details">
@@ -22,7 +49,38 @@ function JobDetails({ id }: { id: string }) {
       {result.data.error_code && <Text style={styles.body}>Failure · {result.data.error_code.replaceAll("_", " ")}</Text>}
       {result.data.status === "queued" && <Text style={styles.body}>Available {new Date(result.data.available_at).toLocaleString()}</Text>}
       <WorkspaceLink href={{ pathname: "/review-reports/[id]", params: { id: result.data.report_id } }} label="Open source report" />
+      {result.data.retry_of_job_id && <Action secondary label="Open original job" onPress={() => onSelect(result.data.retry_of_job_id!)} />}
+      {canRecover && result.data.status === "dead_letter" && !result.data.retry_of_job_id && !recovered &&
+        events.kind === "success" && offset === 0 && <>
+        <TextInput accessibilityLabel="Recovery reason" placeholder="Reason for retry" value={reason}
+          onChangeText={setReason} maxLength={300} editable={!busy && !confirm} style={styles.control} />
+        {confirm ? <>
+          <Text style={styles.body}>Queue one recovery job and keep the original failure history?</Text>
+          <Action label="Confirm retry" busy={busy} onPress={() => void recover()} />
+          {!busy && <Action secondary label="Cancel retry" onPress={() => setConfirm(false)} />}
+        </> : <Action secondary label="Review retry request" onPress={() => {
+          setError(!reason.trim());
+          if (reason.trim()) setConfirm(true);
+        }} />}
+        {error && <Notice error text={reason.trim() ? "Retry was rejected. Refresh and check whether this job has already been recovered." : "Enter a recovery reason."} />}
+      </>}
       {result.data.assessment_id && <AssessmentDetails id={result.data.assessment_id} />}
+    </>}
+    <Text style={styles.link}>Execution history</Text>
+    {events.kind === "loading" && <Text style={styles.body}>Loading execution events…</Text>}
+    {events.kind === "error" && <Action secondary label="Retry execution history" onPress={refreshEvents} />}
+    {events.kind === "success" && <>
+      {!events.data.data.length && <Text style={styles.body}>No execution events on this page.</Text>}
+      {events.data.data.map((event) => <View key={event.id}>
+        <Text style={styles.body}>{event.action.replace(/^verification_/, "").replaceAll("_", " ")} · {new Date(event.created_at).toLocaleString()}</Text>
+        {event.details.error_code && <Text style={styles.body}>{event.details.error_code.replaceAll("_", " ")}</Text>}
+        {event.details.reason && <Text style={styles.body}>{event.details.reason}</Text>}
+        {event.details.replacement_id && <Action secondary label="Open replacement job" onPress={() => onSelect(event.details.replacement_id!)} />}
+      </View>)}
+      <View style={styles.row}>
+        {offset > 0 && <Action secondary label="Newer execution events" onPress={() => setOffset(offset - 20)} />}
+        {events.data.data.length === 20 && <Action secondary label="Older execution events" onPress={() => setOffset(offset + 20)} />}
+      </View>
     </>}
   </AppCard>;
 }
@@ -67,11 +125,15 @@ function Automation() {
       {result.kind === "loading" && <Text style={styles.body}>Loading automation…</Text>}
       {result.kind === "error" && <Notice error text={result.message} />}
       {result.kind === "success" && <>
+        <Text style={styles.body}>Worker health: {result.data.summary.health} · Active workers: {result.data.summary.active_workers}</Text>
+        <Text style={styles.body}>Last heartbeat: {result.data.summary.last_heartbeat_at ? new Date(result.data.summary.last_heartbeat_at).toLocaleString() : "None yet"}</Text>
+        <Text style={styles.body}>Ready: {result.data.metrics.ready} · Expired leases: {result.data.metrics.stale_leases}</Text>
+        <Text style={styles.body}>Average job duration: {result.data.metrics.average_duration_seconds?.toFixed(1) ?? "—"} seconds</Text>
         <View style={styles.row}>
           {queueStates.map((state) => <Text key={state} style={styles.body}>{stateLabels[state]}: {result.data.summary[state]}</Text>)}
         </View>
         <Text style={styles.body}>Last completion: {result.data.summary.last_completed_at ? new Date(result.data.summary.last_completed_at).toLocaleString() : "None yet"}</Text>
-        <Text style={styles.body}>Success rate over 24 hours: {result.data.summary.success_rate_24h === null ? "No terminal jobs" : `${result.data.summary.success_rate_24h}%`}</Text>
+        <Text style={styles.body}>Success rate over 24 hours: {result.data.metrics.terminal_success_rate === null ? "No terminal jobs" : `${result.data.metrics.terminal_success_rate}%`}</Text>
         {result.data.summary.enqueue_configured ? <>
           <Text style={styles.body}>Candidate batch {batchOffset / 25 + 1} · Up to 25 reports</Text>
           <View style={styles.row}>
@@ -92,7 +154,9 @@ function Automation() {
         {result.data.jobs.length === 20 && offset < 10000 && <Action secondary label="Older jobs" onPress={() => setOffset(offset + 20)} />}
       </View>
     </AppCard>}
-    {selected && <JobDetails id={selected} key={`${selected}-${revision}`} />}
+    {selected && <JobDetails id={selected} key={`${selected}-${revision}`}
+      canRecover={result.kind === "success" && result.data.summary.enqueue_configured}
+      onSelect={(jobId) => { setSelected(jobId); retry(); }} />}
   </>;
 }
 

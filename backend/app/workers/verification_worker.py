@@ -12,10 +12,10 @@ from app.verification.assessment import EvidenceSnapshot, compare
 log = logging.getLogger(__name__)
 
 
-async def process_job(queue, job):
+async def process_job(queue, job, timeout=60):
     snapshot = result = error = None
     try:
-        async with asyncio.timeout(60):
+        async with asyncio.timeout(timeout):
             evidence = await queue.evidence(job)
             if evidence is None:
                 error = "report_ineligible"
@@ -42,9 +42,10 @@ async def process_job(queue, job):
 
 
 class Queue:
-    def __init__(self, connection, connection_error):
+    def __init__(self, connection, connection_error, worker):
         self.connection = connection
         self.connection_error = connection_error
+        self.worker = worker
 
     async def scalar(self, statement, args):
         cursor = await self.connection.execute(statement, args)
@@ -60,8 +61,9 @@ class Queue:
         from psycopg.types.json import Jsonb
 
         return await self.scalar(
-            "SELECT public.settle_verification_job(%s,%s,%s,%s,%s)",
+            "SELECT public.settle_verification_job_owned(%s,%s,%s,%s,%s,%s)",
             (
+                self.worker,
                 job["id"],
                 job["claim_token"],
                 Jsonb(result.model_dump(mode="json")) if result else None,
@@ -71,36 +73,82 @@ class Queue:
         )
 
 
-async def run(dsn):
+async def record_heartbeats(connect, worker, active, stop, interval, connection_error):
+    async def send(status, job=None):
+        try:
+            async with await connect() as connection:
+                await connection.execute(
+                    "SELECT public.verification_heartbeat(%s,%s,%s)",
+                    (worker, status, job),
+                )
+        except connection_error:
+            log.warning("Verification heartbeat could not be recorded.")
+
+    while not stop.is_set():
+        job = active[0]
+        await send("busy" if job else "idle", job)
+        try:
+            await asyncio.wait_for(stop.wait(), interval)
+        except TimeoutError:
+            pass
+    await send("stopping")
+
+
+async def run(dsn, settings):
     import psycopg
 
+    async def connect():
+        return await psycopg.AsyncConnection.connect(
+            dsn,
+            autocommit=True,
+            connect_timeout=5,
+            options="-c statement_timeout=10000 -c lock_timeout=5000",
+        )
+
     stop = asyncio.Event()
+    heartbeat_stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     for signum in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(signum, stop.set)
     worker = uuid4()
-    while not stop.is_set():
-        try:
-            async with await psycopg.AsyncConnection.connect(
-                dsn,
-                autocommit=True,
-                connect_timeout=5,
-                options="-c statement_timeout=10000 -c lock_timeout=5000",
-            ) as connection:
-                queue = Queue(connection, psycopg.Error)
-                while not stop.is_set():
-                    job = await queue.scalar(
-                        "SELECT public.claim_verification_job(%s)", (worker,)
-                    )
-                    if job:
-                        await process_job(queue, job)
-                    else:
-                        await wait(stop)
-        except psycopg.Error:
-            log.warning(
-                "Verification database operation failed; lease recovery will retry abandoned work."
-            )
-            await wait(stop)
+    active = [None]
+    heartbeat = asyncio.create_task(
+        record_heartbeats(
+            connect,
+            worker,
+            active,
+            heartbeat_stop,
+            settings.verification_heartbeat_seconds,
+            psycopg.Error,
+        )
+    )
+    try:
+        while not stop.is_set():
+            try:
+                async with await connect() as connection:
+                    queue = Queue(connection, psycopg.Error, worker)
+                    while not stop.is_set():
+                        job = await queue.scalar(
+                            "SELECT public.claim_verification_job(%s)", (worker,)
+                        )
+                        if not job:
+                            await wait(stop)
+                            continue
+                        active[0] = job["id"]
+                        try:
+                            await process_job(
+                                queue, job, settings.verification_timeout_seconds
+                            )
+                        finally:
+                            active[0] = None
+            except psycopg.Error:
+                log.warning(
+                    "Verification database operation failed; lease recovery will retry abandoned work."
+                )
+                await wait(stop)
+    finally:
+        heartbeat_stop.set()
+        await heartbeat
 
 
 async def wait(stop):
@@ -112,7 +160,10 @@ async def wait(stop):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    worker_dsn = get_settings().verification_worker_dsn.get_secret_value()
+    settings = get_settings()
+    if not settings.verification_worker_enabled:
+        raise SystemExit("Verification worker is disabled.")
+    worker_dsn = settings.verification_worker_dsn.get_secret_value()
     if not worker_dsn:
         raise SystemExit("Set VERIFICATION_WORKER_DSN for the scoped worker login.")
-    asyncio.run(run(worker_dsn))
+    asyncio.run(run(worker_dsn, settings))

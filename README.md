@@ -101,6 +101,9 @@ indicators for administrators. [Assessment setup and testing](docs/verification.
 Day 15 adds a dry-run verification worker, a durable job queue with retry
 recovery, and an administrator monitoring screen. [Worker setup and testing](docs/verification-worker.md)
 
+Day 16 adds worker heartbeats, execution history, operational metrics, and
+admin recovery for dead-letter jobs. [Worker operations guide](docs/verification-worker.md#day-16-reliability-and-recovery)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

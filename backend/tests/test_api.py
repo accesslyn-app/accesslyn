@@ -578,3 +578,20 @@ def test_verification_automation_requires_admin_and_enforces_dry_run(api):
             ).status_code
             == 422
         )
+
+
+def test_worker_reliability_endpoints_require_admin(api):
+    client, _, state, headers = api
+    prefix = "/api/v1/admin"
+    metrics = f"{prefix}/verification-worker/metrics"
+    events = f"{prefix}/verification-jobs/{OTHER_ID}/events"
+    retry = f"{prefix}/verification-jobs/{OTHER_ID}/retry"
+    assert client.get(metrics).status_code == 401
+    assert client.get(metrics, headers=headers).status_code == 403
+    assert client.get(events, headers=headers).status_code == 403
+    assert (
+        client.post(retry, headers=headers, json={"reason": "test"}).status_code == 403
+    )
+    state["role"] = "admin"
+    assert client.get(f"{metrics}?window_hours=169", headers=headers).status_code == 422
+    assert client.post(retry, headers=headers, json={"reason": " "}).status_code == 422
