@@ -33,6 +33,7 @@ function Routes() {
         <Stack.Screen name="publication-queue/[id]" />
         <Stack.Screen name="publication-history" />
         <Stack.Screen name="ontology-evaluations/index" />
+        <Stack.Screen name="verification-automation" />
         <Stack.Screen name="ontology-evaluations/[id]" />
       </Stack.Protected>
     </Stack>

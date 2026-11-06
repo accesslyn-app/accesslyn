@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     api_docs_enabled: bool = False
     ai_evidence_enabled: bool = False
     ai_evidence_timeout: float = Field(15, gt=0, le=30)
+    verification_worker_dsn: SecretStr = SecretStr("")
     supabase_worker_key: SecretStr = SecretStr("")
 
     @property

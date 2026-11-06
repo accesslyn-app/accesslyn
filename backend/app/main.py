@@ -14,6 +14,7 @@ from app.api.publication import router as publication_router
 from app.api.reports import router as reports_router
 from app.api.routes import router
 from app.api.verification import router as verification_router
+from app.api.verification_jobs import router as verification_jobs_router
 from app.core.config import Settings, get_settings
 from app.db.ai_analysis import AnalysisStore
 from app.db.supabase import Supabase
@@ -73,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(ontology_router)
     app.include_router(ai_analysis_router)
     app.include_router(verification_router)
+    app.include_router(verification_jobs_router)
     return app
 
 
