@@ -19,7 +19,7 @@ function presence(value: boolean | null) {
   return value === null ? "Unknown" : value ? "Present" : "Absent";
 }
 
-function Details({ id }: { id: string }) {
+export function AssessmentDetails({ id }: { id: string }) {
   const load = useCallback((signal: AbortSignal) => loadAssessment(id, signal), [id]);
   const { result, retry } = useBackendRequest(load);
   if (result.kind === "loading") return <Text style={styles.body}>Loading assessment…</Text>;
@@ -115,6 +115,6 @@ export function VerificationAssessment({ reportId }: { reportId: string }) {
           <Action secondary label="Older assessments" onPress={() => setOffset(offset + assessmentPageSize)} />}
       </View>
     </>}
-    {selected && <Details id={selected} key={`${selected}-${revision}`} />}
+    {selected && <AssessmentDetails id={selected} key={`${selected}-${revision}`} />}
   </AppCard>;
 }

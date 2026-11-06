@@ -559,3 +559,22 @@ def test_verification_requires_admin_and_reuses_unchanged_snapshot(api):
     assert second.json()["reused"]
     assert first.json()["assessment_id"] == second.json()["assessment_id"]
     assert save.await_args_list[0].kwargs == save.await_args_list[1].kwargs
+
+
+def test_verification_automation_requires_admin_and_enforces_dry_run(api):
+    client, _, state, headers = api
+    jobs = "/api/v1/admin/verification-jobs"
+    assert client.get(jobs).status_code == 401
+    assert client.get(jobs, headers=headers).status_code == 403
+    assert (
+        client.post(f"{jobs}/enqueue-batch", headers=headers, json={}).status_code
+        == 403
+    )
+    state["role"] = "admin"
+    for payload in ({"dry_run": False}, {"limit": 26}, {"offset": -1}):
+        assert (
+            client.post(
+                f"{jobs}/enqueue-batch", headers=headers, json=payload
+            ).status_code
+            == 422
+        )

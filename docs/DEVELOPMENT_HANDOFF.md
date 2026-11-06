@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–14
+## Days 1–15
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -33,6 +33,14 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
 | 13 | Private photo analysis queue, local mock provider, and advisory admin results | [PR #11](https://github.com/accesslyn-app/accesslyn/pull/11), merged as `be068c3` |
 | 14 | Advisory verification assessments, immutable history, and admin review panel | [PR #12](https://github.com/accesslyn-app/accesslyn/pull/12), merged as `f396319` |
+| 15 | Dry-run verification worker, durable queue, and admin monitoring | `feature/day15-verification-worker` |
+
+## Day 15 verification
+
+- Started from Day 14 PR #12. Migration 012 is live in Accesslyn Supabase.
+  Day 14 and Day 15 rollback fixtures passed after migration 012.
+- The separate worker requires a scoped PostgreSQL login. Live worker and
+  owner acceptance are pending. [Worker setup and testing](verification-worker.md)
 
 ## Day 14 verification
 
@@ -156,4 +164,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Confirm the Day 15 scope in Project.
+Confirm the Day 16 scope in Project.

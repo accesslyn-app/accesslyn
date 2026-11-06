@@ -38,3 +38,9 @@ When explicitly enabled, FastAPI runs a bounded worker alongside the API.
 PostgreSQL owns the queue, lease, and attempt counter. The worker retrieves
 one private photo at a time and saves advisory findings through the job table.
 The bundled provider is a local mock. [Configuration and processing](ai.md)
+
+## Day 15 verification worker
+
+Run the separate dry-run process with
+`python -m app.workers.verification_worker` from `backend/`.
+[Configure the scoped login and test the queue](verification-worker.md).

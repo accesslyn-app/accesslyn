@@ -142,3 +142,10 @@ in `database/tests/day13_ai_analysis.sql` after applying the migration.
 `011_verification_assessments.sql` adds immutable administrator assessment
 history and two RPCs for linked evidence selection and trusted backend saves.
 The rollback fixture is `database/tests/day14_verification.sql`.
+
+## Migration 012
+
+`012_verification_jobs.sql` creates the durable verification queue, admin
+read policy, scoped worker role, and lease-based claim and settlement
+functions. `database/tests/day15_verification_jobs.sql` checks these
+boundaries with rollback fixtures.

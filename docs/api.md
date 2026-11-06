@@ -74,3 +74,13 @@ See the [evidence analysis guide](ai.md) for configuration and privacy.
 
 See the [verification assessment API](verification.md#api) for administrator
 creation, history, and detail routes.
+
+## Verification automation
+
+- `GET /api/v1/admin/verification-jobs` lists jobs with status and report
+  filters and offset pagination.
+- `GET /api/v1/admin/verification-jobs/{job_id}` shows execution details.
+- `POST /api/v1/admin/verification-jobs/enqueue-batch` accepts a bounded
+  `limit`, `offset`, and `dry_run: true` and returns `202`.
+- `GET /api/v1/admin/verification-worker/status` reports counts and recent
+  completions. [Setup and operation](verification-worker.md)
