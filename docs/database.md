@@ -129,3 +129,10 @@ client report updates through the decision function. See [moderation](moderation
 Migration `009_accessibility_publication.sql` adds public per-field publication
 metadata and uses the existing private audit log for report provenance. See
 [controlled publication](publication.md).
+
+## Migration 010
+
+`010_ai_analysis.sql` creates the evidence-analysis queue, admin read policy,
+and backend-only enqueue and claim functions. Findings are stored with the job
+so completion and its results are written together. Run the rollback fixture
+in `database/tests/day13_ai_analysis.sql` after applying the migration.

@@ -14,6 +14,17 @@ FIELDS = "id,facility_id,user_id,feature_type,status,created_at,facilities(name)
 DETAIL_FIELDS = FIELDS + ",description,is_available,measurements"
 
 
+def safe_photo_path(path: str, prefix: str) -> bool:
+    if not path.startswith(prefix):
+        return False
+    name = path[len(prefix) :]
+    return bool(
+        name
+        and name not in (".", "..")
+        and not any(char in name for char in ("/", "\\", "%", "?", "#"))
+    )
+
+
 def unavailable() -> HTTPException:
     return HTTPException(503, "Report service temporarily unavailable.")
 
@@ -194,14 +205,7 @@ class Reports:
         for row in rows:
             path = row["storage_path"]
             # Allow existing files with safe names. Reject path traversal and encoded delimiters.
-            if (
-                not path.startswith(prefix)
-                or not path[len(prefix) :]
-                or any(
-                    char in path[len(prefix) :] for char in ("/", "\\", "%", "?", "#")
-                )
-                or path[len(prefix) :] in (".", "..")
-            ):
+            if not safe_photo_path(path, prefix):
                 continue
 
             signed = (
