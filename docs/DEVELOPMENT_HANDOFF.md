@@ -33,12 +33,14 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
 | 13 | Private photo analysis queue, local mock provider, and advisory admin results | [PR #11](https://github.com/accesslyn-app/accesslyn/pull/11), merged as `be068c3` |
 | 14 | Advisory verification assessments, immutable history, and admin review panel | [PR #12](https://github.com/accesslyn-app/accesslyn/pull/12), merged as `f396319` |
-| 15 | Dry-run verification worker, durable queue, and admin monitoring | `feature/day15-verification-worker` |
+| 15 | Dry-run verification worker, durable queue, and admin monitoring | [PR #13](https://github.com/accesslyn-app/accesslyn/pull/13), merged as `7557c6f` |
 
 ## Day 15 verification
 
 - Started from Day 14 PR #12. Migration 012 is live in Accesslyn Supabase.
   Day 14 and Day 15 rollback fixtures passed after migration 012.
+- Passed 102 backend tests, 48 app tests, Ruff, TypeScript, Expo lint,
+  and web and Android bundle exports.
 - The separate worker requires a scoped PostgreSQL login. Live worker and
   owner acceptance are pending. [Worker setup and testing](verification-worker.md)
 
