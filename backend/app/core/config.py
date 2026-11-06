@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import AnyHttpUrl, Field, SecretStr
+from pydantic import AnyHttpUrl, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,8 +15,23 @@ class Settings(BaseSettings):
     api_docs_enabled: bool = False
     ai_evidence_enabled: bool = False
     ai_evidence_timeout: float = Field(15, gt=0, le=30)
+    verification_worker_enabled: bool = True
+    verification_heartbeat_seconds: int = Field(15, ge=1, le=300)
+    verification_stale_seconds: int = Field(45, ge=2, le=1800)
+    verification_offline_seconds: int = Field(120, ge=3, le=3600)
+    verification_timeout_seconds: int = Field(60, ge=1, le=90)
     verification_worker_dsn: SecretStr = SecretStr("")
     supabase_worker_key: SecretStr = SecretStr("")
+
+    @model_validator(mode="after")
+    def verification_health_thresholds(self):
+        if (
+            not self.verification_heartbeat_seconds
+            < self.verification_stale_seconds
+            < self.verification_offline_seconds
+        ):
+            raise ValueError("Verification heartbeat thresholds must increase.")
+        return self
 
     @property
     def ai_evidence_available(self) -> bool:

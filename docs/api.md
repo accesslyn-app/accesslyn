@@ -84,3 +84,13 @@ creation, history, and detail routes.
   `limit`, `offset`, and `dry_run: true` and returns `202`.
 - `GET /api/v1/admin/verification-worker/status` reports counts and recent
   completions. [Setup and operation](verification-worker.md)
+
+### Day 16 operations
+
+- The verification worker status endpoint also reports health and heartbeat.
+- `GET /api/v1/admin/verification-worker/metrics?window_hours=24` reports queue
+  and windowed terminal metrics.
+- `GET /api/v1/admin/verification-jobs/{job_id}/events` returns paginated audit
+  history, newest first.
+- `POST /api/v1/admin/verification-jobs/{job_id}/retry` accepts a recovery
+  reason and creates one linked replacement for an eligible dead-letter job.

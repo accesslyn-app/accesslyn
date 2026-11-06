@@ -62,3 +62,28 @@ for batch insertion. The separate worker login can invoke only claim,
 claim-scoped evidence, and settlement functions for this workflow. It cannot
 read private image tables directly or write report, publication, or rating
 records. Keep both credentials out of Expo, source control, and shared logs.
+
+## Day 16 reliability and recovery
+
+Apply migration 013 before restarting the updated worker. Its settlement RPC
+requires the instance UUID, claim token, and an unexpired lease. The previous
+settlement RPC is internal. Completion and its audit event commit together.
+
+The worker reports a heartbeat every 15 seconds by default. The dashboard
+shows online below 45 seconds, stale from 45 seconds, and offline from 120
+seconds or after a graceful stop. A new process gets a fresh UUID. Set
+`VERIFICATION_WORKER_ENABLED=false` to disable the process and label it
+disabled. The interval, thresholds, and assessment timeout can be set in the
+backend environment. Leases stay at 120 seconds with three automatic attempts.
+
+From **Admin Overview → Verification automation**, refresh the dashboard to
+see heartbeat, ready jobs, expired leases, and 24-hour metrics. Open a job for
+its paginated audit history. For an original dead-letter job, enter a reason
+and confirm one recovery. The original is retained and linked to its replacement.
+Recovery recalculates the fingerprint and reuses an equivalent saved
+assessment if available. The 24-hour recovery success metric divides completed
+jobs by completed plus dead-letter jobs. Average duration uses the original
+start time through completion, including any backoff during that interval.
+
+Run `database/tests/day16_worker_reliability.sql` for rollback verification
+of fencing, heartbeat permissions, recovery linkage, and advisory-only writes.

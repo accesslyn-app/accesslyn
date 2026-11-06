@@ -149,3 +149,9 @@ The rollback fixture is `database/tests/day14_verification.sql`.
 read policy, scoped worker role, and lease-based claim and settlement
 functions. `database/tests/day15_verification_jobs.sql` checks these
 boundaries with rollback fixtures.
+
+## Migration 013
+
+`013_verification_worker_reliability.sql` adds worker heartbeats, linked
+recovery jobs, audit event indexing, and worker-instance fencing. Existing
+Day 15 events remain available in the audit log.
