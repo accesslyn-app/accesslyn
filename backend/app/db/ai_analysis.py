@@ -23,26 +23,10 @@ class AnalysisStore:
     def __init__(self, db: Supabase):
         self.db = db
 
-    def worker_endpoint(self, path: str):
-        origin = self.db.settings.supabase_url
-        key = self.db.settings.supabase_worker_key.get_secret_value()
-        if (
-            not self.db.settings.ai_evidence_available
-            or not origin
-            or origin.scheme != "https"
-        ):
-            raise unavailable()
-        headers = {"apikey": key}
-        if not key.startswith("sb_secret_"):
-            headers["Authorization"] = f"Bearer {key}"
-        return f"{str(origin).rstrip('/')}{path}", headers
-
     async def request(self, method, path, **kwargs):
-        url, headers = self.worker_endpoint(path)
-        try:
-            return await self.db.client.request(method, url, headers=headers, **kwargs)
-        except httpx.RequestError:
-            raise unavailable() from None
+        if not self.db.settings.ai_evidence_available:
+            raise unavailable()
+        return await self.db.worker_request(method, path, **kwargs)
 
     async def enqueue(self, values: dict) -> UUID:
         response = await self.request(
@@ -105,7 +89,7 @@ class AnalysisStore:
         path = row["storage_path"]
         if not safe_photo_path(path, f"{owner}/{job['report_id']}/"):
             raise EvidenceError("image_unavailable")
-        url, headers = self.worker_endpoint(
+        url, headers = self.db.worker_endpoint(
             f"{STORAGE}/authenticated/{BUCKET}/{quote(path, safe='/')}"
         )
         try:

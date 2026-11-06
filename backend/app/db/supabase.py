@@ -60,6 +60,23 @@ class Supabase:
         except httpx.RequestError:
             raise unavailable() from None
 
+    def worker_endpoint(self, path: str) -> tuple[str, dict[str, str]]:
+        origin = self.settings.supabase_url
+        key = self.settings.supabase_worker_key.get_secret_value()
+        if not key or not origin or origin.scheme != "https":
+            raise unavailable()
+        headers = {"apikey": key}
+        if not key.startswith("sb_secret_"):
+            headers["Authorization"] = f"Bearer {key}"
+        return f"{str(origin).rstrip('/')}{path}", headers
+
+    async def worker_request(self, method: str, path: str, **options) -> httpx.Response:
+        url, headers = self.worker_endpoint(path)
+        try:
+            return await self.client.request(method, url, headers=headers, **options)
+        except httpx.RequestError:
+            raise unavailable() from None
+
     async def _get(self, path: str, token: str, **params: str) -> httpx.Response:
         response = await self.request("GET", path, token, params=params)
         if response.status_code in (401, 403):

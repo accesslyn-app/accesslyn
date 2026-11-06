@@ -508,3 +508,54 @@ def test_analysis_results_are_admin_only(api):
     assert response.headers["Cache-Control"] == "no-store"
     assert response.json()["findings"][0]["requires_human_review"]
     assert "storage_path" not in response.json()
+
+
+def test_verification_requires_admin_and_reuses_unchanged_snapshot(api):
+    from unittest.mock import AsyncMock
+
+    client, _, state, headers = api
+    path = f"/api/v1/admin/reports/{OTHER_ID}/verification-assessments"
+    assert client.post(path, json={}).status_code == 401
+    assert client.post(path, headers=headers, json={}).status_code == 403
+    state["role"] = "admin"
+    evidence = {
+        "report_id": OTHER_ID,
+        "report_updated_at": "2026-11-06T12:00:00Z",
+        "facility_id": USER_ID,
+        "feature_type": "wheelchair_ramp",
+        "status": "pending",
+        "is_available": True,
+        "measurements": {"width_cm": 100, "slope_percent": 7},
+    }
+    with (
+        patch("app.db.supabase.Supabase.request", autospec=True) as request,
+        patch(
+            "app.db.supabase.Supabase.worker_request", new_callable=AsyncMock
+        ) as save,
+    ):
+        token = access_token()
+
+        async def upstream(_self, method, route, _token, **_options):
+            if route == "/auth/v1/user":
+                return httpx.Response(
+                    200, json={"id": USER_ID, "email": "test@example.invalid"}
+                )
+            if route == "/rest/v1/profiles":
+                return httpx.Response(
+                    200, json=[{"id": USER_ID, "full_name": None, "role": "admin"}]
+                )
+            assert (method, route) == ("POST", "/rest/v1/rpc/verification_evidence")
+            return httpx.Response(200, json=evidence)
+
+        request.side_effect = upstream
+        save.side_effect = [
+            httpx.Response(200, json={"id": OTHER_ID, "reused": reused})
+            for reused in (False, True)
+        ]
+        headers = {"Authorization": f"Bearer {token}"}
+        first = client.post(path, headers=headers, json={})
+        second = client.post(path, headers=headers, json={})
+    assert (first.status_code, second.status_code) == (201, 200)
+    assert second.json()["reused"]
+    assert first.json()["assessment_id"] == second.json()["assessment_id"]
+    assert save.await_args_list[0].kwargs == save.await_args_list[1].kwargs

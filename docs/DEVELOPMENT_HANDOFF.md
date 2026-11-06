@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–13
+## Days 1–14
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -32,6 +32,15 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [PR #9](https://github.com/accesslyn-app/accesslyn/pull/9), merged as `9e2562d` |
 | 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
 | 13 | Private photo analysis queue, local mock provider, and advisory admin results | [PR #11](https://github.com/accesslyn-app/accesslyn/pull/11), merged as `be068c3` |
+| 14 | Advisory verification assessments, immutable history, and admin review panel | `feature/day14-verification` |
+
+## Day 14 verification
+
+- Migration 011 applied to Accesslyn Supabase. The rollback fixture passed
+  for role boundaries, published-field selection, idempotency, and source
+  data isolation.
+- New assessments use the backend-only Supabase key. Web and Android owner
+  acceptance are pending. [Setup and verification guide](verification.md)
 
 ## Day 13 verification
 
@@ -43,8 +52,8 @@ the caller's role. Existing row-level security (RLS) protects records.
   `evidence-v1`. Enable the worker with a server-side Supabase secret.
   External inference is disabled pending consent and privacy review.
 - Open a report with an attached photo in the administrator **Review reports**
-  screen to request and inspect analysis. Owner web and Android acceptance
-  are pending. [Setup, privacy, and testing](ai.md)
+  screen to request and inspect analysis. The owner reported that the Day 13
+  preview was working. Android acceptance was not separately reported. [Setup, privacy, and testing](ai.md)
 
 ## Day 12 verification
 
@@ -145,4 +154,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Confirm the Day 14 automation scope in Project.
+Confirm the Day 15 scope in Project.
