@@ -41,6 +41,7 @@ export default function Dashboard() {
         <View style={styles.row}>
           <WorkspaceLink href="/(admin)/review-reports" label="Review reports" />
           <WorkspaceLink href="/(admin)/manage-facilities" label="Manage facilities" />
+          <WorkspaceLink href="/ontology-evaluations" label="Ontology evaluations" />
         </View>
       </AppCard>
     </AppScreen>

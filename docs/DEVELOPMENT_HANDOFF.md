@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–11
+## Days 1–12
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -30,6 +30,15 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [PR #7](https://github.com/accesslyn-app/accesslyn/pull/7), merged as `b0f636d` |
 | 10 | Admin counts, report queue, private evidence, review decisions, and audit records | `day10/admin-review` targets `main`. [PR #8](https://github.com/accesslyn-app/accesslyn/pull/8), merged as `2119b68` |
 | 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [PR #9](https://github.com/accesslyn-app/accesslyn/pull/9), merged as `9e2562d` |
+| 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | `day12/ontology-foundation` |
+
+## Day 12 verification
+
+- Backend and app suites cover rule boundaries, missing inputs, published-field
+  filtering, and administrator access. Ruff, TypeScript, Expo lint, and the web
+  and Android exports passed.
+- No database migration is required. Administrator web and Android acceptance
+  are pending. [Ontology and evaluation guide](ontology.md)
 
 ## Day 11 verification
 
@@ -38,8 +47,8 @@ the caller's role. Existing row-level security (RLS) protects records.
 - Applied migration 009. Live SQL tests passed for selected-field publication,
   stale preview rejection, duplicate decisions, dismissal, private audit
   metadata, and atomic rollback. Earlier database security checks passed.
-- Live publication was exercised with rolled-back fixtures. Owner admin and
-  Android acceptance remain pending. [Publication guide](publication.md)
+- Live publication was exercised with rolled-back fixtures. The owner reported
+  that Day 11 was working. [Publication guide](publication.md)
 
 ## Day 10 verification
 
@@ -91,13 +100,15 @@ The API exposes health, signed-in identity and profile, admin status, facility
 list and GeoJSON, facility detail, accessibility features, and report submission,
 history, details, and private photos. Day 10 adds admin counts, queue,
 review details, signed evidence, and a decision endpoint. Day 11 adds
-publication candidates, preview, publish, dismiss, and history.
+publication candidates, preview, publish, dismiss, and history. Day 12 adds
+the ontology catalog and administrator-only facility evaluation.
 Development documentation is available at `/docs` when enabled. [API inventory](api.md)
 
 Community routes include `/home`, `/map`, `/facilities`, `/facilities/[id]`,
 `/facilities/[id]/report`, `/reports`, `/reports/[id]`, and `/profile`. Admin routes include `/dashboard`,
 `/review-reports`, `/review-reports/[id]`, `/manage-facilities`, and `/admin-profile`, `/publication-queue`, `/publication-queue/[id]`, and
-`/publication-history`. Sign-in,
+`/publication-history`, `/ontology-evaluations`, and
+`/ontology-evaluations/[id]`. Sign-in,
 registration, recovery, and email callbacks use their separate routes.
 
 ## Local setup and security
@@ -120,6 +131,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Confirm Day 12 scope in Project. The publication workflow is available for
-controlled review of verified reports. Ontology and automated verification
-remain separate phases.
+Confirm the Day 13 scope in Project.

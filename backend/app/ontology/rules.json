@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "rule_id": "RAMP_SLOPE_DEMO_001", "version": "1.0.0",
+      "feature_type": "wheelchair_ramp", "property": "slope_percent",
+      "operator": "less_than_or_equal", "threshold": 8.33, "unit": "percent",
+      "jurisdiction": "US reference", "status": "demonstration_only",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards", "url": "https://www.access-board.gov/ada/chapter/ch04/#405-ramps", "section": "405.2"},
+      "applicability": "Running slope only. This example uses the 1:12 ratio rounded to 8.33%; exceptions and local building requirements are outside the comparison.",
+      "explanation": "Compares the recorded ramp slope with the illustrative maximum."
+    },
+    {
+      "rule_id": "RAMP_WIDTH_DEMO_001", "version": "1.0.0",
+      "feature_type": "wheelchair_ramp", "property": "width_cm",
+      "operator": "greater_than_or_equal", "threshold": 91.5, "unit": "cm",
+      "jurisdiction": "US reference", "status": "demonstration_only",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards", "url": "https://www.access-board.gov/ada/chapter/ch04/#405-ramps", "section": "405.5"},
+      "applicability": "Assumes a clear-width measurement. Uses the source's metric equivalent and does not evaluate exceptions.",
+      "explanation": "Compares the recorded ramp width with the illustrative minimum."
+    },
+    {
+      "rule_id": "ENTRANCE_WIDTH_DEMO_001", "version": "1.0.0",
+      "feature_type": "accessible_entrance", "property": "door_width_cm",
+      "operator": "greater_than_or_equal", "threshold": 81.5, "unit": "cm",
+      "jurisdiction": "US reference", "status": "demonstration_only",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards", "url": "https://www.access-board.gov/ada/chapter/ch04/#404-doors-doorways-and-gates", "section": "404.2.3"},
+      "applicability": "Assumes a clear opening for a standard manual doorway. Does not evaluate deep openings, maneuvering clearance, or exceptions.",
+      "explanation": "Compares the recorded entrance opening with the illustrative minimum."
+    },
+    {
+      "rule_id": "ELEVATOR_CONTEXT_RESEARCH_001", "version": "1.0.0",
+      "feature_type": "elevator", "property": "door_width_cm",
+      "operator": null, "threshold": null, "unit": "cm",
+      "jurisdiction": "Armenia applicability pending", "status": "research_pending",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards, comparison reference", "url": "https://www.access-board.gov/ada/chapter/ch04/#407-elevators", "section": "407.4.1"},
+      "applicability": "Door opening requirements depend on elevator configuration and applicable jurisdiction.",
+      "explanation": "A door width alone cannot determine the applicable elevator threshold."
+    },
+    {
+      "rule_id": "TACTILE_CONTEXT_RESEARCH_001", "version": "1.0.0",
+      "feature_type": "tactile_paving", "property": "is_available",
+      "operator": null, "threshold": null, "unit": "boolean",
+      "jurisdiction": "Armenia applicability pending", "status": "research_pending",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards, comparison reference", "url": "https://www.access-board.gov/ada/chapter/ch07/#705-detectable-warnings", "section": "705"},
+      "applicability": "A general tactile-paving observation does not establish where detectable warnings are required.",
+      "explanation": "A context-specific requirement has not been established."
+    },
+    {
+      "rule_id": "TOILET_PRESENCE_RESEARCH_001", "version": "1.0.0",
+      "feature_type": "accessible_toilet", "property": "is_available",
+      "operator": null, "threshold": null, "unit": "boolean",
+      "jurisdiction": "Armenia applicability pending", "status": "research_pending",
+      "source": {"title": "U.S. Access Board, ADA Accessibility Standards, comparison reference", "url": "https://www.access-board.gov/ada/chapter/ch06/#604-water-closets-and-toilet-compartments", "section": "604"},
+      "applicability": "Presence alone does not establish usable clearances or the layout of fixtures.",
+      "explanation": "Availability is descriptive and cannot establish compliance."
+    }
+  ]
+}

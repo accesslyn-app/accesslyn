@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.facilities import router as facilities_router
 from app.api.moderation import router as moderation_router
+from app.api.ontology import router as ontology_router
 from app.api.publication import router as publication_router
 from app.api.reports import router as reports_router
 from app.api.routes import router
@@ -48,6 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(reports_router)
     app.include_router(moderation_router)
     app.include_router(publication_router)
+    app.include_router(ontology_router)
     return app
 
 

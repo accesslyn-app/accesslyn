@@ -89,6 +89,9 @@ See the [moderation guide](docs/moderation.md).
 Day 11: Administrator-controlled accessibility publication and audit history.
 See the [publication guide](docs/publication.md).
 
+Day 12 adds an accessibility ontology, a versioned rule catalog, and
+read-only administrator evaluation. See the [ontology guide](docs/ontology.md).
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

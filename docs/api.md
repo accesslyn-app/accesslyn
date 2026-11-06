@@ -53,3 +53,5 @@ See the [reporting guide](reporting.md) for request fields, private photos, and 
 See [admin moderation](moderation.md) for queue filters, decision inputs, and privacy.
 
 See the [publication API](publication.md) for preview tokens and selected fields.
+
+See the [ontology API](ontology.md#api) for vocabulary metadata, rule filtering, and administrator evaluation.
