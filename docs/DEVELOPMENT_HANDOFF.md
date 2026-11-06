@@ -32,13 +32,15 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [PR #9](https://github.com/accesslyn-app/accesslyn/pull/9), merged as `9e2562d` |
 | 12 | RDF/OWL vocabulary, versioned rules, read-only evaluation, and administrator inspection | [PR #10](https://github.com/accesslyn-app/accesslyn/pull/10), merged as `fa3dec7` |
 | 13 | Private photo analysis queue, local mock provider, and advisory admin results | [PR #11](https://github.com/accesslyn-app/accesslyn/pull/11), merged as `be068c3` |
-| 14 | Advisory verification assessments, immutable history, and admin review panel | `feature/day14-verification` |
+| 14 | Advisory verification assessments, immutable history, and admin review panel | [PR #12](https://github.com/accesslyn-app/accesslyn/pull/12), merged as `f396319` |
 
 ## Day 14 verification
 
 - Migration 011 applied to Accesslyn Supabase. The rollback fixture passed
   for role boundaries, published-field selection, idempotency, and source
   data isolation.
+- Passed 95 backend tests, 48 app tests, Ruff, TypeScript, Expo lint, and
+  web and Android bundle exports.
 - New assessments use the backend-only Supabase key. Web and Android owner
   acceptance are pending. [Setup and verification guide](verification.md)
 
