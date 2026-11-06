@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–10
+## Days 1–11
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -29,6 +29,17 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 8 | Facility directory and detail screens, read-only accessibility features and measurements | `day8/facility-details` targets `main`. [PR #6](https://github.com/accesslyn-app/accesslyn/pull/6), merged as `d4a7a09` |
 | 9 | Accessibility report submission, private optional photos, and My Reports | `day9/accessibility-reports` targets `main`. [PR #7](https://github.com/accesslyn-app/accesslyn/pull/7), merged as `b0f636d` |
 | 10 | Admin counts, report queue, private evidence, review decisions, and audit records | `day10/admin-review` targets `main`. [PR #8](https://github.com/accesslyn-app/accesslyn/pull/8), merged as `2119b68` |
+| 11 | Controlled publication queue, field preview, publication/dismissal, and history | `day11/accessibility-publication` targets `main`. [GitHub PR and merge status](https://github.com/accesslyn-app/accesslyn/pulls?q=is%3Apr+head%3Aday11%2Faccessibility-publication) |
+
+## Day 11 verification
+
+- Passed 51 backend tests, 42 app tests, Ruff, TypeScript, Expo lint, and web
+  and Android bundle exports.
+- Applied migration 009. Live SQL tests passed for selected-field publication,
+  stale preview rejection, duplicate decisions, dismissal, private audit
+  metadata, and atomic rollback. Earlier database security checks passed.
+- Live publication was exercised with rolled-back fixtures. Owner admin and
+  Android acceptance remain pending. [Publication guide](publication.md)
 
 ## Day 10 verification
 
@@ -70,20 +81,23 @@ the caller's role. Existing row-level security (RLS) protects records.
 The eight tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–008 applied. Day 8 added no migration. Day 9 added nullable report
+migrations 001–009 applied. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
-moderation decisions and keeps review notes in admin-only audit entries. Public facility discovery
+moderation decisions and keeps review notes in admin-only audit entries. Day 11
+adds per-field publication metadata and private publication provenance. Public facility discovery
 uses published locations and preserves existing RLS. [Database guide](database.md)
 
 The API exposes health, signed-in identity and profile, admin status, facility
 list and GeoJSON, facility detail, accessibility features, and report submission,
 history, details, and private photos. Day 10 adds admin counts, queue,
-review details, signed evidence, and a decision endpoint.
+review details, signed evidence, and a decision endpoint. Day 11 adds
+publication candidates, preview, publish, dismiss, and history.
 Development documentation is available at `/docs` when enabled. [API inventory](api.md)
 
 Community routes include `/home`, `/map`, `/facilities`, `/facilities/[id]`,
 `/facilities/[id]/report`, `/reports`, `/reports/[id]`, and `/profile`. Admin routes include `/dashboard`,
-`/review-reports`, `/review-reports/[id]`, `/manage-facilities`, and `/admin-profile`. Sign-in,
+`/review-reports`, `/review-reports/[id]`, `/manage-facilities`, and `/admin-profile`, `/publication-queue`, `/publication-queue/[id]`, and
+`/publication-history`. Sign-in,
 registration, recovery, and email callbacks use their separate routes.
 
 ## Local setup and security
@@ -106,6 +120,6 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 11 can build on audited report decisions for controlled publication and
-ontology groundwork. Confirm scope in Project before changing published features,
-ratings, or facility data.
+Confirm Day 12 scope in Project. The publication workflow is available for
+controlled review of verified reports. Ontology and automated verification
+remain separate phases.

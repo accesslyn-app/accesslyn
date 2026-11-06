@@ -184,7 +184,7 @@ class Supabase:
         response = await self._get(
             "/rest/v1/accessibility_features",
             token,
-            select="id,feature_type,is_available,condition,details,facilities!inner(status)",
+            select="id,feature_type,is_available,condition,details,published_at,published_fields,facilities!inner(status)",
             facility_id=f"eq.{facility_id}",
             order="feature_type",
             **{"facilities.status": "eq.verified"},

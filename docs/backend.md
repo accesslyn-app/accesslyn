@@ -28,3 +28,6 @@ References: [Supabase JWTs](https://supabase.com/docs/guides/auth/jwts) and
 
 Day 10 adds an admin role dependency and the [moderation API](moderation.md).
 The database owns the conditional decision and audit transaction.
+
+Day 11 adds the [controlled publication API](publication.md). The database
+validates and applies the selected fields and writes the audit entry atomically.

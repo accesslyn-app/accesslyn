@@ -53,6 +53,48 @@ def report_api():
                     }
                 ],
             )
+        if path == "/rest/v1/rpc/publication_candidates":
+            return httpx.Response(
+                200, json={"data": [], "count": 0, "total": 0, "limit": 20, "offset": 0}
+            )
+        if path == "/rest/v1/rpc/accessibility_publication":
+            body = json.loads(request.content)
+            if body.get("p_action") is None:
+                return httpx.Response(
+                    200,
+                    json={
+                        "report_id": ID,
+                        "facility_id": OTHER_ID,
+                        "facility_name": "Test Clinic",
+                        "feature_type": "wheelchair_ramp",
+                        "current": {"is_available": None, "measurements": {}},
+                        "proposed": {
+                            "is_available": True,
+                            "measurements": {"width_cm": 120},
+                        },
+                        "has_feature": False,
+                        "version": "a" * 32,
+                        "publication_status": "unpublished",
+                    },
+                )
+            if state.get("publication"):
+                return httpx.Response(409)
+            if body["p_action"] == "publish":
+                assert body["p_version"] == "a" * 32 and body["p_measurements"] == [
+                    "width_cm"
+                ]
+                assert "facility_id" not in body
+            state["publication"] = (
+                "published" if body["p_action"] == "publish" else "dismissed"
+            )
+            return httpx.Response(
+                200,
+                json={
+                    "report_id": ID,
+                    "publication_status": state["publication"],
+                    "performed_at": "2026-11-06T12:30:00Z",
+                },
+            )
         if path == "/rest/v1/rpc/moderation_summary":
             return httpx.Response(
                 200,
@@ -356,3 +398,93 @@ def test_admin_evidence_uses_existing_short_lived_private_links(report_api):
         PROJECT + "/storage/v1/object/sign/report-images/"
     )
     assert response.headers["cache-control"] == "no-store"
+
+
+def test_publication_endpoints_require_admin(report_api):
+    client, calls, _, headers = report_api
+    for route in (
+        "/publication-candidates",
+        "/publications",
+        f"/reports/{ID}/publication-preview",
+    ):
+        assert client.get(f"/api/v1/admin{route}", headers=headers).status_code == 403
+    for action in ("publish", "dismiss-publication"):
+        assert (
+            client.post(
+                f"/api/v1/admin/reports/{ID}/{action}",
+                headers=headers,
+                json={
+                    "reason": "Unauthorized",
+                    **(
+                        {
+                            "expected_version": "a" * 32,
+                            "include_availability": True,
+                            "measurement_keys": [],
+                        }
+                        if action == "publish"
+                        else {}
+                    ),
+                },
+            ).status_code
+            == 403
+        )
+    assert not any("/rpc/" in request.url.path for request in calls)
+
+
+def test_publication_preview_and_selected_fields(report_api):
+    client, _, state, headers = report_api
+    state["role"] = "admin"
+    assert (
+        client.get("/api/v1/admin/publication-candidates", headers=headers).json()[
+            "total"
+        ]
+        == 0
+    )
+    prefix = f"/api/v1/admin/reports/{ID}"
+    preview = client.get(f"{prefix}/publication-preview", headers=headers).json()
+    assert preview["proposed"]["measurements"] == {"width_cm": 120}
+    payload = {
+        "reason": "Reviewed measurements",
+        "expected_version": preview["version"],
+        "include_availability": True,
+        "measurement_keys": ["width_cm"],
+    }
+    assert (
+        client.post(
+            f"{prefix}/publish",
+            headers=headers,
+            json=payload | {"facility_id": OTHER_ID},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            f"{prefix}/publish",
+            headers=headers,
+            json=payload | {"measurement_keys": ["free_form"]},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(f"{prefix}/publish", headers=headers, json=payload).json()[
+            "publication_status"
+        ]
+        == "published"
+    )
+    assert (
+        client.post(f"{prefix}/publish", headers=headers, json=payload).status_code
+        == 409
+    )
+
+
+def test_publication_dismissal_requires_reason(report_api):
+    client, _, state, headers = report_api
+    state["role"] = "admin"
+    route = f"/api/v1/admin/reports/{ID}/dismiss-publication"
+    assert client.post(route, headers=headers, json={"reason": " "}).status_code == 422
+    assert (
+        client.post(
+            route, headers=headers, json={"reason": "Needs more evidence"}
+        ).json()["publication_status"]
+        == "dismissed"
+    )

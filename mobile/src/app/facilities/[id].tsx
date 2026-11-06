@@ -43,7 +43,7 @@ function Accessibility({ id }: { id: string }) {
       )}
       <AppCard title="Accessibility features">
         {features.length > 0 && (
-          <Text style={styles.body}>Feature reports have not been independently verified. Measurements describe the recorded feature.</Text>
+          <Text style={styles.body}>Published values come from reviewed observations. Other recorded values are unverified.</Text>
         )}
         {(Object.keys(featureLabels) as FeatureType[]).map((type) => {
           const feature = features.find((record) => record.feature_type === type);
@@ -51,14 +51,17 @@ function Accessibility({ id }: { id: string }) {
             <View key={type} style={styles.control}>
               <Text style={styles.link}>{featureLabels[type]}</Text>
               <Text style={styles.body}>
-                {feature ? (feature.is_available ? "Reported present · Unverified" : "Reported absent · Unverified") : "Unknown"}
+                {feature ? `${feature.is_available ? "Reported present" : "Reported absent"} · ${feature.published_fields?.includes("is_available") ? "Published" : "Unverified"}` : "Unknown"}
               </Text>
+              {!!feature?.published_at && (
+                <Text style={styles.body}>Reviewed report publication: {new Date(feature.published_at).toLocaleDateString()}</Text>
+              )}
               {feature?.condition && feature.condition !== "unknown" && (
                 <Text style={styles.body}>Reported condition: {feature.condition}</Text>
               )}
               {feature && Object.entries(measurements).map(([key, [label, unit]]) => {
                 const value = feature.details[key as keyof typeof measurements];
-                return typeof value === "number" ? <Text key={key} style={styles.body}>{label}: {value} {unit}</Text> : null;
+                return typeof value === "number" ? <Text key={key} style={styles.body}>{label}: {value} {unit}{feature.published_fields?.includes(key) ? " · Published" : ""}</Text> : null;
               })}
             </View>
           );

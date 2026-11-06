@@ -47,3 +47,8 @@ width in centimeters and slope in percent. Free-form JSON fields stay out of
 the response. A missing record means unknown. Existing feature records have no
 independent verification field, so the UI labels recorded availability as
 unverified. Facility publication applies to the location.
+
+Day 11 adds `published_fields` and `published_at` to feature responses. Published
+fields are selected, reviewed observations. The timestamp is the latest
+publication for that feature. Other recorded values remain unverified. See
+[controlled publication](publication.md).

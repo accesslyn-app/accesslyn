@@ -26,6 +26,8 @@ type AccessibilityFeature = {
   feature_type: FeatureType;
   is_available: boolean;
   condition: "good" | "moderate" | "poor" | "unknown" | null;
+  published_at?: string | null;
+  published_fields?: string[];
   details: Partial<Record<keyof typeof measurements, number>>;
 };
 

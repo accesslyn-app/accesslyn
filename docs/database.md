@@ -125,3 +125,7 @@ See the [reporting guide](reporting.md).
 Migration `008_report_moderation.sql` adds the decision and summary functions
 and records review notes in existing admin-only audit entries. It routes
 client report updates through the decision function. See [moderation](moderation.md).
+
+Migration `009_accessibility_publication.sql` adds public per-field publication
+metadata and uses the existing private audit log for report provenance. See
+[controlled publication](publication.md).

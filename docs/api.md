@@ -23,6 +23,11 @@ The default local base address is `http://localhost:8000`.
 | `GET /api/v1/admin/reports/{id}` | Administrator | Report details and review history |
 | `GET /api/v1/admin/reports/{id}/images` | Administrator | Short-lived private evidence links |
 | `POST /api/v1/admin/reports/{id}/decision` | Administrator | Decide a pending report |
+| `GET /api/v1/admin/publication-candidates` | Administrator | Verified reports awaiting publication |
+| `GET /api/v1/admin/reports/{id}/publication-preview` | Administrator | Current and proposed values |
+| `POST /api/v1/admin/reports/{id}/publish` | Administrator | Publish selected fields |
+| `POST /api/v1/admin/reports/{id}/dismiss-publication` | Administrator | Dismiss the candidate |
+| `GET /api/v1/admin/publications` | Administrator | Publication history |
 | `GET /docs`, `GET /openapi.json` | Development when enabled | Interactive API and schema |
 
 Send a current Supabase access token as `Authorization: Bearer <access_token>`
@@ -46,3 +51,5 @@ See [the facilities API](facilities-api.md) for filtering, radius and bounding-b
 See the [reporting guide](reporting.md) for request fields, private photos, and retry behavior.
 
 See [admin moderation](moderation.md) for queue filters, decision inputs, and privacy.
+
+See the [publication API](publication.md) for preview tokens and selected fields.
