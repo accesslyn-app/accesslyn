@@ -4,6 +4,7 @@ import { ActivityIndicator, Text, TextInput, View } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
+import { VerificationAssessment } from "@/components/reports/VerificationAssessment";
 import { ReviewEvidence } from "@/components/reports/ReviewEvidence";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
@@ -83,6 +84,7 @@ function Review({ id }: { id: string }) {
           {!!report.facility_name && <WorkspaceLink href={{ pathname: "/facilities/[id]", params: { id: report.facility_id } }} label="Open facility" />}
         </AppCard>
         <ReviewEvidence id={id} />
+        <VerificationAssessment reportId={id} />
         {report.status === "pending" ? (
           <AppCard title="Moderation decision">
             <Text style={styles.body}>A decision updates the report status. Facility accessibility data stays separate.</Text>

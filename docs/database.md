@@ -136,3 +136,9 @@ metadata and uses the existing private audit log for report provenance. See
 and backend-only enqueue and claim functions. Findings are stored with the job
 so completion and its results are written together. Run the rollback fixture
 in `database/tests/day13_ai_analysis.sql` after applying the migration.
+
+## Migration 011
+
+`011_verification_assessments.sql` adds immutable administrator assessment
+history and two RPCs for linked evidence selection and trusted backend saves.
+The rollback fixture is `database/tests/day14_verification.sql`.

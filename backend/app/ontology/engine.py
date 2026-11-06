@@ -214,6 +214,8 @@ def evaluate_feature(
     measurements: dict[str, object],
     availability: bool | None,
     catalog: Catalog,
+    *,
+    provisional: bool = False,
 ) -> list[Evaluation]:
     rules = [rule for rule in catalog.rules if rule.feature_type == feature_type]
     if not rules:
@@ -241,7 +243,9 @@ def evaluate_feature(
         if availability is False and rule.property != "is_available":
             outcome, explanation = (
                 "not_applicable",
-                "This feature was published as absent.",
+                "The report describes this feature as absent."
+                if provisional
+                else "This feature was published as absent.",
             )
         elif raw is not None and observed is None:
             outcome, explanation = (
@@ -253,7 +257,9 @@ def evaluate_feature(
         elif observed is None:
             outcome, explanation = (
                 "unknown",
-                "No published measurement is available for this rule.",
+                "No reported measurement is available for this rule."
+                if provisional
+                else "No published measurement is available for this rule.",
             )
         else:
             assert rule.operator is not None and rule.threshold is not None

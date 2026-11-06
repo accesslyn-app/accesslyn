@@ -71,3 +71,6 @@ All three routes require an administrator session.
   requests are enabled.
 
 See the [evidence analysis guide](ai.md) for configuration and privacy.
+
+See the [verification assessment API](verification.md#api) for administrator
+creation, history, and detail routes.
