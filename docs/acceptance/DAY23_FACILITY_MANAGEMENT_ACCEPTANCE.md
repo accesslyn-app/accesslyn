@@ -34,3 +34,5 @@ public directory additions. See FACILITY_MANAGEMENT.md for owner test steps.
 Day 23 delivery: [PR #21](https://github.com/accesslyn-app/accesslyn/pull/21)
 merged as 2c3626d08663f1696daa2b39177c8556dfc7f23d. Tested local d34edbf
 matches remote c51d4e8. Owner acceptance pending. Preview and API health returned 200.
+
+Owner acceptance: confirmed in chat on 2026-11-09 ("everything is perfect").

@@ -136,3 +136,7 @@ The [interface refresh](docs/INTERFACE_DESIGN.md) improves shared forms, control
 Day 23 connects [facility management](docs/FACILITY_MANAGEMENT.md): admin create/edit,
 coordinates, hidden drafts, reviewed directory visibility, conflict protection and audit.
 Migration 018 follows 017. Directory verification is separate from accessibility evidence.
+
+Day 24 adds admin [facility data quality](docs/facilities/FACILITY_DATA_QUALITY_POLICY.md),
+duplicate comparison, reviewed dismissal and version-aware re-evaluation. Migration 019
+follows 018. Quality actions never merge facilities or change directory visibility.
