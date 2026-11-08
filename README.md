@@ -125,3 +125,8 @@ Two Computer Science students.
 ## University Project
 
 Accessible Crowdsourced Accessibility Infrastructure Map.
+Day 22 adds administrator [remediation analytics](docs/remediation/ESCALATION_POLICY.md),
+UTC aging/escalation acknowledgments and [internal readiness](docs/readiness/INTERNAL_READINESS_POLICY.md)
+with immutable assessment history. Apply migration 017 after 016; no new secrets.
+[Day 22 checks and owner testing](docs/acceptance/DAY22_ANALYTICS_READINESS_ACCEPTANCE.md).
+Day 21 owner testing confirmed; Day 20 acceptance remains pending. Deployment/public scoring deferred.

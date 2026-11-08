@@ -52,6 +52,8 @@ function Login() {
 }
 
 const routes = {
+  "remediation-analytics": () => <Text>Protected analytics</Text>,
+  "internal-readiness": () => <Text>Protected readiness</Text>,
   _layout: Root,
   index: Entry,
   "(auth)/_layout": AuthLayout,
@@ -154,3 +156,5 @@ test.each(["/remediations", "/remediations/94cc7100-65f3-5635-923d-07fdde6923f1"
  mockRole="user";const app=await renderRouter(routes,{initialUrl:path});
  expect(await app.findByText("Hello, Test.")).toBeTruthy();expect(app.getPathname()).toBe("/home");
 });
+
+ test.each(["/remediation-analytics","/internal-readiness"])("community denied Day22 %s",async(path)=>{mockRole="user";const app=await renderRouter(routes,{initialUrl:path});expect(await app.findByText("Hello, Test.")).toBeTruthy();});

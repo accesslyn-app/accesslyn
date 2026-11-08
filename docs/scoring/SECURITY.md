@@ -34,3 +34,10 @@ attempts, events and decisions append without public-data writes. Repository
 reference formats reject arbitrary private-file URLs; no attachments are fetched.
 Metadata hashes do not prove external artifact contents or test success.
 [Remediation protocol](../remediation/REMEDIATION_PROTOCOL.md).
+
+Day 22 analytics/readiness are restricted to existing administrators. New tables use
+admin SELECT RLS, no direct client/service DML, backend-controlled audited writes and
+immutable history. Source fingerprints are rechecked under SQL locks for snapshot writes.
+Acknowledgments leave case decisions unchanged. Internal readiness never grants
+deployment/publication authority. Private environment files remain local and ignored.
+See ../readiness/INTERNAL_READINESS_POLICY.md for documented demonstration limits.

@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # Accesslyn development handoff
 
 Accesslyn helps people find medical facilities and learn about accessibility
@@ -215,7 +212,7 @@ without inferring a separate physical Android or independent full E2E result.
 The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–016 applied, including advisory verification, worker operations,
+migrations 001–017 applied, including advisory verification, worker operations,
 and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
@@ -257,4 +254,16 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 22: confirm remediation analytics, aging/escalation and internal readiness scope in Project.
+Day 23: confirm cross-workflow consistency checks, reproducible acceptance scenarios and consolidated demonstration-readiness report in Project.
+
+## Day 22 analytics and readiness
+
+Migration 017 applied. New admin routes /remediation-analytics and /internal-readiness
+are protected by the existing admin guard. API supports analytics, age-filtered queue,
+explicit threshold recording, acknowledgments, read-only readiness preview and immutable
+snapshot creation/history/detail. See escalation/readiness policies and Day 22 acceptance.
+211 backend and 75 app tests pass, TypeScript/lint/Ruff and web/Android exports pass;
+live Day 20–22 rollback fixture passes. No new secrets; backend/mobile .env remain ignored.
+Day 21 owner acceptance confirmed in chat 2026-11-09. Day 20 and Day 22 acceptance pending.
+No deployment/public scoring. Process-local throttling and 20000 source-row cap are demo
+limits. Live multi-session contention and physical Android Day 22 checks not claimed.
