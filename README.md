@@ -113,6 +113,9 @@ scoring validation. [Validation report](docs/acceptance/DAY19_SCORING_VALIDATION
 Day 20 adds administrator scoring-quality review batches, assignments, feedback
 revisions, quality metrics, and frozen validation evidence. [Review protocol](docs/scoring/SCORING_REVIEW_PROTOCOL.md)
 
+Day 21 adds controlled remediation cases linked to finalized reviews, ownership,
+resolution evidence, independent validation and workflow metrics. [Remediation protocol](docs/remediation/REMEDIATION_PROTOCOL.md)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

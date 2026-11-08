@@ -11,6 +11,7 @@ from app.api.facilities import router as facilities_router
 from app.api.moderation import router as moderation_router
 from app.api.ontology import router as ontology_router
 from app.api.publication import router as publication_router
+from app.api.remediations import router as remediations_router
 from app.api.reports import router as reports_router
 from app.api.routes import router
 from app.api.scoring import router as scoring_router
@@ -79,6 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(verification_jobs_router)
     app.include_router(scoring_router)
     app.include_router(scoring_reviews_router)
+    app.include_router(remediations_router)
     return app
 
 

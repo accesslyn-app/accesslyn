@@ -24,3 +24,13 @@ Finalized evidence is visible to administrators, including authorized reviewer
 comments; do not enter personal medical data, secrets or private-image links.
 Sampling uses published scoring snapshots; no private evidence is fetched.
 [Day 20 protocol](SCORING_REVIEW_PROTOCOL.md).
+
+Day 21 remediation uses only finalized internal review evidence. All five tables
+have admin-read RLS and no ordinary/service-role direct DML. JWT-derived actors
+are rechecked in the constrained RPC; owner actions and independent validation are
+enforced server-side. Source identifiers cannot be patched. Version and row locks
+protect case transitions; source locks and uniqueness prevent duplicates. Evidence,
+attempts, events and decisions append without public-data writes. Repository
+reference formats reject arbitrary private-file URLs; no attachments are fetched.
+Metadata hashes do not prove external artifact contents or test success.
+[Remediation protocol](../remediation/REMEDIATION_PROTOCOL.md).

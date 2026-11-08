@@ -171,3 +171,13 @@ writes. Feedback revisions append; batch row locks serialize transitions and
 finalization. Evidence is unique per batch with parsed-manifest and SHA-256
 constraints. Candidate and summary RPC reads require administrators. Reviews have
 no write path to scores or public data. [Review protocol](scoring/SCORING_REVIEW_PROTOCOL.md).
+
+## Day 21 remediation
+
+Migration 016 adds remediation_cases, remediation_events, remediation_evidence,
+remediation_resolution_attempts and remediation_validations. RLS allows admin
+reads and blocks ordinary writes. The service-only remediation_action RPC derives
+source links from frozen review feedback, serializes case mutations, binds evidence
+to attempts, rejects self-validation and appends events/audits atomically.
+Source/evidence foreign keys do not cascade-delete finalized history. Metrics count
+reopened cases once and decisions by attempt. [Protocol](remediation/REMEDIATION_PROTOCOL.md).
