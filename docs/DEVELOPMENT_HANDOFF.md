@@ -1,3 +1,6 @@
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
 # Accesslyn development handoff
 
 Accesslyn helps people find medical facilities and learn about accessibility

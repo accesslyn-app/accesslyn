@@ -1,3 +1,6 @@
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
 # Day 21 remediation acceptance
 
 2026-11-08. Baseline: Day 20 PR #17 merge `05c7102`, plus its handoff follow-up;
