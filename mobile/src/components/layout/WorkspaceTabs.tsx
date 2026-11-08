@@ -33,8 +33,9 @@ export function WorkspaceTabs({ admin = false }: { admin?: boolean }) {
         tabBarActiveTintColor: palette.tealDark,
         tabBarInactiveTintColor: palette.muted,
         tabBarActiveBackgroundColor: palette.mint,
-        tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
-        tabBarStyle: { backgroundColor: palette.white, borderTopColor: palette.border },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: "700", marginTop:3 },
+        tabBarItemStyle: {minHeight:56, marginHorizontal:4, marginVertical:6, borderRadius:14},
+        tabBarStyle: {minHeight:76, paddingTop:2, backgroundColor: palette.white, borderTopColor: palette.border},
       }}
     >
       {tabs.map(({ name, label, icon }) => (

@@ -2,12 +2,14 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { useReducedMotion } from "@/components/ui/MotionSurface";
 import { canOpenAdmin } from "@/lib/auth-rules";
 
 function Routes() {
+  const reduced = useReducedMotion();
   const { session, profile, loading } = useAuth();
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, animation: reduced ? "none" : "fade", animationDuration: 180 }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="auth/callback" />
       <Stack.Protected guard={!session && !loading}>
