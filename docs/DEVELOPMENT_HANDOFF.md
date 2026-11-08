@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–16
+## Days 1–18
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -35,6 +35,20 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 14 | Advisory verification assessments, immutable history, and admin review panel | [PR #12](https://github.com/accesslyn-app/accesslyn/pull/12), merged as `f396319` |
 | 15 | Dry-run verification worker, durable queue, and admin monitoring | [PR #13](https://github.com/accesslyn-app/accesslyn/pull/13), merged as `7557c6f` |
 | 16 | Worker health, execution history, fenced completion, and linked dead-letter recovery | [PR #14](https://github.com/accesslyn-app/accesslyn/pull/14), merged as `67544a0` |
+
+## Days 17 and 18 verification
+
+- The owner reported the Day 17 manual checklist worked. This is owner-reported
+  acceptance, not independent Android E2E proof. There is no separate Day 17 PR.
+- Day 18 implements the administrator-only scoring prototype, model demo-1.0.0:
+  equal weights for published ramp and entrance categories, mandatory rule
+  aggregation, separate coverage, immutable history, provenance and stale checks.
+- Migration 014 is applied. Live scoring and Day 11 publication/privacy rollback
+  fixtures passed. Synthetic rows were rolled back.
+- Passed 127 backend tests, 51 app tests, Ruff, TypeScript, Expo lint, and
+  web and Android exports.
+- Day 18 owner web/Android testing is pending. Deployment remains deferred.
+- [Model, API, setup and test instructions](scoring/SCORING_MODEL.md).
 
 ## Day 16 verification
 
@@ -179,4 +193,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Confirm the Day 17 scope in Project.
+Day 19: confirm the scoring quality-validation checklist in Project.

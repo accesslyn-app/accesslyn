@@ -155,3 +155,10 @@ boundaries with rollback fixtures.
 `013_verification_worker_reliability.sql` adds worker heartbeats, linked
 recovery jobs, audit event indexing, and worker-instance fencing. Existing
 Day 15 events remain available in the audit log.
+
+
+## Day 18 internal scoring
+
+Migration 014 adds administrator-only immutable score snapshots and trusted-backend
+save operations over explicitly published fields. See the [scoring model and API](scoring/SCORING_MODEL.md)
+for permissions, formulas, configuration, and rollback checks.

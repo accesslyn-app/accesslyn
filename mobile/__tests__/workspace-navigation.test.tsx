@@ -74,6 +74,8 @@ const routes = {
   "publication-queue/index": () => <Text>Protected publication queue</Text>,
   "publication-queue/[id]": () => <Text>Protected publication preview</Text>,
   "publication-history": () => <Text>Protected publication history</Text>,
+  "accessibility-scoring/index": () => <Text>Protected scoring selection</Text>,
+  "accessibility-scoring/[id]": () => <Text>Protected scoring details</Text>,
   "ontology-evaluations/index": () => <Text>Protected ontology evaluations</Text>,
   "ontology-evaluations/[id]": () => <Text>Protected ontology details</Text>,
   "auth/callback": Login,
@@ -123,6 +125,13 @@ test("a community member cannot open an admin report deep link", async () => {
 test("a community member cannot open the ontology inspection deep link", async () => {
   mockRole = "user";
   const app = await renderRouter(routes, { initialUrl: "/ontology-evaluations/94cc7100-65f3-5635-923d-07fdde6923f1" });
+  expect(await app.findByText("Hello, Test.")).toBeTruthy();
+  expect(app.getPathname()).toBe("/home");
+});
+
+test("a community member cannot open internal scoring", async () => {
+  mockRole = "user";
+  const app = await renderRouter(routes, { initialUrl: "/accessibility-scoring/94cc7100-65f3-5635-923d-07fdde6923f1" });
   expect(await app.findByText("Hello, Test.")).toBeTruthy();
   expect(app.getPathname()).toBe("/home");
 });
