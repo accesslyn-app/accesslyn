@@ -81,3 +81,20 @@ confirm reuse, and open history. With current sparse published data, an unavaila
 score is expected. Refresh after publishing a changed measurement; old snapshots
 should show stale. Repeat the screen flow on web and Android. Day 18 owner testing
 is pending; no device acceptance is inferred from automated exports.
+
+## Day 19 explanations
+
+The calculation and fingerprint contract are unchanged. Preview adds `explanation`;
+saved detail adds it beside the original `result`. Legacy snapshots need no migration.
+Explanation schema 1.0.0 includes threshold, summary, category labels, applicability,
+score/coverage inclusion flags, denominator flags, weight, numerator contribution,
+rule IDs/versions, publication references, stable reason codes and demo limitations.
+`included_in_score` means eligible for the ratio; a final number may still be withheld.
+The evaluated-coverage numerator differs from the modeled-coverage denominator.
+
+Category codes: CATEGORY_PASS, CATEGORY_FAIL, CATEGORY_UNKNOWN, CATEGORY_UNSUPPORTED,
+CATEGORY_INVALID_INPUT, APPLICABILITY_UNRESOLVED. Summary codes additionally include
+NO_ELIGIBLE_CATEGORIES, INSUFFICIENT_COVERAGE and DEMO_RULE_LIMITATION. Staleness stays
+in the existing `stale` field rather than changing historical explanation content.
+False presence uses APPLICABILITY_UNRESOLVED, never a claim of legal inapplicability.
+See the [Day 19 validation report](../acceptance/DAY19_SCORING_VALIDATION.md).

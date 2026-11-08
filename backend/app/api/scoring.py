@@ -9,6 +9,7 @@ from app.api.routes import AdminCaller, SupabaseClient
 from app.db.reports import Reports
 from app.ontology.engine import load_assets
 from app.scoring.engine import ScoreEvidence, ScoreResult, calculate, load_model
+from app.scoring.explanations import ScoreExplanation, explain
 
 router = APIRouter(prefix="/api/v1/admin", tags=["internal demonstration scoring"])
 TABLE = "/rest/v1/accessibility_score_snapshots"
@@ -21,6 +22,7 @@ class SourceEnvelope(BaseModel):
 
 class ScorePreview(ScoreResult):
     can_save: bool
+    explanation: ScoreExplanation
 
 
 class SaveRequest(BaseModel):
@@ -44,6 +46,7 @@ class ScoreRecord(BaseModel):
 
 class ScoreDetail(ScoreRecord):
     stale: bool
+    explanation: ScoreExplanation
 
 
 class HistoryItem(BaseModel):
@@ -97,9 +100,10 @@ async def preview(
     facility_id: UUID, caller: AdminCaller, supabase: SupabaseClient
 ) -> ScorePreview:
     require_enabled(supabase)
-    _, result = await current(facility_id, caller, supabase)
+    source, result = await current(facility_id, caller, supabase)
     return ScorePreview(
         **result.model_dump(),
+        explanation=explain(result, source.evidence),
         can_save=bool(supabase.settings.supabase_worker_key.get_secret_value()),
     )
 
@@ -202,5 +206,6 @@ async def detail(
     _, latest = await current(record.facility_id, caller, supabase)
     return ScoreDetail(
         **record.model_dump(),
+        explanation=explain(record.result, record.input_snapshot),
         stale=record.result.input_fingerprint != latest.input_fingerprint,
     )

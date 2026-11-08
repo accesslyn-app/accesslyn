@@ -107,6 +107,9 @@ admin recovery for dead-letter jobs. [Worker operations guide](docs/verification
 Day 18 adds versioned internal demonstration scoring, separate evidence coverage,
 immutable snapshots, and administrator history. [Scoring model and testing](docs/scoring/SCORING_MODEL.md)
 
+Day 19 adds category inclusion explanations, stable reason codes, and synthetic
+scoring validation. [Validation report](docs/acceptance/DAY19_SCORING_VALIDATION.md)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

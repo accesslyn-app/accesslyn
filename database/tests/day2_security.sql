@@ -95,7 +95,9 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DO $$ BEGIN
- IF (SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity) <> 8
+ IF (SELECT count(*) FROM pg_tables WHERE schemaname='public' AND rowsecurity
+ AND tablename IN ('profiles','facilities','accessibility_features','accessibility_reports',
+ 'report_images','ai_verifications','accessibility_ratings','audit_logs')) <> 8
  THEN RAISE EXCEPTION 'Expected 8 RLS-protected tables'; END IF;
  IF NOT EXISTS(SELECT 1 FROM storage.buckets WHERE id='report-images' AND NOT public
  AND file_size_limit = CASE WHEN EXISTS (

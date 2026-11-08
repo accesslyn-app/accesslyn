@@ -89,10 +89,19 @@ def api():
                     "source_version": "source",
                     "evidence": {
                         "facility_id": OTHER_ID,
-                        "features": [],
+                        "features": state.get("scoring_features", []),
                     },
                 },
             )
+        if request.url.path == "/rest/v1/accessibility_score_snapshots":
+            rows = state.get("score_rows", [])
+            if "id" in request.url.params:
+                rows = [r for r in rows if request.url.params["id"] == f"eq.{r['id']}"]
+            else:
+                assert request.url.params["order"] == "calculated_at.desc,id.desc"
+                offset = int(request.url.params["offset"])
+                rows = rows[offset : offset + int(request.url.params["limit"])]
+            return httpx.Response(200, json=rows)
         if request.url.path == "/rest/v1/ai_analysis_jobs":
             assert request.headers["authorization"] == f"Bearer {expected}"
             return httpx.Response(200, json=state.get("analysis_jobs", []))
@@ -653,3 +662,189 @@ def test_score_save_rejects_stale_preview_and_reuses_identical_input(api):
         assert client.post(path, headers=headers, json=payload).status_code == 200
     payload["scoring_model_version"] = "unknown"
     assert client.post(path, headers=headers, json=payload).status_code == 422
+
+
+def test_scoring_history_detail_explanations_are_read_only_and_private(api):
+    from copy import deepcopy
+
+    client, calls, state, headers = api
+    prefix = f"/api/v1/admin/facilities/{OTHER_ID}"
+    history_path = prefix + "/accessibility-scores"
+    detail_path = f"/api/v1/admin/accessibility-scores/{OTHER_ID}"
+    for path in [history_path, detail_path]:
+        assert client.get(path).status_code == 401
+        assert client.get(path, headers=headers).status_code == 403
+    assert client.post(history_path, headers=headers, json={}).status_code == 403
+    state["role"] = "admin"
+    preview = client.get(
+        prefix + "/accessibility-score/preview", headers=headers
+    ).json()
+    assert preview["explanation"]["coverage_threshold"] == 80
+    original = {
+        key: value
+        for key, value in preview.items()
+        if key not in ("can_save", "explanation")
+    }
+    state["score_rows"] = [
+        {
+            "id": OTHER_ID,
+            "facility_id": OTHER_ID,
+            "calculated_at": "2026-11-08T00:00:00Z",
+            "result": original,
+            "input_snapshot": {"facility_id": OTHER_ID, "features": []},
+        }
+    ]
+    frozen = deepcopy(state["score_rows"])
+    response = client.get(history_path, headers=headers)
+    assert response.status_code == 200 and not response.json()["data"][0]["stale"]
+    assert (
+        client.get(history_path + "?offset=1&limit=1", headers=headers).json()["data"]
+        == []
+    )
+    assert client.get(history_path + "?offset=-1", headers=headers).status_code == 422
+    detail = client.get(detail_path, headers=headers).json()
+    assert detail["result"] == original
+    assert detail["explanation"] == preview["explanation"]
+    state["scoring_features"] = [
+        {
+            "id": OTHER_ID,
+            "feature_type": "wheelchair_ramp",
+            "is_available": True,
+            "measurements": {"width_cm": 100, "slope_percent": 5},
+            "published_at": "2026-11-08T00:00:00Z",
+            "publications": [],
+        }
+    ]
+    changed = client.get(detail_path, headers=headers).json()
+    assert changed["stale"] and changed["result"] == original
+    assert changed["explanation"] == detail["explanation"]
+    assert state["score_rows"] == frozen
+    assert (
+        client.get(
+            f"/api/v1/admin/accessibility-scores/{USER_ID}", headers=headers
+        ).status_code
+        == 404
+    )
+    assert not any("save_accessibility_score" in r.url.path for r in calls)
+    forbidden = (
+        "signed_url",
+        "report_images",
+        "confidence",
+        "service_role",
+        "test-publishable-key",
+    )
+    assert all(word not in json.dumps(changed) for word in forbidden)
+
+
+def test_preview_persist_history_detail_round_trip(api):
+    from unittest.mock import AsyncMock
+
+    client, _, state, headers = api
+    state["role"] = "admin"
+    prefix = f"/api/v1/admin/facilities/{OTHER_ID}"
+    preview = client.get(
+        prefix + "/accessibility-score/preview", headers=headers
+    ).json()
+    writes = []
+
+    async def save(_method, path, **options):
+        assert path == "/rest/v1/rpc/save_accessibility_score"
+        payload = options["json"]
+        assert "explanation" not in payload["p_result"]
+        reused = bool(writes)
+        if not reused:
+            writes.append(payload)
+            state["score_rows"] = [
+                {
+                    "id": OTHER_ID,
+                    "facility_id": OTHER_ID,
+                    "calculated_at": "2026-11-08T00:00:00Z",
+                    "result": payload["p_result"],
+                    "input_snapshot": {"facility_id": OTHER_ID, "features": []},
+                }
+            ]
+        return httpx.Response(200, json={"score_id": OTHER_ID, "reused": reused})
+
+    with patch(
+        "app.db.supabase.Supabase.worker_request",
+        new_callable=AsyncMock,
+        side_effect=save,
+    ):
+        body = {
+            "scoring_model_version": preview["scoring_model_version"],
+            "expected_input_fingerprint": preview["input_fingerprint"],
+        }
+        assert (
+            client.post(
+                prefix + "/accessibility-scores", headers=headers, json=body
+            ).status_code
+            == 201
+        )
+        assert (
+            client.post(
+                prefix + "/accessibility-scores", headers=headers, json=body
+            ).status_code
+            == 200
+        )
+    assert len(writes) == 1
+    history = client.get(prefix + "/accessibility-scores", headers=headers).json()[
+        "data"
+    ]
+    detail = client.get(
+        f"/api/v1/admin/accessibility-scores/{history[0]['id']}", headers=headers
+    ).json()
+    assert detail["result"]["input_fingerprint"] == preview["input_fingerprint"]
+    assert detail["explanation"] == preview["explanation"]
+
+
+def test_concurrent_identical_score_requests_reuse_one_upstream_snapshot(api):
+    """API concurrency contract with a serialized test upstream, not a DB load test."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Lock
+    from unittest.mock import AsyncMock
+
+    client, _, state, headers = api
+    state["role"] = "admin"
+    prefix = f"/api/v1/admin/facilities/{OTHER_ID}"
+    preview = client.get(
+        prefix + "/accessibility-score/preview", headers=headers
+    ).json()
+    body = {
+        "scoring_model_version": preview["scoring_model_version"],
+        "expected_input_fingerprint": preview["input_fingerprint"],
+    }
+    lock = Lock()
+    saved = {}
+
+    async def upstream(_method, _path, **options):
+        payload = options["json"]
+        key = (payload["p_facility"], payload["p_result"]["input_fingerprint"])
+        with lock:
+            reused = key in saved
+            saved.setdefault(key, OTHER_ID)
+        return httpx.Response(200, json={"score_id": saved[key], "reused": reused})
+
+    def persist(_):
+        return client.post(prefix + "/accessibility-scores", headers=headers, json=body)
+
+    with (
+        patch(
+            "app.db.supabase.Supabase.worker_request",
+            new_callable=AsyncMock,
+            side_effect=upstream,
+        ),
+        ThreadPoolExecutor(max_workers=2) as pool,
+    ):
+        responses = list(pool.map(persist, range(2)))
+    assert sorted(r.status_code for r in responses) == [200, 201]
+    assert len(saved) == 1
+    assert len({r.json()["score_id"] for r in responses}) == 1
+    assert client.post(prefix + "/accessibility-scores", json=body).status_code == 401
+    assert (
+        client.post(
+            prefix + "/accessibility-scores",
+            headers=headers,
+            json=body | {"score": 100},
+        ).status_code
+        == 422
+    )
