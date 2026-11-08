@@ -1,0 +1,14 @@
+import { authenticatedGet, authenticatedRequest } from "./apiClient";
+import type { RemediationCase } from "./remediationService";
+export type Rate={numerator:number;denominator:number;percent:number|null};
+export type Analytics={policy_version:string;calculated_at:string;total:number;by_status:Record<string,number>;by_priority:Record<string,number>;by_owner:Record<string,number>;by_age:Record<string,number>;overdue:Rate;resolution:Rate;reopen:Rate;mean_resolution_hours:number|null;resolved_duration_count:number;missing_resolution_history:number};
+export type AgedCase=RemediationCase & {age_hours:number;state_age_hours:number;age_bucket:string;level:string;cycle:string;reopen_count:number;escalations:{id:string;level:string;acknowledged:boolean;detected_at:string}[]};
+export type Readiness={policy_version:string;input_fingerprint:string;status:string;calculated_at:string;deployment_allowed:false;public_scoring_allowed:false;blockers:{code:string;source:string;severity:string}[];metrics:Omit<Analytics,"calculated_at">;provenance:Record<string,unknown>};
+export type Snapshot={id:string;created_at:string;input_fingerprint:string;manifest_sha256:string;policy_version:string;stale:boolean;manifest?:Readiness};
+const root="/api/v1/admin";
+export const getAnalytics=(signal:AbortSignal)=>authenticatedGet<Analytics>(`${root}/remediations/analytics`,signal);
+export const getQueue=(query:URLSearchParams,signal:AbortSignal)=>authenticatedGet<{data:AgedCase[];total:number;policy_version:string;calculated_at:string}>(`${root}/remediations/escalations?${query}`,signal);
+export const getReadiness=(signal:AbortSignal)=>authenticatedGet<Readiness>(`${root}/readiness/preview`,signal);
+export const getSnapshots=(offset:number,signal:AbortSignal)=>authenticatedGet<{data:Snapshot[]}>(`${root}/readiness/snapshots?limit=20&offset=${offset}`,signal);
+export const getSnapshot=(id:string,signal:AbortSignal)=>authenticatedGet<Snapshot>(`${root}/readiness/snapshots/${id}`,signal);
+export const readinessAction=(path:string,body:unknown,signal:AbortSignal)=>authenticatedRequest<Snapshot>(`${root}/${path}`,signal,{method:"POST",contentType:"application/json",body:JSON.stringify(body)});

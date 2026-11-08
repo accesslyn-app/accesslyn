@@ -1,0 +1,21 @@
+import {fireEvent,render} from "@testing-library/react-native";
+import {ReadinessSummary} from "@/app/internal-readiness";
+import {EscalationCard} from "@/app/remediation-analytics";
+import {readinessAction,type Readiness,type AgedCase} from "@/services/readinessService";
+jest.mock("@/contexts/AuthContext",()=>({useAuth:()=>({session:{access_token:"test"}})}));
+jest.mock("@/lib/supabase",()=>({getSupabase:jest.fn()}));
+jest.mock("@/components/layout/WorkspaceLinks",()=>({WorkspaceLink:()=>null}));
+jest.mock("@/services/readinessService",()=>({readinessAction:jest.fn()}));
+const value={policy_version:"readiness-1.0.0",input_fingerprint:"a".repeat(64),status:"blocked",calculated_at:"2026-11-09",deployment_allowed:false,public_scoring_allowed:false,blockers:[{code:"OWNER_ACCEPTANCE_PENDING",source:"day20",severity:"blocking"}],metrics:{},provenance:{day21:"accepted"}} as unknown as Readiness;
+test("readiness clearly explains acceptance and deployment boundaries",async()=>{const app=await render(<ReadinessSummary value={value}/>);expect(app.getByText("Internal status: blocked")).toBeTruthy();expect(app.getByText("day20")).toBeTruthy();expect(app.getByText("Internal readiness does not authorize deployment, public scoring, or publication.")).toBeTruthy();});
+test("acknowledgment needs reason and explicit confirmation",async()=>{
+ jest.mocked(readinessAction).mockResolvedValue({} as never);
+ const item={id:"94cc7100-65f3-5635-923d-07fdde6923f1",priority:"p0",level:"critical",title:"Synthetic",status:"open",owner_id:null,age_hours:13,state_age_hours:2,age_bucket:"under_1d",reopen_count:1,escalations:[{id:"event",level:"critical",acknowledged:false,detected_at:"2026-11-09"}]} as AgedCase;
+ const app=await render(<EscalationCard item={item} refresh={jest.fn()}/>);
+ expect(app.queryByRole("button",{name:"Acknowledge critical"})).toBeNull();
+ await fireEvent.changeText(app.getByLabelText("Acknowledgment reason"),"Investigating synthetic case");
+ expect(app.queryByRole("button",{name:"Acknowledge critical"})).toBeNull();
+ await fireEvent.press(app.getByRole("button",{name:"Confirm: acknowledge only; leave case unchanged"}));
+ await fireEvent.press(app.getByRole("button",{name:"Acknowledge critical"}));
+ expect(await app.findByText("Review action saved.")).toBeTruthy();expect(readinessAction).toHaveBeenCalledWith("remediations/escalations/event/acknowledge",{confirmed:true,reason:"Investigating synthetic case"},expect.anything());
+});

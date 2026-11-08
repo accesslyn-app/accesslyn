@@ -42,6 +42,8 @@ export default function Dashboard() {
           <WorkspaceLink href="/(admin)/review-reports" label="Review reports" />
           <WorkspaceLink href="/(admin)/manage-facilities" label="Manage facilities" />
           <WorkspaceLink href="/ontology-evaluations" label="Ontology evaluations" />
+          <WorkspaceLink href="/remediation-analytics" label="Remediation analytics" />
+          <WorkspaceLink href="/internal-readiness" label="Internal readiness" />
           <WorkspaceLink href="/remediations" label="Remediation tracker" />
       <WorkspaceLink href="/scoring-reviews" label="Scoring quality reviews" />
       <WorkspaceLink href="/accessibility-scoring" label="Internal accessibility scoring" />

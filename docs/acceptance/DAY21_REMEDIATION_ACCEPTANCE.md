@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # Day 21 remediation acceptance
 
 2026-11-08. Baseline: Day 20 PR #17 merge `05c7102`, plus its handoff follow-up;
@@ -18,7 +15,7 @@ Migration 016 applied successfully after 015. Scoring model demo-1.0.0 unchanged
 - [x] Admin-only API, RLS, filters, pagination and workflow metrics.
 - [x] Expo tracker/detail, source explanation, evidence and validation history.
 - [x] Protocol, README, API/database/security docs and teammate handoff.
-- [ ] Day 21 owner web/Android acceptance pending.
+- [x] Owner confirmed Day 21 tested in chat on 2026-11-09; platform coverage was not specified.
 
 ## Actual checks
 
@@ -77,7 +74,7 @@ closure. A single administrator cannot self-approve. Multi-session DB load testi
 and owner platform acceptance remain separate unverified checks.
 
 Day 20 owner acceptance remains pending; no separate confirmation was supplied.
-Day 21 owner acceptance remains pending. Deployment and public scoring deferred.
+Day 21 owner acceptance confirmed by owner in chat on 2026-11-09. Deployment and public scoring deferred.
 Day 22 direction: remediation analytics, aging/escalation and internal readiness.
 
 ## Owner test

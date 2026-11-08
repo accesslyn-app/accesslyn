@@ -181,3 +181,13 @@ source links from frozen review feedback, serializes case mutations, binds evide
 to attempts, rejects self-validation and appends events/audits atomically.
 Source/evidence foreign keys do not cascade-delete finalized history. Metrics count
 reopened cases once and decisions by attempt. [Protocol](remediation/REMEDIATION_PROTOCOL.md).
+
+## Migration 017
+
+Adds remediation_escalation_events, separate unique per-event acknowledgments and
+internal_readiness_snapshots. All admin SELECT RLS; no ordinary/service direct DML.
+readiness_source is an admin-only single-statement source read; readiness_action is a
+server-only constrained RPC checking existing actor role, serializing Day 22 writes and
+locking source state for stale checks. Immutable snapshot canonical JSON/hash constraints,
+policy/fingerprint uniqueness and event cycle uniqueness preserve history. No cascade
+removal or changes to scoring/review source evidence. See Day 22 policy and rollback test.

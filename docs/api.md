@@ -144,3 +144,16 @@ All mutations except creation require expected_version. Evidence insertion retur
 unknown record 404, stale version/transition/duplicate source 409, invalid input
 422. Resolution validation also requires exact resolution_version and reason.
 [Protocol and evidence formats](remediation/REMEDIATION_PROTOCOL.md).
+
+## Day 22 internal analytics and readiness
+
+All paths below start /api/v1/admin, require validated admin JWT, and cannot publish scores.
+GET /remediations/analytics returns global all-time metrics; GET /remediations/escalations
+supports priority/status/owner_id/min_age_hours, limit 1–50 and offset 0–10000.
+POST /remediations/escalations/evaluate records threshold crossings explicitly.
+POST /remediations/escalations/{id}/acknowledge accepts {confirmed:true,reason}.
+GET /readiness/preview never writes. POST /readiness/snapshots accepts only
+{input_fingerprint}; stale preview/source returns 409, identical inputs reuse original.
+GET /readiness/snapshots supports bounded pagination; GET /readiness/snapshots/{id}
+returns manifest, canonical text, SHA256 and staleness. Unknown IDs 404; invalid input
+422, missing JWT 401, nonadmin 403, throttle 429, unavailable source 503.
