@@ -5,7 +5,8 @@ Failed to create stream fd: Operation not permitted
 
 2026-11-08. Baseline: Day 20 PR #17 merge `05c7102`, plus its handoff follow-up;
 local baseline `f3acb29`. Branch `feature/day21-remediation-tracking`.
-The delivery commit/merge reference is recorded in DEVELOPMENT_HANDOFF.md.
+Tested implementation: local `0219310`, matching GitHub `c8a6433`.
+[PR #18](https://github.com/accesslyn-app/accesslyn/pull/18) merged as `08fd043`.
 Migration 016 applied successfully after 015. Scoring model demo-1.0.0 unchanged.
 
 ## Deliverables

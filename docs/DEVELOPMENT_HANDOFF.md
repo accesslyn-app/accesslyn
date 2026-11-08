@@ -57,7 +57,9 @@ the caller's role. Existing row-level security (RLS) protects records.
   closure requires a different authorized administrator. Deployment/public scoring deferred.
 - README, API/database/security docs, [protocol](remediation/REMEDIATION_PROTOCOL.md)
   and [acceptance report](acceptance/DAY21_REMEDIATION_ACCEPTANCE.md) updated.
-- Actual PR, tested source and merge reference recorded after delivery.
+- [PR #18](https://github.com/accesslyn-app/accesslyn/pull/18) merged to main
+  as `08fd043`. Tested local implementation `0219310` matches GitHub source
+  tree at `c8a6433`.
 
 ## Day 20 controlled scoring-quality review
 
