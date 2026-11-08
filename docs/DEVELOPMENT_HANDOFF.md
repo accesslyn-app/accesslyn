@@ -267,3 +267,9 @@ live Day 20–22 rollback fixture passes. No new secrets; backend/mobile .env re
 Day 21 owner acceptance confirmed in chat 2026-11-09. Day 20 and Day 22 acceptance pending.
 No deployment/public scoring. Process-local throttling and 20000 source-row cap are demo
 limits. Live multi-session contention and physical Android Day 22 checks not claimed.
+
+Day 22 delivery: [PR #19](https://github.com/accesslyn-app/accesslyn/pull/19)
+merged as fe2a9238abee75c5ae8ce971501c8e6fd475053a. Local feature a76c8ca matches
+remote 38b48c1 source tree. Follow-up explicitly imports Jest globals in the new
+component test; final TypeScript check passes after that correction. Original
+feature merge preceded collecting that delayed check result; corrected in follow-up.

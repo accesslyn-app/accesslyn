@@ -70,3 +70,9 @@ Browser smoke: restored http://localhost:8088 and observed the rendered login pa
 The saved browser session was signed out; signed-in admin flow remains owner acceptance
 plus automated component/API/live SQL evidence, not a claimed signed-in browser test.
 API health on LAN 192.168.1.38:8013 returned 200. Local previews require running services.
+
+Day 22 delivery: [PR #19](https://github.com/accesslyn-app/accesslyn/pull/19)
+merged as fe2a9238abee75c5ae8ce971501c8e6fd475053a. Local feature a76c8ca matches
+remote 38b48c1 source tree. Follow-up explicitly imports Jest globals in the new
+component test; final TypeScript check passes after that correction. Original
+feature merge preceded collecting that delayed check result; corrected in follow-up.
