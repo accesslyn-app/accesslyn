@@ -3,7 +3,9 @@
 Date: 2026-11-08. Baseline: Day 18 PR #15, merge `596563b` and subsequent
 handoff update on main. Local baseline `a701d64` has the same source content.
 Branch: `feature/day19-scoring-validation`. Day 19 delivery commit is recorded
-in the canonical development handoff after merge.
+in the canonical development handoff after merge. Tested local implementation
+commit: `4cce490`; matching GitHub implementation: `47b6fc2`.
+[PR #16](https://github.com/accesslyn-app/accesslyn/pull/16) merged as `aa2054a`.
 
 ## Scope and checklist
 

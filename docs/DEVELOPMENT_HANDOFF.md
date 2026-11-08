@@ -51,7 +51,9 @@ the caller's role. Existing row-level security (RLS) protects records.
   testing remain pending. Day 17 is owner-reported, not independent full E2E proof.
 - README, model/API/security documentation and [validation report](acceptance/DAY19_SCORING_VALIDATION.md)
   updated. Secrets remain local; deployment deferred.
-- PR/merge reference: recorded after delivery below.
+- [PR #16](https://github.com/accesslyn-app/accesslyn/pull/16) merged to main
+  as `aa2054a`. Tested implementation commit: local `4cce490`, matching GitHub
+  source tree at `47b6fc2`.
 
 ## Days 17 and 18 verification
 
