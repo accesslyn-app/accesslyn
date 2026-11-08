@@ -128,3 +128,19 @@ Missing JWT 401, unauthorized role/assignment 403 (hidden item reads 404), missi
 record 404, invalid input 422, throttled action 429, unavailable service 503.
 The batch creator manages state; only the assigned reviewer submits feedback.
 [Protocol, metrics and evidence hashing](scoring/SCORING_REVIEW_PROTOCOL.md).
+
+## Day 21 controlled remediation
+
+Base `/api/v1/admin/remediations`, administrator-only. GET base lists cases with
+status/priority/severity/owner_id/source_batch_id/source_issue_code filters and
+bounded limit/offset; POST base creates from source_feedback_id/source_issue_code,
+title, description, severity and priority (201). GET `/metrics` is registered before
+`/{id}`. GET `/{id}` includes frozen review source, evidence, attempts and validations;
+GET `/{id}/events` provides paginated history. PATCH `/{id}/assignment` takes owner_id;
+PATCH `/{id}/priority` takes priority and reason. POST `/{id}/start`, `/evidence`,
+`/submit-resolution`, `/validate`, `/dismiss` perform controlled actions.
+All mutations except creation require expected_version. Evidence insertion returns
+201; other transitions return 200. Missing JWT 401, permission/self-validation 403,
+unknown record 404, stale version/transition/duplicate source 409, invalid input
+422. Resolution validation also requires exact resolution_version and reason.
+[Protocol and evidence formats](remediation/REMEDIATION_PROTOCOL.md).

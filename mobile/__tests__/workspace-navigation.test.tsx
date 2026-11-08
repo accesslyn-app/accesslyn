@@ -74,6 +74,8 @@ const routes = {
   "publication-queue/index": () => <Text>Protected publication queue</Text>,
   "publication-queue/[id]": () => <Text>Protected publication preview</Text>,
   "publication-history": () => <Text>Protected publication history</Text>,
+  "remediations/index": () => <Text>Protected remediations</Text>,
+  "remediations/[id]": () => <Text>Protected remediation case</Text>,
   "scoring-reviews/index": () => <Text>Protected quality reviews</Text>,
   "scoring-reviews/[id]": () => <Text>Protected review batch</Text>,
   "scoring-reviews/items/[id]": () => <Text>Protected review item</Text>,
@@ -145,4 +147,10 @@ test.each(["/scoring-reviews", "/scoring-reviews/94cc7100-65f3-5635-923d-07fdde6
   const app = await renderRouter(routes, { initialUrl: path });
   expect(await app.findByText("Hello, Test.")).toBeTruthy();
   expect(app.getPathname()).toBe("/home");
+});
+
+
+test.each(["/remediations", "/remediations/94cc7100-65f3-5635-923d-07fdde6923f1"])("community cannot open %s", async (path) => {
+ mockRole="user";const app=await renderRouter(routes,{initialUrl:path});
+ expect(await app.findByText("Hello, Test.")).toBeTruthy();expect(app.getPathname()).toBe("/home");
 });

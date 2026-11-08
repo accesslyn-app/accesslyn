@@ -5,7 +5,7 @@ import { AppCard, appScreenStyles as styles } from "@/components/layout/AppScree
 import { ApiError } from "@/services/apiClient";
 import type { ReviewSummary } from "@/services/scoringReviewService";
 
-export function useReviewAction(refresh: () => void) {
+export function useReviewAction(refresh: () => void, conflictMessage = "Review state or revision changed. Refresh, inspect the latest feedback, then try again.") {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
   const pending = useRef<AbortController | null>(null);
@@ -19,7 +19,7 @@ export function useReviewAction(refresh: () => void) {
     } catch (error) {
       if (!controller.signal.aborted) {
         setMessage({ error: true, text: error instanceof ApiError && error.problem === "conflict"
-          ? "Review state or revision changed. Refresh, inspect the latest feedback, then try again."
+          ? conflictMessage
           : error instanceof Error ? error.message : "Review action failed. Try again." });
       }
     } finally { pending.current = null; if (!controller.signal.aborted) setBusy(false); }

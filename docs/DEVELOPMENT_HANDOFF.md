@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–20
+## Days 1–21
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -37,6 +37,24 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 16 | Worker health, execution history, fenced completion, and linked dead-letter recovery | [PR #14](https://github.com/accesslyn-app/accesslyn/pull/14), merged as `67544a0` |
 | 17 | Owner-reported regression acceptance, recorded with Day 18 | No separate PR |
 | 18 | Versioned internal demonstration scoring, coverage, snapshots and history | [PR #15](https://github.com/accesslyn-app/accesslyn/pull/15), merged as `596563b` |
+
+## Day 21 controlled remediation tracking
+
+- Based on Day 20 PR #17 (`05c7102`); branch `feature/day21-remediation-tracking`.
+  Day 20 owner acceptance remains pending and is not inferred from the merge.
+- Migration 016 applied: five RLS-protected remediation tables, exact frozen-source
+  linkage, unique cases, versioned lifecycle, metadata evidence, append-only attempts,
+  independent validation and audited transitions. Scoring demo-1.0.0 unchanged.
+- Admin API `/api/v1/admin/remediations`; Expo `/remediations` and `/remediations/[id]`.
+  Links from finalized review items prefill source feedback/code.
+- Passed 179 backend and 71 app tests, Ruff, TypeScript, Expo lint, web/Android exports,
+  and live Day 2/9/11/13/14/15/16/19/21 rollback checks (Day 21 includes Day 20).
+- API concurrency uses a serialized mock; no live multi-session DB load test.
+  Evidence hashes cover metadata. Owner platform testing pending; independent
+  closure requires a different authorized administrator. Deployment/public scoring deferred.
+- README, API/database/security docs, [protocol](remediation/REMEDIATION_PROTOCOL.md)
+  and [acceptance report](acceptance/DAY21_REMEDIATION_ACCEPTANCE.md) updated.
+- Actual PR, tested source and merge reference recorded after delivery.
 
 ## Day 20 controlled scoring-quality review
 
@@ -192,7 +210,7 @@ without inferring a separate physical Android or independent full E2E result.
 The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–015 applied, including advisory verification, worker operations,
+migrations 001–016 applied, including advisory verification, worker operations,
 and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
@@ -234,4 +252,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 21: confirm the controlled remediation tracking checklist in Project.
+Day 22: confirm remediation analytics, aging/escalation and internal readiness scope in Project.

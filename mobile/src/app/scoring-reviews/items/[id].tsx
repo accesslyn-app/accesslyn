@@ -38,6 +38,8 @@ function ItemPage({id}:{id:string}) {
       {result.data.score.stale && <Notice text="Stale snapshot: review the original historical inputs, not the current facility state."/>}
       <ScoreBreakdown result={{...result.data.score.result,explanation:result.data.score.explanation}}/>
       {result.data.batch.status === "in_review" && result.data.item.assigned_reviewer_id === profile?.id && <FeedbackForm id={id} revision={result.data.feedback[0]?.revision??0} refresh={retry} key={result.data.feedback[0]?.revision??0}/>}
+      {result.data.batch.status === "finalized" && result.data.feedback[0]?.issue_codes.map(code =>
+        <WorkspaceLink key={code} href={{pathname:"/remediations",params:{feedback:result.data.feedback[0].id,issue:code}}} label={`Track remediation: ${code}`} />)}
       <AppCard title="Append-only review history">
         {!result.data.feedback.length && <Text style={styles.body}>No feedback yet.</Text>}
         {result.data.feedback.map(f=><View key={f.id}><Text style={styles.link}>Revision {f.revision} · {f.created_at}</Text><Text style={styles.body}>{f.correctness} · {f.explanation_quality} · {f.coverage_assessment}</Text><Text style={styles.body}>{f.issue_codes.join(", ")} · {f.comment}</Text></View>)}

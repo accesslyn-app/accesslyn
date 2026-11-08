@@ -81,6 +81,16 @@ def api():
                     and request.url.params["id"] == f"eq.{row['id']}"
                 ],
             )
+        if request.url.path == "/rest/v1/rpc/remediation_metrics":
+            return httpx.Response(200, json=state.get("remediation_metrics", {}))
+        if request.url.path.startswith("/rest/v1/remediation_"):
+            table = request.url.path.rsplit("/", 1)[-1]
+            data = state.get(table, [])
+            if "id" in request.url.params:
+                data = [
+                    row for row in data if request.url.params["id"] == f"eq.{row['id']}"
+                ]
+            return httpx.Response(200, json=data)
         if request.url.path == "/rest/v1/rpc/scoring_review_candidates":
             return httpx.Response(200, json=state.get("review_candidates", []))
         if request.url.path == "/rest/v1/rpc/scoring_review_summary":
