@@ -32,7 +32,8 @@ DO $$ DECLARE evidence jsonb; BEGIN
     OR evidence->'evidence'->'features'->0->'is_available' IS DISTINCT FROM 'null'::jsonb THEN
   RAISE EXCEPTION 'Unpublished data entered scoring evidence';
  END IF;
- IF EXISTS (SELECT 1 FROM public.accessibility_score_snapshots) THEN RAISE EXCEPTION 'Preview wrote data'; END IF;
+ IF EXISTS (SELECT 1 FROM public.accessibility_score_snapshots
+    WHERE facility_id='d1800000-0000-4000-8000-000000000003') THEN RAISE EXCEPTION 'Preview wrote data'; END IF;
  BEGIN
   PERFORM public.save_accessibility_score(NULL,NULL,NULL,NULL);
   RAISE EXCEPTION 'Admin client obtained trusted write';

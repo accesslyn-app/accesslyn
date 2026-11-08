@@ -1,7 +1,21 @@
 import { authenticatedGet, authenticatedRequest } from "./apiClient";
 import type { FeatureType } from "./facilityService";
 
+export type ScoreExplanation = {
+  schema_version: string; coverage_threshold: number | null;
+  evaluated_categories: number; modeled_categories: number;
+  reason_codes: string[]; summary: string;
+  categories: {
+    category: FeatureType; label: string; applicability: "published_present" | "unresolved";
+    outcome: string; included_in_score: boolean; included_in_evaluated_coverage: boolean;
+    included_in_coverage_denominator: boolean; weight: number; numerator_contribution: number | null;
+    reason_code: string; rules: string[]; message: string; limitations: string[];
+    publications: { id: string; published_at: string }[];
+  }[];
+};
+
 export type ScoreResult = {
+  explanation?: ScoreExplanation;
   facility_id: string; engine_version: string; scoring_model_version: string; ontology_version: string;
   catalog_version: string; input_fingerprint: string;
   status: "computed" | "insufficient_coverage" | "unsupported";
@@ -20,6 +34,7 @@ export type ScoreResult = {
 };
 type Record = { id: string; calculated_at: string; result: ScoreResult; stale: boolean };
 export type ScoreDetail = Record & {
+  explanation?: ScoreExplanation;
   input_snapshot: { features: {
     id: string; feature_type: FeatureType; published_at: string;
     publications: { id: string; published_at: string }[];

@@ -101,3 +101,13 @@ creation, history, and detail routes.
 Migration 014 adds administrator-only immutable score snapshots and trusted-backend
 save operations over explicitly published fields. See the [scoring model and API](scoring/SCORING_MODEL.md)
 for permissions, formulas, configuration, and rollback checks.
+
+## Day 19 explanation contract
+
+Existing administrator scoring preview and saved-detail responses add an
+`explanation` object (schema_version 1.0.0). It provides category applicability,
+inclusion in the score/evaluated coverage/coverage denominator, numerator contribution,
+reason code, rules, publication references and limitations. Detail derives this from
+original immutable snapshot data. Existing result fields and scoring fingerprints
+are preserved. No new endpoint or mutation is introduced. See
+[model and reason codes](scoring/SCORING_MODEL.md#day-19-explanations).

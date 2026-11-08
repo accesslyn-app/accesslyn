@@ -1,0 +1,14 @@
+[
+ {"id":"F01","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":90},"score":100,"coverage":100,"outcome":"pass"},
+ {"id":"F02","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":70},"score":50,"coverage":100,"outcome":"pass"},
+ {"id":"F03","ramp":{"width_cm":80,"slope_percent":5},"entrance":{"door_width_cm":90},"score":50,"coverage":100,"outcome":"fail"},
+ {"id":"F04","ramp":{"width_cm":80,"slope_percent":12},"entrance":{"door_width_cm":70},"score":0,"coverage":100,"outcome":"fail"},
+ {"id":"F05","ramp":{"width_cm":100,"slope_percent":5},"entrance":{},"score":null,"coverage":50,"outcome":"pass"},
+ {"id":"F06","ramp":{},"entrance":{},"score":null,"coverage":0,"outcome":"unknown"},
+ {"id":"F07","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":90},"unsupported":true,"score":null,"coverage":50,"outcome":"unsupported"},
+ {"id":"F08","ramp":{"width_cm":-1,"slope_percent":5},"entrance":{"door_width_cm":90},"score":null,"coverage":50,"outcome":"invalid_input"},
+ {"id":"F09","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":90},"available":false,"score":null,"coverage":50,"outcome":"not_applicable"},
+ {"id":"F10","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":90},"contradictory_duplicate":true,"error":"ValidationError"},
+ {"id":"F11","ramp":{"width_cm":100,"slope_percent":5},"entrance":{"door_width_cm":90},"score":100,"coverage":100,"outcome":"pass","same_as":"F01"},
+ {"id":"F12","ramp":{"width_cm":100,"slope_percent":7},"entrance":{"door_width_cm":90},"score":100,"coverage":100,"outcome":"pass","stale_from":"F01"}
+]

@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–18
+## Days 1–19
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -37,6 +37,21 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 16 | Worker health, execution history, fenced completion, and linked dead-letter recovery | [PR #14](https://github.com/accesslyn-app/accesslyn/pull/14), merged as `67544a0` |
 | 17 | Owner-reported regression acceptance, recorded with Day 18 | No separate PR |
 | 18 | Versioned internal demonstration scoring, coverage, snapshots and history | [PR #15](https://github.com/accesslyn-app/accesslyn/pull/15), merged as `596563b` |
+
+## Day 19 validation and explainability
+
+- Based on Day 18 PR #15; branch `feature/day19-scoring-validation`.
+- Model demo-1.0.0 remains ramp/entrance only, equal weights and 80% threshold.
+  Added read-only preview/detail explanations and Expo Why this score? panel.
+  No migration; immutable historical results and fingerprints stay unchanged.
+- Passed 148 backend tests, 53 app tests, Ruff, TypeScript, Expo lint, web and
+  Android exports, and live Day 2/9/11/13/14/15/16/19 rollback database checks.
+- Concurrent API contract uses a serialized mock upstream; a multi-session live
+  database load test was not run. Physical Android and signed-in browser owner
+  testing remain pending. Day 17 is owner-reported, not independent full E2E proof.
+- README, model/API/security documentation and [validation report](acceptance/DAY19_SCORING_VALIDATION.md)
+  updated. Secrets remain local; deployment deferred.
+- PR/merge reference: recorded after delivery below.
 
 ## Days 17 and 18 verification
 
@@ -196,4 +211,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 19: confirm the scoring quality-validation checklist in Project.
+Day 20: confirm the controlled scoring-quality review checklist in Project.
