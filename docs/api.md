@@ -111,3 +111,20 @@ reason code, rules, publication references and limitations. Detail derives this 
 original immutable snapshot data. Existing result fields and scoring fingerprints
 are preserved. No new endpoint or mutation is introduced. See
 [model and reason codes](scoring/SCORING_MODEL.md#day-19-explanations).
+
+## Day 20 scoring-quality reviews
+
+All routes begin `/api/v1/admin/scoring-reviews` and require verified administrator
+access. POST `/batches` selects existing scores using title, selection_seed,
+target_sample_size (default 12, 1–20), protocol_version review-1.0.0,
+scoring_model_version demo-1.0.0 and optional previous_batch_id. Returns 201.
+GET `/batches?limit=20&offset=0`, `/batches/{id}`, `/batches/{id}/items`,
+`/items/{id}`, `/batches/{id}/summary`, `/batches/{id}/evidence` read review data.
+PATCH `/items/{id}/assignment` takes reviewer_id; POST `/items/{id}/feedback`
+takes judgments, issue_codes, comment and expected_revision, returning 201.
+POST `/batches/{id}/start`, `/finalize`, `/cancel` perform constrained transitions.
+Finalization returns 200; repeated finalization and terminal mutations return 409.
+Missing JWT 401, unauthorized role/assignment 403 (hidden item reads 404), missing
+record 404, invalid input 422, throttled action 429, unavailable service 503.
+The batch creator manages state; only the assigned reviewer submits feedback.
+[Protocol, metrics and evidence hashing](scoring/SCORING_REVIEW_PROTOCOL.md).

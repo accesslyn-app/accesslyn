@@ -110,6 +110,9 @@ immutable snapshots, and administrator history. [Scoring model and testing](docs
 Day 19 adds category inclusion explanations, stable reason codes, and synthetic
 scoring validation. [Validation report](docs/acceptance/DAY19_SCORING_VALIDATION.md)
 
+Day 20 adds administrator scoring-quality review batches, assignments, feedback
+revisions, quality metrics, and frozen validation evidence. [Review protocol](docs/scoring/SCORING_REVIEW_PROTOCOL.md)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

@@ -42,7 +42,8 @@ export default function Dashboard() {
           <WorkspaceLink href="/(admin)/review-reports" label="Review reports" />
           <WorkspaceLink href="/(admin)/manage-facilities" label="Manage facilities" />
           <WorkspaceLink href="/ontology-evaluations" label="Ontology evaluations" />
-          <WorkspaceLink href="/accessibility-scoring" label="Internal accessibility scoring" />
+          <WorkspaceLink href="/scoring-reviews" label="Scoring quality reviews" />
+      <WorkspaceLink href="/accessibility-scoring" label="Internal accessibility scoring" />
           <WorkspaceLink href="/verification-automation" label="Verification automation" />
         </View>
       </AppCard>

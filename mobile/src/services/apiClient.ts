@@ -14,7 +14,7 @@ export function authenticatedGet<T>(path: string, signal: AbortSignal) {
 }
 
 export async function authenticatedRequest<T>(
-  path: string, signal: AbortSignal, options: { method?: "POST" | "PUT"; body?: string | ArrayBuffer; contentType?: string } = {},
+  path: string, signal: AbortSignal, options: { method?: "POST" | "PUT" | "PATCH"; body?: string | ArrayBuffer; contentType?: string } = {},
 ): Promise<T> {
   let apiUrl: URL;
   try {
