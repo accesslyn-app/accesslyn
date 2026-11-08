@@ -191,3 +191,8 @@ server-only constrained RPC checking existing actor role, serializing Day 22 wri
 locking source state for stale checks. Immutable snapshot canonical JSON/hash constraints,
 policy/fingerprint uniqueness and event cycle uniqueness preserve history. No cascade
 removal or changes to scoring/review source evidence. See Day 22 policy and rollback test.
+
+Migration 018 adds facility management version and creation request UUID, version trigger
+and server-only manage_facility RPC. Direct client/service facility DML revoked;
+admin read/public verified-row RLS retained. Version locks and atomic before/after audit
+protect directory changes; no hard delete. See FACILITY_MANAGEMENT.md.

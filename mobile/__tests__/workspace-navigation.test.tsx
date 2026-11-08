@@ -1,3 +1,4 @@
+jest.mock("@/lib/supabase",()=>({getSupabase:jest.fn()}));
 import { beforeEach, expect, jest, test } from "@jest/globals";
 import { renderRouter } from "expo-router/testing-library";
 import { Text } from "react-native";

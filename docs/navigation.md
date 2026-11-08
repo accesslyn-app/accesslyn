@@ -14,7 +14,7 @@ Day 4 adds two protected tab layouts on top of the [Day 3 authentication flow](d
 | --- | --- | --- |
 | Overview | `/dashboard` | Links to Reviews and Facilities |
 | Reviews | `/review-reports` | Review-queue placeholder |
-| Facilities | `/manage-facilities` | Management placeholder |
+| Facilities | `/manage-facilities` | Create/edit directory locations and visibility |
 | Profile | `/admin-profile` | Current name, email, role, and sign out |
 
 The root navigator preserves a requested workspace URL while authentication loads.
