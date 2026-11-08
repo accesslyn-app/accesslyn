@@ -44,3 +44,10 @@ The bundled provider is a local mock. [Configuration and processing](ai.md)
 Run the separate dry-run process with
 `python -m app.workers.verification_worker` from `backend/`.
 [Configure the scoped login and test the queue](verification-worker.md).
+
+
+## Day 18 internal scoring
+
+Migration 014 adds administrator-only immutable score snapshots and trusted-backend
+save operations over explicitly published fields. See the [scoring model and API](scoring/SCORING_MODEL.md)
+for permissions, formulas, configuration, and rollback checks.

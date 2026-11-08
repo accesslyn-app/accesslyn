@@ -104,6 +104,9 @@ recovery, and an administrator monitoring screen. [Worker setup and testing](doc
 Day 16 adds worker heartbeats, execution history, operational metrics, and
 admin recovery for dead-letter jobs. [Worker operations guide](docs/verification-worker.md#day-16-reliability-and-recovery)
 
+Day 18 adds versioned internal demonstration scoring, separate evidence coverage,
+immutable snapshots, and administrator history. [Scoring model and testing](docs/scoring/SCORING_MODEL.md)
+
 Share the [development handoff](docs/DEVELOPMENT_HANDOFF.md) with your teammate.
 
 ## Team

@@ -81,6 +81,18 @@ def api():
                     and request.url.params["id"] == f"eq.{row['id']}"
                 ],
             )
+        if request.url.path == "/rest/v1/rpc/scoring_evidence":
+            assert request.method == "POST"
+            return httpx.Response(
+                state.get("scoring_status", 200),
+                json={
+                    "source_version": "source",
+                    "evidence": {
+                        "facility_id": OTHER_ID,
+                        "features": [],
+                    },
+                },
+            )
         if request.url.path == "/rest/v1/ai_analysis_jobs":
             assert request.headers["authorization"] == f"Bearer {expected}"
             return httpx.Response(200, json=state.get("analysis_jobs", []))
@@ -595,3 +607,49 @@ def test_worker_reliability_endpoints_require_admin(api):
     state["role"] = "admin"
     assert client.get(f"{metrics}?window_hours=169", headers=headers).status_code == 422
     assert client.post(retry, headers=headers, json={"reason": " "}).status_code == 422
+
+
+def test_score_preview_requires_admin_and_does_not_write(api):
+    client, calls, state, headers = api
+    path = f"/api/v1/admin/facilities/{OTHER_ID}/accessibility-score/preview"
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=headers).status_code == 403
+    state["role"] = "admin"
+    response = client.get(path, headers=headers)
+    assert response.status_code == 200
+    assert response.json()["score"] is None
+    assert response.json()["coverage"] == 0
+    assert response.headers["Cache-Control"] == "no-store"
+    assert not any("save_accessibility_score" in request.url.path for request in calls)
+    state["scoring_status"] = 404
+    assert client.get(path, headers=headers).status_code == 404
+
+
+def test_score_save_rejects_stale_preview_and_reuses_identical_input(api):
+    from unittest.mock import AsyncMock
+
+    client, _, state, headers = api
+    state["role"] = "admin"
+    prefix = f"/api/v1/admin/facilities/{OTHER_ID}"
+    preview = client.get(
+        prefix + "/accessibility-score/preview", headers=headers
+    ).json()
+    payload = {
+        "scoring_model_version": preview["scoring_model_version"],
+        "expected_input_fingerprint": "0" * 64,
+    }
+    path = prefix + "/accessibility-scores"
+    with patch(
+        "app.db.supabase.Supabase.worker_request", new_callable=AsyncMock
+    ) as write:
+        assert client.post(path, headers=headers, json=payload).status_code == 409
+        write.assert_not_awaited()
+        payload["expected_input_fingerprint"] = preview["input_fingerprint"]
+        write.side_effect = [
+            httpx.Response(200, json={"score_id": OTHER_ID, "reused": value})
+            for value in (False, True)
+        ]
+        assert client.post(path, headers=headers, json=payload).status_code == 201
+        assert client.post(path, headers=headers, json=payload).status_code == 200
+    payload["scoring_model_version"] = "unknown"
+    assert client.post(path, headers=headers, json=payload).status_code == 422

@@ -1,0 +1,22 @@
+{
+  "version": "demo-1.0.0",
+  "mode": "demonstration_only",
+  "minimum_coverage": 80,
+  "jurisdiction": "US reference",
+  "scope": "Published ramp and entrance measurements only. Equal prototype weights are unvalidated.",
+  "features": [
+    {
+      "feature_type": "wheelchair_ramp", "weight": 1,
+      "mandatory_rules": [
+        {"rule_id": "RAMP_SLOPE_DEMO_001", "version": "1.0.0"},
+        {"rule_id": "RAMP_WIDTH_DEMO_001", "version": "1.0.0"}
+      ]
+    },
+    {
+      "feature_type": "accessible_entrance", "weight": 1,
+      "mandatory_rules": [
+        {"rule_id": "ENTRANCE_WIDTH_DEMO_001", "version": "1.0.0"}
+      ]
+    }
+  ]
+}

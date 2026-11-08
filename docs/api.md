@@ -94,3 +94,10 @@ creation, history, and detail routes.
   history, newest first.
 - `POST /api/v1/admin/verification-jobs/{job_id}/retry` accepts a recovery
   reason and creates one linked replacement for an eligible dead-letter job.
+
+
+## Day 18 internal scoring
+
+Migration 014 adds administrator-only immutable score snapshots and trusted-backend
+save operations over explicitly published fields. See the [scoring model and API](scoring/SCORING_MODEL.md)
+for permissions, formulas, configuration, and rollback checks.
