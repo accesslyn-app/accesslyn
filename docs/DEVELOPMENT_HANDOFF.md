@@ -212,7 +212,7 @@ without inferring a separate physical Android or independent full E2E result.
 The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–017 applied, including advisory verification, worker operations,
+migrations 001–018 applied, including advisory verification, worker operations,
 and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
@@ -285,3 +285,17 @@ Interface verification: npm run typecheck and npm run lint passed; all 75 app te
 passed. Expo web/Android export completed. Browser login/registration reviewed at
 phone width; signed-in and physical Android visual acceptance remain owner checks.
 Preview: http://localhost:8092 with API on 8014; services must remain running.
+
+## Day 23 facility management
+
+Owner scheduled the existing Manage Facilities placeholder for Day 23. Implemented
+admin directory list/filter/pages, create/edit form, coordinate inputs, review and
+explicit public-change confirmation. Pending/rejected hidden, verified directory
+visible. Versioned updates prevent stale overwrite; UUID create retries deduplicate.
+Migration 018 applied. No fabricated accessibility/score records or real test facility
+retained. See FACILITY_MANAGEMENT.md; owner platform acceptance remains pending.
+The previously proposed cross-workflow readiness scope was deferred, not completed.
+
+Day 23 verification: 232 backend and 78 app tests passed; TypeScript, Expo lint,
+Ruff and web/Android exports passed. Live Day 23 rollback fixture passed. New preview
+http://localhost:8093 uses API 8015 to avoid stale listeners. Owner testing pending.

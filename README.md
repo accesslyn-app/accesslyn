@@ -132,3 +132,7 @@ with immutable assessment history. Apply migration 017 after 016; no new secrets
 Day 21 owner testing confirmed; Day 20 acceptance remains pending. Deployment/public scoring deferred.
 
 The [interface refresh](docs/INTERFACE_DESIGN.md) improves shared forms, controls, navigation and reduced-motion-aware transitions.
+
+Day 23 connects [facility management](docs/FACILITY_MANAGEMENT.md): admin create/edit,
+coordinates, hidden drafts, reviewed directory visibility, conflict protection and audit.
+Migration 018 follows 017. Directory verification is separate from accessibility evidence.

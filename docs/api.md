@@ -157,3 +157,8 @@ GET /readiness/preview never writes. POST /readiness/snapshots accepts only
 GET /readiness/snapshots supports bounded pagination; GET /readiness/snapshots/{id}
 returns manifest, canonical text, SHA256 and staleness. Unknown IDs 404; invalid input
 422, missing JWT 401, nonadmin 403, throttle 429, unavailable source 503.
+
+Day 23: GET/POST /api/v1/admin/facilities; GET/PUT /api/v1/admin/facilities/{uuid}.
+Existing admin JWT required; filtered bounded pages, UUID create retry key,
+expected_version updates, reason and explicit public-change confirmation.
+See FACILITY_MANAGEMENT.md for request fields and visibility semantics.

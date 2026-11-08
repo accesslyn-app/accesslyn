@@ -1,0 +1,23 @@
+import {expect,jest,test,beforeEach} from "@jest/globals";
+import {fireEvent,render} from "@testing-library/react-native";
+import {FacilityEditor} from "@/app/(admin)/manage-facilities";
+import {saveDirectory,type ManagedFacility} from "@/services/facilityManagementService";
+jest.mock("expo-crypto",()=>({randomUUID:()=>"d2300023-0000-4000-8000-000000000003"}));
+jest.mock("@/contexts/AuthContext",()=>({useAuth:()=>({session:{access_token:"test"}})}));
+jest.mock("@/lib/supabase",()=>({getSupabase:jest.fn()}));
+jest.mock("@/components/layout/WorkspaceLinks",()=>({WorkspaceLink:()=>null}));
+jest.mock("@/services/facilityManagementService",()=>({...jest.requireActual<object>("@/services/facilityManagementService"),saveDirectory:jest.fn()}));
+const f={id:"d2300023-0000-4000-8000-000000000004",name:"Synthetic clinic",category:"clinic",description:"Test",address:"Yerevan",latitude:40.18,longitude:44.51,status:"verified",management_version:3,created_at:"2026-11-09",updated_at:"2026-11-09"} as ManagedFacility;
+beforeEach(()=>{jest.clearAllMocks();jest.mocked(saveDirectory).mockResolvedValue(f);});
+test("new facility needs complete valid location before review",async()=>{const a=await render(<FacilityEditor facility={null} onSaved={jest.fn()} onCancel={jest.fn()}/>);expect(a.queryByRole("button",{name:"Review facility changes"})).toBeNull();expect(a.getByLabelText("Latitude").props.value).toBe("");});
+test("published edits require review and explicit public confirmation",async()=>{
+ const saved=jest.fn();const a=await render(<FacilityEditor facility={f} onSaved={saved} onCancel={jest.fn()}/>);
+ await fireEvent.changeText(a.getByLabelText("Change reason and location source"),"Synthetic source checked");
+ await fireEvent.press(a.getByRole("button",{name:"Review facility changes"}));
+ expect(a.queryByRole("button",{name:"Save facility"})).toBeNull();
+ await fireEvent.press(a.getByRole("button",{name:"Confirm public directory change"}));
+ await fireEvent.press(a.getByRole("button",{name:"Save facility"}));
+ expect(await a.findByText("Review action saved.")).toBeTruthy();expect(saved).toHaveBeenCalled();
+ expect(saveDirectory).toHaveBeenCalledWith(expect.objectContaining({status:"verified",confirmed_public_change:true}),expect.anything(),f.id,3,expect.any(String));
+});
+test("returning to editor clears public confirmation",async()=>{const a=await render(<FacilityEditor facility={f} onSaved={jest.fn()} onCancel={jest.fn()}/>);await fireEvent.changeText(a.getByLabelText("Change reason and location source"),"Review source");await fireEvent.press(a.getByRole("button",{name:"Review facility changes"}));await fireEvent.press(a.getByRole("button",{name:"Confirm public directory change"}));await fireEvent.press(a.getByRole("button",{name:"Back to editing"}));await fireEvent.press(a.getByRole("button",{name:"Review facility changes"}));expect(a.queryByRole("button",{name:"Save facility"})).toBeNull();});
