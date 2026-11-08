@@ -35,6 +35,8 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 14 | Advisory verification assessments, immutable history, and admin review panel | [PR #12](https://github.com/accesslyn-app/accesslyn/pull/12), merged as `f396319` |
 | 15 | Dry-run verification worker, durable queue, and admin monitoring | [PR #13](https://github.com/accesslyn-app/accesslyn/pull/13), merged as `7557c6f` |
 | 16 | Worker health, execution history, fenced completion, and linked dead-letter recovery | [PR #14](https://github.com/accesslyn-app/accesslyn/pull/14), merged as `67544a0` |
+| 17 | Owner-reported regression acceptance, recorded with Day 18 | No separate PR |
+| 18 | Versioned internal demonstration scoring, coverage, snapshots and history | [PR #15](https://github.com/accesslyn-app/accesslyn/pull/15), merged as `596563b` |
 
 ## Days 17 and 18 verification
 
@@ -149,10 +151,11 @@ the caller's role. Existing row-level security (RLS) protects records.
 
 ## Database and API
 
-The eight tables are `profiles`, `facilities`, `accessibility_features`,
+The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–009 applied. Day 8 added no migration. Day 9 added nullable report
+migrations 001–014 applied, including advisory verification, worker operations,
+and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
 adds per-field publication metadata and private publication provenance. Public facility discovery
