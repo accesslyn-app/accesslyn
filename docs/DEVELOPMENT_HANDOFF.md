@@ -52,7 +52,9 @@ the caller's role. Existing row-level security (RLS) protects records.
 - Concurrent API test uses a serialized mock; live database contention load testing
   was not run. Day 20 owner platform testing pending. Deployment/public scoring deferred.
 - [Protocol](scoring/SCORING_REVIEW_PROTOCOL.md) and [validation report](acceptance/DAY20_SCORING_REVIEW_VALIDATION.md).
-- Actual PR and merge SHA recorded after delivery.
+- [PR #17](https://github.com/accesslyn-app/accesslyn/pull/17) merged to main
+  as `05c7102`. Tested local implementation `1bc2954` matches GitHub source
+  tree at `7c97a00`.
 
 ## Day 19 validation and explainability
 

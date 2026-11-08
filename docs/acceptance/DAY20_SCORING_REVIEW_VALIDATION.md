@@ -2,7 +2,8 @@
 
 Date: 2026-11-08. Baseline Day 19 PR #16 (`aa2054a` merge plus documentation
 follow-up); local baseline `989957a`. Branch `feature/day20-scoring-quality-review`.
-The tested delivery commit and PR merge are recorded in DEVELOPMENT_HANDOFF.md.
+Tested implementation: local `1bc2954`, matching GitHub `7c97a00`.
+[PR #17](https://github.com/accesslyn-app/accesslyn/pull/17) merged as `05c7102`.
 
 ## Deliverables
 
