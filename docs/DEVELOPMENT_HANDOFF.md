@@ -325,3 +325,7 @@ passed; live rollback quality lifecycle/security checks passed. Owner testing pe
 Day 24 backend total: 263 passed. Stale facility acknowledgments/dismissals require re-evaluation.
 
 Day 24 preview: http://localhost:8094, API 8016, both returned 200. Final web/Android export and guarded-decision regression rerun passed.
+
+Day 24 delivery: [PR #22](https://github.com/accesslyn-app/accesslyn/pull/22)
+merged as acca9e604cccea88c1f6f758990cb2dd8fb4b157. Tested local 4b1d816
+matches remote 0302ba6 source tree. Owner acceptance remains pending.

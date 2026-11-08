@@ -71,3 +71,7 @@ fabricated public facilities merely to generate duplicates; use controlled local
 Final backend total: 263 passed, including proximity boundary and concurrent API decision checks. Stale facility decisions are rejected until re-evaluation.
 
 Final guarded-decision rerun passed: 84 app tests, TypeScript/lint, and web/Android exports to /tmp/accesslyn-day24-verified. Live SQL rerun rejects stale-facility review decisions and passed. HTTP preview http://localhost:8094 and API 8016 health returned 200; signed-in browser/physical Android remains owner acceptance.
+
+Day 24 delivery: [PR #22](https://github.com/accesslyn-app/accesslyn/pull/22)
+merged as acca9e604cccea88c1f6f758990cb2dd8fb4b157. Tested local 4b1d816
+matches remote 0302ba6 source tree. Owner acceptance remains pending.
