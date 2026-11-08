@@ -299,3 +299,7 @@ The previously proposed cross-workflow readiness scope was deferred, not complet
 Day 23 verification: 232 backend and 78 app tests passed; TypeScript, Expo lint,
 Ruff and web/Android exports passed. Live Day 23 rollback fixture passed. New preview
 http://localhost:8093 uses API 8015 to avoid stale listeners. Owner testing pending.
+
+Day 23 delivery: [PR #21](https://github.com/accesslyn-app/accesslyn/pull/21)
+merged as 2c3626d08663f1696daa2b39177c8556dfc7f23d. Tested local d34edbf
+matches remote c51d4e8. Owner acceptance pending. Preview and API health returned 200.
