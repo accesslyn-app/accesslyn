@@ -212,7 +212,7 @@ without inferring a separate physical Android or independent full E2E result.
 The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–018 applied, including advisory verification, worker operations,
+migrations 001–019 applied, including advisory verification, worker operations,
 and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
@@ -303,3 +303,25 @@ http://localhost:8093 uses API 8015 to avoid stale listeners. Owner testing pend
 Day 23 delivery: [PR #21](https://github.com/accesslyn-app/accesslyn/pull/21)
 merged as 2c3626d08663f1696daa2b39177c8556dfc7f23d. Tested local d34edbf
 matches remote c51d4e8. Owner acceptance pending. Preview and API health returned 200.
+
+Day 23 owner acceptance confirmed in chat on 2026-11-09.
+
+## Day 24 facility data quality
+
+Retrieved Day 24 scope from Project after Day 23 owner acceptance. Migration 019
+adds quality runs/findings/append-only events, admin RLS and server-only action RPC.
+Version facility-quality-1.0.0 evaluates at most 200 directory records with documented
+metadata and duplicate heuristics. Preview/record, filtered findings, duplicate
+comparison, acknowledgment/dismissal and explicit re-evaluation preserve facility data.
+Exact editor deep links use Day 23 version/confirmation workflow. No merge/deletion.
+See facilities/FACILITY_DATA_QUALITY_POLICY.md and Day 24 acceptance for details.
+Day 20/22 acceptance remains unconfirmed; Day 21/23 confirmed. Day 24 owner testing pending.
+Day 25 direction from Project: controlled reconciliation follow-up and evidence-backed
+correction history; actual merging/retirement requires separately approved design.
+
+Day 24 app verification: 84 app tests, TypeScript and lint passed; web/Android exports
+passed; live rollback quality lifecycle/security checks passed. Owner testing pending.
+
+Day 24 backend total: 263 passed. Stale facility acknowledgments/dismissals require re-evaluation.
+
+Day 24 preview: http://localhost:8094, API 8016, both returned 200. Final web/Android export and guarded-decision regression rerun passed.

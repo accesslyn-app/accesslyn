@@ -1,5 +1,6 @@
+import {useLocalSearchParams} from "expo-router";
 import {randomUUID} from "expo-crypto";
-import {useCallback,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {ActivityIndicator,Text,View} from "react-native";
 import {Action,Field,Notice} from "@/components/auth/AuthUI";
 import {AppScreen,AppCard,appScreenStyles as styles} from "@/components/layout/AppScreen";
@@ -31,11 +32,13 @@ export function FacilityEditor({facility,onSaved,onCancel}:{facility:ManagedFaci
  <Action secondary label="Close editor" busy={action.busy} onPress={onCancel}/></AppCard>;
 }
 export default function ManageFacilities(){
+ const params=useLocalSearchParams<{edit?:string}>();const [deepLinkError,setDeepLinkError]=useState("");
  const [status,setStatus]=useState("all");const [category,setCategory]=useState("all");const [offset,setOffset]=useState(0);const [editor,setEditor]=useState<ManagedFacility|null|undefined>(undefined);const [generation,setGeneration]=useState(0);
  const load=useCallback((signal:AbortSignal)=>directoryPage(status,category,offset,signal),[status,category,offset]);const {result,retry}=useBackendRequest(load);const action=useReviewAction(retry);
+ useEffect(()=>{if(!params.edit)return;const controller=new AbortController();void directoryDetail(params.edit,controller.signal).then(f=>{if(!controller.signal.aborted){setDeepLinkError("");setEditor(f);setGeneration(g=>g+1);}}).catch(()=>{if(!controller.signal.aborted)setDeepLinkError("Could not load the requested facility. Refresh the directory and select it below.");});return()=>controller.abort();},[params.edit]);
  function finish(){setEditor(undefined);retry();}
  return <AppScreen admin title="Manage Facilities" description="Create and maintain facility locations. Directory visibility is separate from accessibility verification.">
- <Action label="Add a facility" busy={action.busy} onPress={()=>{setEditor(null);setGeneration(g=>g+1);}}/>{action.notice}
+ <WorkspaceLink href="/facility-quality" label="Review facility quality"/>{deepLinkError&&<Notice error text={deepLinkError}/>}<Action label="Add a facility" busy={action.busy} onPress={()=>{setEditor(null);setGeneration(g=>g+1);}}/>{action.notice}
  {editor!==undefined&&<FacilityEditor key={generation} facility={editor} onSaved={finish} onCancel={()=>setEditor(undefined)}/>}
  <AppCard title="Directory"><Choice label="Visibility filter" value={status} options={["all",...directoryStatuses]} onChange={v=>{setOffset(0);setStatus(v);}}/><Choice label="Category filter" value={category} options={["all",...directoryCategories]} onChange={v=>{setOffset(0);setCategory(v);}}/><Action secondary label="Refresh facilities" onPress={retry}/></AppCard>
  {result.kind==="loading"&&<ActivityIndicator accessibilityLabel="Loading directory"/>}{result.kind==="error"&&<Notice error text={result.message}/>}

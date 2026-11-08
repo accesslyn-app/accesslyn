@@ -10,12 +10,12 @@ export function useReviewAction(refresh: () => void, conflictMessage = "Review s
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
-  async function run(operation: (signal: AbortSignal) => Promise<unknown>) {
+  async function run(operation: (signal: AbortSignal) => Promise<unknown>, successText = "Review action saved.") {
     if (pending.current) return;
     const controller = new AbortController(); pending.current = controller; setBusy(true); setMessage(undefined);
     try {
       await operation(controller.signal);
-      if (!controller.signal.aborted) { setMessage({ text: "Review action saved." }); refresh(); }
+      if (!controller.signal.aborted) { setMessage({ text: successText }); refresh(); }
     } catch (error) {
       if (!controller.signal.aborted) {
         setMessage({ error: true, text: error instanceof ApiError && error.problem === "conflict"

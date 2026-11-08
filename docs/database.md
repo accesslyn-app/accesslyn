@@ -196,3 +196,10 @@ Migration 018 adds facility management version and creation request UUID, versio
 and server-only manage_facility RPC. Direct client/service facility DML revoked;
 admin read/public verified-row RLS retained. Version locks and atomic before/after audit
 protect directory changes; no hard delete. See FACILITY_MANAGEMENT.md.
+
+Migration 019: facility_quality_runs, facility_quality_findings and facility_quality_events.
+Existing admin SELECT RLS; no direct service/client DML. Canonical pair constraints,
+run fingerprint/request uniqueness, finding versions, transaction locks and append-only
+events preserve quality evidence. facility_quality_source returns only directory metadata;
+facility_quality_action records derived evaluation and review decisions; quality_metrics
+is admin-only. No facility/scoring/publication writes by these operations.

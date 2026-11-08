@@ -9,6 +9,7 @@ from app.ai.evidence import MockEvidenceProvider
 from app.api.ai_analysis import router as ai_analysis_router
 from app.api.facilities import router as facilities_router
 from app.api.facility_management import router as facility_management_router
+from app.api.facility_quality import router as facility_quality_router
 from app.api.moderation import router as moderation_router
 from app.api.ontology import router as ontology_router
 from app.api.publication import router as publication_router
@@ -74,6 +75,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(router)
     app.include_router(facilities_router)
     app.include_router(facility_management_router)
+    app.include_router(facility_quality_router)
     app.include_router(reports_router)
     app.include_router(moderation_router)
     app.include_router(publication_router)

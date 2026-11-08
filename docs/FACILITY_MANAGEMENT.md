@@ -49,3 +49,7 @@ Edit its address/coordinates, review and confirm verified status; refresh the ma
 and inspect the public detail. Set pending again with reason/confirmation, refresh,
 and verify hidden. Two admin tabs editing one version must produce a conflict on
 the second save. Do not publish fabricated test facilities into the real directory.
+
+Day 24 adds Facility data quality and duplicate review links. A finding opens the
+exact facility in this same editor using ?edit=<uuid>; corrections retain all Day 23
+confirmation/version/audit rules. Re-evaluate separately to update finding history.

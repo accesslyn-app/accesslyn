@@ -1,0 +1,15 @@
+import {expect,jest,test,beforeEach} from "@jest/globals";
+import {fireEvent,render} from "@testing-library/react-native";
+import {QualityDecisions} from "@/app/facility-quality/findings/[findingId]";
+import {QualityCard} from "@/components/scoring/FacilityQualityUI";
+import {qualityAction,type QualityFinding} from "@/services/facilityQualityService";
+jest.mock("expo-crypto",()=>({randomUUID:()=>"d2400024-0000-4000-8000-000000000001"}));
+jest.mock("@/contexts/AuthContext",()=>({useAuth:()=>({session:{access_token:"test"}})}));
+jest.mock("@/lib/supabase",()=>({getSupabase:jest.fn()}));
+jest.mock("@/components/layout/WorkspaceLinks",()=>({WorkspaceLink:()=>null}));
+jest.mock("@/services/facilityQualityService",()=>({qualityAction:jest.fn(),previewQuality:jest.fn()}));
+const f={id:"finding",run_id:"run",facility_id:"facility",candidate_facility_id:null,rule_code:"INCOMPLETE_METADATA",severity:"low",status:"open",version:2,facility_version:1,candidate_version:null,explanation:{reason:"Description is missing."},stale:false,facility:{id:"facility",name:"Synthetic",management_version:2,address:"Yerevan 12 Street",latitude:40.18,longitude:44.51,status:"pending",category:"clinic",description:"Sourced",created_at:"2026-11-09",updated_at:"2026-11-09"},candidate:null} as QualityFinding;
+beforeEach(()=>{jest.clearAllMocks();jest.mocked(qualityAction).mockResolvedValue({});});
+test("stale result is explicit and explanation readable",async()=>{const a=await render(<QualityCard finding={{...f,stale:true}}/>);expect(a.getByText("open · STALE_QUALITY_RESULT — re-evaluate after facility edits")).toBeTruthy();expect(a.getByText("Description is missing.")).toBeTruthy();});
+test("dismissal needs a reason and explicit confirmation",async()=>{const a=await render(<QualityDecisions finding={f} refresh={jest.fn()}/>);expect(a.queryByRole("button",{name:"Dismiss finding with reason"})).toBeNull();await fireEvent.changeText(a.getByLabelText("Quality review reason"),"Reviewed campus department");expect(a.queryByRole("button",{name:"Dismiss finding with reason"})).toBeNull();await fireEvent.press(a.getByRole("button",{name:"Confirm dismissal as reviewed false positive"}));await fireEvent.press(a.getByRole("button",{name:"Dismiss finding with reason"}));expect(await a.findByText("Review action saved.")).toBeTruthy();expect(qualityAction).toHaveBeenCalledWith("findings/finding/dismiss",{expected_version:2,reason:"Reviewed campus department",confirmed:true},expect.anything());});
+test("superseded finding is read only",async()=>{const a=await render(<QualityDecisions finding={{...f,status:"superseded"}} refresh={jest.fn()}/>);expect(a.queryByLabelText("Quality review reason")).toBeNull();expect(a.getByText("Superseded finding: inspect its re-evaluation history and replacement run.")).toBeTruthy();});

@@ -41,3 +41,8 @@ immutable history. Source fingerprints are rechecked under SQL locks for snapsho
 Acknowledgments leave case decisions unchanged. Internal readiness never grants
 deployment/publication authority. Private environment files remain local and ignored.
 See ../readiness/INTERNAL_READINESS_POLICY.md for documented demonstration limits.
+
+Day 24 quality tables use existing-admin read RLS and backend-only transactionally
+audited actions. No private report/image joins or public quality endpoints. Direct
+facility DML remains revoked; correction links use Day 23 RPC. Evaluation/decisions
+cannot change facility visibility, score snapshots, review evidence or publication.

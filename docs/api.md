@@ -162,3 +162,16 @@ Day 23: GET/POST /api/v1/admin/facilities; GET/PUT /api/v1/admin/facilities/{uui
 Existing admin JWT required; filtered bounded pages, UUID create retry key,
 expected_version updates, reason and explicit public-change confirmation.
 See FACILITY_MANAGEMENT.md for request fields and visibility semantics.
+
+## Day 24 facility-quality APIs
+
+Admin JWT base /api/v1/admin/facility-quality:
+POST /preview (read-only), POST /runs (input_fingerprint/request_id/confirmed);
+GET /runs and /runs/{uuid}; GET /findings with status/severity; GET /duplicates;
+GET /findings/{uuid} includes bounded events. POST /findings/{uuid}/acknowledge
+or /dismiss requires expected_version/reason, dismissal confirmed=true.
+POST /findings/{uuid}/reevaluate also requires fresh fingerprint/request_id/confirmation.
+GET /metrics reports historical statuses and open/acknowledged severity counts.
+Lists/run detail/events accept limit 1–50, offset 0–10000. 401/403 unauthorized,
+404 unknown, 409 stale/reused request, 422 invalid, 429 throttled, 503 unavailable.
+Preview returns bounded deterministic findings; no client result or actor is trusted.
