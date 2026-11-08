@@ -38,5 +38,5 @@ export function QualitySummary({ summary }: { summary: ReviewSummary }) {
 }
 export function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (value: T) => void }) {
   return <View><Text style={styles.link}>{label}</Text><View style={styles.row}>{options.map(option =>
-    <Action key={option} secondary label={`${label}: ${option}${value === option ? " ✓" : ""}`} onPress={() => onChange(option)} />)}</View></View>;
+    <Action key={option} secondary compact selected={value === option} label={`${label}: ${option}${value === option ? " ✓" : ""}`} onPress={() => onChange(option)} />)}</View></View>;
 }

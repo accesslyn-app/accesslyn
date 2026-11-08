@@ -273,3 +273,15 @@ merged as fe2a9238abee75c5ae8ce971501c8e6fd475053a. Local feature a76c8ca matche
 remote 38b48c1 source tree. Follow-up explicitly imports Jest globals in the new
 component test; final TypeScript check passes after that correction. Original
 feature merge preceded collecting that delayed check result; corrected in follow-up.
+
+## Interface refresh after Day 22
+
+Shared auth/workspace surfaces, button hierarchy, compact selected filters, 44–52px
+minimum controls, focus/hover/loading feedback, input spacing and tab layout refreshed.
+Button press/content/stack transitions respect reduced motion. See INTERFACE_DESIGN.md.
+No backend schema, permissions or scoring behavior changed; private .env stays local.
+
+Interface verification: npm run typecheck and npm run lint passed; all 75 app tests
+passed. Expo web/Android export completed. Browser login/registration reviewed at
+phone width; signed-in and physical Android visual acceptance remain owner checks.
+Preview: http://localhost:8092 with API on 8014; services must remain running.

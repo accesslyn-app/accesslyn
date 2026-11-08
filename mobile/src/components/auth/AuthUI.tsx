@@ -1,6 +1,7 @@
 import { useState, type PropsWithChildren } from "react";
 import {
   ActivityIndicator,
+  Animated,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -14,6 +15,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link, type Href } from "expo-router";
+import { MotionSurface, useReducedMotion } from "@/components/ui/MotionSurface";
 import { palette as c } from "@/constants/accesslyn";
 
 export function Brand() {
@@ -48,7 +50,7 @@ export function AuthFrame({
         >
           {wide && (
             <View style={s.story}>
-              <Text style={s.tag}>ACCESS STARTS WITH US</Text>
+              <Text style={s.tag}>MADE FOR EVERYONE</Text>
               <Text style={s.hero}>
                 A more{`\n`}accessible{`\n`}everyday.
               </Text>
@@ -83,13 +85,18 @@ export function AuthFrame({
                   </Text>
                 </View>
               </View>
+              <View style={s.storyFeatures}>
+                <View style={s.feature}><Text style={s.featureIcon}>01</Text><Text style={s.featureText}>Discover local care</Text></View>
+                <View style={s.feature}><Text style={s.featureIcon}>02</Text><Text style={s.featureText}>Share what you know</Text></View>
+                <View style={s.feature}><Text style={s.featureIcon}>03</Text><Text style={s.featureText}>Make access better</Text></View>
+              </View>
               <Text style={s.storyFooter}>
                 COMMUNITY POWERED · YEREVAN, ARMENIA
               </Text>
             </View>
           )}
           <View style={[s.formSide, wide && { padding: 48 }]}>
-            <View style={s.form}>
+            <MotionSurface style={s.form}>
               <Brand />
               <Text style={s.eyebrow}>{eyebrow}</Text>
               <Text accessibilityRole="header" style={s.title}>
@@ -100,7 +107,7 @@ export function AuthFrame({
               <Text style={s.footer}>
                 Built around people. Open to everyone.
               </Text>
-            </View>
+            </MotionSurface>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -122,10 +129,10 @@ export function Field({
           {...props}
           accessibilityLabel={label}
           secureTextEntry={password && !visible}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onFocus={event => {setFocused(true); props.onFocus?.(event);}}
+          onBlur={event => {setFocused(false); props.onBlur?.(event);}}
           placeholderTextColor="#758888"
-          style={s.input}
+          style={[s.input, props.multiline && {minHeight:112, textAlignVertical:"top"}]}
         />
         {password && (
           <Pressable
@@ -146,33 +153,52 @@ export function Action({
   onPress,
   busy = false,
   secondary = false,
+  compact = false,
+  selected = false,
 }: {
   label: string;
   onPress: () => void;
   busy?: boolean;
   secondary?: boolean;
+  compact?: boolean;
+  selected?: boolean;
 }) {
+  const [focused,setFocused] = useState(false);
+  const reduced = useReducedMotion();
+  const [scale] = useState(() => new Animated.Value(1));
+  const animate = (value:number) => {
+    scale.stopAnimation();
+    if(reduced) {scale.setValue(1);return;}
+    Animated.timing(scale,{toValue:value,duration:110,useNativeDriver:Platform.OS!=="web"}).start();
+  };
   return (
+    <Animated.View style={{alignSelf:compact?"flex-start":"stretch",transform:[{scale}]}}>
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: busy, busy }}
+      accessibilityState={{ disabled: busy, busy, ...(compact ? {selected} : {}) }}
       disabled={busy}
       onPress={onPress}
-      style={({ pressed }) => [
-        s.action,
-        secondary && s.secondary,
-        { opacity: busy || pressed ? 0.7 : 1 },
+      onPressIn={()=>animate(0.985)}
+      onPressOut={()=>animate(1)}
+      onFocus={()=>setFocused(true)}
+      onBlur={()=>setFocused(false)}
+      style={({ hovered }) => [
+        s.action, secondary && s.secondary, compact && s.compact,
+        selected && s.selected, hovered && !busy && s.actionHover,
+        focused && s.focusRing,
+        { opacity: busy ? 0.65 : 1 },
       ]}
     >
       {busy ? (
-        <ActivityIndicator color={secondary ? c.teal : c.white} />
+        <View style={s.busyRow}><ActivityIndicator color={secondary ? c.tealDark : c.white} /><Text style={[s.actionText, secondary && {color:c.tealDark}]}>Please wait…</Text></View>
       ) : (
-        <Text style={[s.actionText, secondary && { color: c.teal }]}>
+        <Text style={[s.actionText, secondary && { color: c.tealDark }, compact && s.compactText, selected && {color:c.tealDark}]}>
           {label}
         </Text>
       )}
     </Pressable>
+    </Animated.View>
   );
 }
 export function Notice({
@@ -230,32 +256,32 @@ export const textStyles = StyleSheet.create({
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: c.paper },
   page: { flexGrow: 1 },
-  wide: { flexDirection: "row", minHeight: 800 },
+  wide: { flexDirection: "row", minHeight: "100%" },
   story: {
-    backgroundColor: "#DCEDE2",
+    backgroundColor: "#103E3A",
     flex: 1,
-    padding: 54,
+    padding: 60,
     overflow: "hidden",
     justifyContent: "center",
   },
-  tag: { color: c.tealDark, fontSize: 12, fontWeight: "700", letterSpacing: 2 },
+  tag: { color: "#A7D6C0", fontSize: 12, fontWeight: "700", letterSpacing: 2 },
   hero: {
     fontSize: 62,
     lineHeight: 66,
     letterSpacing: -3,
-    color: c.ink,
+    color: "#F5FAF6",
     fontWeight: "700",
     marginTop: 28,
   },
-  storyCopy: { color: "#365C56", fontSize: 18, lineHeight: 28, marginTop: 24 },
+  storyCopy: { color: "#BAD7CE", fontSize: 18, lineHeight: 28, marginTop: 24 },
   storyFooter: {
-    color: "#41685D",
+    color: "#A7C8BE",
     fontSize: 10,
     fontWeight: "600",
     letterSpacing: 1.4,
     marginTop: 34,
   },
-  scene: { height: 215, marginTop: 38 },
+  scene: { height: 190, marginTop: 32, transform: [{ scale: 0.9 }], alignSelf: "flex-start", width: 330 },
   building: {
     width: 160,
     height: 150,
@@ -322,18 +348,18 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.border,
   },
-  formSide: { flex: 1, justifyContent: "center", padding: 28 },
+  formSide: { flex: 1, justifyContent: "center", padding: 24, backgroundColor: "#F8FAF9" },
   form: {
     width: "100%",
-    maxWidth: 420,
+    maxWidth: 440,
     alignSelf: "center",
-    paddingVertical: 24,
+    paddingVertical: 32,
   },
   brand: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    marginBottom: 36,
+    marginBottom: 40,
   },
   mark: {
     backgroundColor: c.teal,
@@ -380,17 +406,17 @@ const s = StyleSheet.create({
     letterSpacing: -1,
   },
   subtitle: { color: c.muted, fontSize: 16, lineHeight: 25, marginTop: 12 },
-  fields: { gap: 21, marginTop: 32 },
+  fields: { gap: 20, marginTop: 30 },
   label: { color: c.ink, fontSize: 14, fontWeight: "600" },
   inputRow: {
     borderColor: c.border,
     borderWidth: 1.5,
-    borderRadius: 12,
+    borderRadius: 14,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: c.white,
   },
-  inputFocus: { borderColor: c.teal },
+  inputFocus: { borderColor: c.teal, boxShadow: "0 0 0 3px rgba(8,121,108,0.12)" },
   input: { flex: 1, padding: 15, minHeight: 52, fontSize: 16, color: c.ink },
   reveal: {
     minHeight: 48,
@@ -400,15 +426,29 @@ const s = StyleSheet.create({
   },
   revealText: { color: c.teal, fontSize: 12, fontWeight: "700" },
   action: {
-    minHeight: 54,
+    minHeight: 52,
     borderRadius: 12,
     backgroundColor: c.teal,
     alignItems: "center",
     justifyContent: "center",
-    padding: 14,
+    paddingVertical: 13,
+    paddingHorizontal: 20,
+    borderWidth: 1,
+    borderColor: c.teal,
+    boxShadow: "0 3px 8px rgba(8,83,73,0.12)",
   },
-  secondary: { backgroundColor: c.mint, borderColor: c.border, borderWidth: 1 },
-  actionText: { color: c.white, fontSize: 16, fontWeight: "600" },
+  secondary: { backgroundColor: c.white, borderColor: c.border, borderWidth: 1, boxShadow: "none" },
+  compact: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, alignSelf: "flex-start" },
+  compactText: {fontSize: 13, lineHeight: 19},
+  selected: {backgroundColor: c.mint, borderColor:c.teal},
+  actionHover: {borderColor:c.tealDark, boxShadow:"0 4px 12px rgba(8,83,73,0.12)"},
+  focusRing: {outlineStyle:"solid", outlineWidth:3, outlineColor:"#88BCAE", outlineOffset:3},
+  busyRow: {flexDirection:"row", gap:10, alignItems:"center"},
+  storyFeatures: {gap:12, marginTop:32},
+  feature: {flexDirection:"row",alignItems:"center",gap:14},
+  featureIcon: {color:"#B8DFCC",fontSize:12,fontWeight:"700",borderWidth:1,borderColor:"#40645C",borderRadius:10,padding:9},
+  featureText: {color:"#E2F0E8",fontSize:14,fontWeight:"500"},
+  actionText: { color: c.white, fontSize: 15, lineHeight:22, fontWeight: "700", textAlign:"center" },
   notice: { backgroundColor: c.mint, borderRadius: 10, padding: 14 },
   link: {
     color: c.teal,

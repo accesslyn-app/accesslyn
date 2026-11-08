@@ -130,3 +130,5 @@ UTC aging/escalation acknowledgments and [internal readiness](docs/readiness/INT
 with immutable assessment history. Apply migration 017 after 016; no new secrets.
 [Day 22 checks and owner testing](docs/acceptance/DAY22_ANALYTICS_READINESS_ACCEPTANCE.md).
 Day 21 owner testing confirmed; Day 20 acceptance remains pending. Deployment/public scoring deferred.
+
+The [interface refresh](docs/INTERFACE_DESIGN.md) improves shared forms, controls, navigation and reduced-motion-aware transitions.
