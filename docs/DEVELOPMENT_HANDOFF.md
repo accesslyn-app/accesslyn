@@ -15,7 +15,7 @@ Expo signs users in through Supabase and sends the current access token to
 FastAPI. FastAPI verifies the token with Supabase and queries the database under
 the caller's role. Existing row-level security (RLS) protects records.
 
-## Days 1–19
+## Days 1–20
 
 | Day | Completed implementation | GitHub |
 | --- | --- | --- |
@@ -38,7 +38,26 @@ the caller's role. Existing row-level security (RLS) protects records.
 | 17 | Owner-reported regression acceptance, recorded with Day 18 | No separate PR |
 | 18 | Versioned internal demonstration scoring, coverage, snapshots and history | [PR #15](https://github.com/accesslyn-app/accesslyn/pull/15), merged as `596563b` |
 
+## Day 20 controlled scoring-quality review
+
+- Branch `feature/day20-scoring-quality-review`, based on Day 19 PR #16.
+- Migration 015 applied: four RLS-protected review tables, deterministic sample
+  references, assignments, append-only feedback, metrics and atomic frozen evidence.
+- API namespace `/api/v1/admin/scoring-reviews`; Expo routes `/scoring-reviews`,
+  `/scoring-reviews/[id]` and `/scoring-reviews/items/[id]`. Creation and evidence
+  are embedded in dashboard/batch pages. Creator manages lifecycle; assigned
+  administrator submits feedback. No new role or scoring/public-data mutation.
+- Passed 162 backend tests, 62 app tests, Ruff, TypeScript, Expo lint, web/Android
+  exports and live Day 2/9/11/13/14/15/16/19/20 rollback regressions.
+- Concurrent API test uses a serialized mock; live database contention load testing
+  was not run. Day 20 owner platform testing pending. Deployment/public scoring deferred.
+- [Protocol](scoring/SCORING_REVIEW_PROTOCOL.md) and [validation report](acceptance/DAY20_SCORING_REVIEW_VALIDATION.md).
+- Actual PR and merge SHA recorded after delivery.
+
 ## Day 19 validation and explainability
+
+The owner reported “everything is fine” after Day 19. This records owner acceptance
+without inferring a separate physical Android or independent full E2E result.
 
 - Based on Day 18 PR #15; branch `feature/day19-scoring-validation`.
 - Model demo-1.0.0 remains ramp/entrance only, equal weights and 80% threshold.
@@ -171,7 +190,7 @@ the caller's role. Existing row-level security (RLS) protects records.
 The original eight core tables are `profiles`, `facilities`, `accessibility_features`,
 `accessibility_reports`, `report_images`, `ai_verifications`,
 `accessibility_ratings`, and `audit_logs`. The shared Supabase project has
-migrations 001–014 applied, including advisory verification, worker operations,
+migrations 001–015 applied, including advisory verification, worker operations,
 and internal score snapshots. Day 8 added no migration. Day 9 added nullable report
 availability and a private photo size limit. Day 10 adds database-backed
 moderation decisions and keeps review notes in admin-only audit entries. Day 11
@@ -213,4 +232,4 @@ comes from the database profile and should be granted by an authorized maintaine
 
 ## Next day
 
-Day 20: confirm the controlled scoring-quality review checklist in Project.
+Day 21: confirm the controlled remediation tracking checklist in Project.

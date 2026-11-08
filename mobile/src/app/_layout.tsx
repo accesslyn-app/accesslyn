@@ -34,6 +34,9 @@ function Routes() {
         <Stack.Screen name="publication-history" />
         <Stack.Screen name="ontology-evaluations/index" />
         <Stack.Screen name="accessibility-scoring/index" />
+        <Stack.Screen name="scoring-reviews/index" />
+        <Stack.Screen name="scoring-reviews/[id]" />
+        <Stack.Screen name="scoring-reviews/items/[id]" />
         <Stack.Screen name="accessibility-scoring/[id]" />
         <Stack.Screen name="verification-automation" />
         <Stack.Screen name="ontology-evaluations/[id]" />

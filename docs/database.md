@@ -162,3 +162,12 @@ Day 15 events remain available in the audit log.
 Migration 014 adds administrator-only immutable score snapshots and trusted-backend
 save operations over explicitly published fields. See the [scoring model and API](scoring/SCORING_MODEL.md)
 for permissions, formulas, configuration, and rollback checks.
+
+## Day 20 scoring reviews
+
+Migration 015 adds scoring_review_batches, scoring_review_items,
+scoring_review_feedback and scoring_review_evidence with RLS and backend-only RPC
+writes. Feedback revisions append; batch row locks serialize transitions and
+finalization. Evidence is unique per batch with parsed-manifest and SHA-256
+constraints. Candidate and summary RPC reads require administrators. Reviews have
+no write path to scores or public data. [Review protocol](scoring/SCORING_REVIEW_PROTOCOL.md).
