@@ -10,6 +10,7 @@ from app.api.ai_analysis import router as ai_analysis_router
 from app.api.facilities import router as facilities_router
 from app.api.facility_management import router as facility_management_router
 from app.api.facility_quality import router as facility_quality_router
+from app.api.facility_reconciliation import router as facility_reconciliation_router
 from app.api.integration_acceptance import router as integration_acceptance_router
 from app.api.moderation import router as moderation_router
 from app.api.ontology import router as ontology_router
@@ -77,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(facilities_router)
     app.include_router(facility_management_router)
     app.include_router(facility_quality_router)
+    app.include_router(facility_reconciliation_router)
     app.include_router(integration_acceptance_router)
     app.include_router(reports_router)
     app.include_router(moderation_router)

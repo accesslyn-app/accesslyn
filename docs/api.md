@@ -177,3 +177,20 @@ Lists/run detail/events accept limit 1–50, offset 0–10000. 401/403 unauthori
 Preview returns bounded deterministic findings; no client result or actor is trusted.
 
 Original Day 23 catch-up adds admin /api/v1/admin/integration-acceptance endpoints for scenarios, preview, consistency, runs and readiness-reports. Preview is read-only. Run execution requires the local synthetic runner flag and confirmation. Report saves recheck source fingerprints and preserve canonical hashes.
+
+## Day 25 administrator facility reconciliation
+
+Under `/api/v1/admin/facility-reconciliation`, `GET /cases` supports status,
+priority, investigator, facility, and finding filters with bounded pagination.
+`POST /cases` opens a case from the specified quality finding version.
+`GET /cases/{id}` returns the case, source and current comparison records,
+proposals, and evidence. `PATCH /cases/{id}/assignment` assigns an administrator.
+Case POST endpoints `evidence`, `proposals`, `verify`, and `close-distinct` use the
+current case version. `GET /cases/{id}/events` pages the immutable audit trail.
+`GET /proposals/{id}` returns the exact revision and decision. The POST endpoints
+`/proposals/{id}/decision` and `/proposals/{id}/apply` require the case version.
+`GET /metrics` summarizes case counts by status and priority.
+
+All routes require an administrator JWT. The proposal UUID identifies the apply
+operation. Application requires confirmation and verified entries require public
+directory confirmation. Stale case, finding, or facility versions return 409.

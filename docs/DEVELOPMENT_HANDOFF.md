@@ -333,3 +333,14 @@ matches remote 0302ba6 source tree. Owner acceptance remains pending.
 ## Original Day 23 catch-up
 
 Admin integration acceptance adds read-only cross-workflow checks, versioned synthetic scenarios and immutable consolidated demonstration reports. Migration 020 follows 019. See acceptance/ORIGINAL_DAY23_CATCHUP_ACCEPTANCE.md for actual outcomes and remaining verification.
+
+## Day 25 — Facility reconciliation
+
+The admin workspace supports quality-finding investigations, evidence-backed
+revisions, independent review, confirmed application, and post-change verification.
+Apply migration 021 after 020 on a fresh database. Use two existing administrator
+accounts for a complete walkthrough and start from **Facility data quality → Review
+quality finding → Open reconciliation case**. For development testing, use a
+synthetic finding in a disposable database. The
+[protocol](facilities/RECONCILIATION_PROTOCOL.md) explains the workflow, and the
+[acceptance record](acceptance/DAY25_RECONCILIATION_ACCEPTANCE.md) records the checks.

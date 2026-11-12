@@ -48,3 +48,12 @@ facility DML remains revoked; correction links use Day 23 RPC. Evaluation/decisi
 cannot change facility visibility, score snapshots, review evidence or publication.
 
 Original Day 23 acceptance runs use fixed synthetic inputs and an in-process HTTP mock. The runner is off by default. Admin JWT/RLS guard the consistency and evidence endpoints. The source excludes report photos and signed URLs. Live workflow records are read-only to acceptance operations.
+
+## Facility reconciliation boundary
+
+Migration 021 restricts reads of reconciliation history to existing
+administrators. Case transitions use a service-only RPC that rechecks the
+administrator actor. Proposal authors cannot review their own revisions.
+Facility corrections use the audited directory RPC and preserve its version
+and public confirmation rules. Evidence references are restricted to identifiers
+and titles, and historical scoring and review evidence are outside this workflow.

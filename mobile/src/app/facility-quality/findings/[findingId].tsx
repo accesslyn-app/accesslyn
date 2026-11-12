@@ -1,5 +1,6 @@
+import {reconciliationAction,type ReconciliationCase} from "@/services/facilityReconciliationService";
 import {randomUUID} from "expo-crypto";
-import {useLocalSearchParams} from "expo-router";
+import {router,useLocalSearchParams} from "expo-router";
 import {useCallback,useState} from "react";
 import {ActivityIndicator,Text} from "react-native";
 import {Action,Field,Notice} from "@/components/auth/AuthUI";
@@ -18,6 +19,10 @@ export function QualityDecisions({finding:f,refresh}:{finding:QualityFinding;ref
  const editable=f.status!=="superseded";
  return <AppCard title="Review decision">
   {action.notice}
+  {editable&&!f.stale&&["open","acknowledged"].includes(f.status)&&<Action secondary label="Open reconciliation case" busy={action.busy} onPress={()=>void action.run(async signal=>{
+    const item=await reconciliationAction<ReconciliationCase>("cases",{finding_id:f.id,expected_version:f.version,priority:f.severity==="high"?"P1":f.severity==="medium"?"P2":"P3"},signal);
+    router.push({pathname:"/facility-reconciliation/cases/[caseId]",params:{caseId:item.id}});
+  })}/>}
   <WorkspaceLink href={{pathname:"/manage-facilities",params:{edit:f.facility_id}}} label="Correct facility through directory editor"/>
   {f.candidate_facility_id&&<WorkspaceLink href={{pathname:"/manage-facilities",params:{edit:f.candidate_facility_id}}} label="Correct candidate through directory editor"/>}
   <Text style={styles.body}>Opening the editor does not resolve this finding. Re-evaluate after corrections. No merge or report transfer is available.</Text>
