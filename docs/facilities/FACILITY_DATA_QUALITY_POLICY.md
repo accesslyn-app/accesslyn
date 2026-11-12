@@ -80,3 +80,11 @@ Large campuses, departments and translations can generate false positives/negati
 Human source inspection is essential; no geocoder, AI merge or credential in Expo.
 
 Acknowledgment/dismissal also reject changed facility/candidate versions with 409; re-evaluate first. The UI hides these decisions for stale findings.
+
+## Reconciliation
+
+Open a case from a current finding to investigate the records and record evidence.
+An independently approved revision can correct directory metadata or coordinates.
+Verification runs the existing quality policy on the updated directory and records
+remaining findings for the affected records. See the
+[reconciliation protocol](RECONCILIATION_PROTOCOL.md).

@@ -5,3 +5,9 @@ The integration-1.0.0 catalog defines S01–S20 in backend/tests/integration/sce
 Fourteen scenarios execute in this driver. S01–S05 and S10 require an isolated PostgreSQL/PostGIS driver and are recorded as blocked. A blocked scenario contributes no pass. Use a disposable database with synthetic fixtures to verify those workflows. Existing development database checks are separate evidence.
 
 The API runner is disabled by default. Set INTEGRATION_ACCEPTANCE_ENABLED=true in the local backend environment to enable the synthetic runner. It persists only completed run evidence and audit metadata after admin confirmation.
+
+Day 25 executed S01–S05 and S10 as separate isolated PostgreSQL/PostGIS checks.
+See the [Day 25 acceptance record](DAY25_RECONCILIATION_ACCEPTANCE.md) for their
+individual outcomes. The original report retains the blocked results from its
+original driver. The Day 25 reconciliation regression additionally compares
+historical scoring, review, report, and publication records across a correction.

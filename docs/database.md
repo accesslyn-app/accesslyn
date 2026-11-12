@@ -205,3 +205,12 @@ facility_quality_action records derived evaluation and review decisions; quality
 is admin-only. No facility/scoring/publication writes by these operations.
 
 Migration 020 adds integration_acceptance_runs, integration_acceptance_results and demonstration_readiness_reports. Existing admins read via RLS. Server-only RPC writes evidence and audit metadata atomically. Unique request IDs and report fingerprints support retries.
+
+### Migration 021 — Facility reconciliation
+
+Cases reference quality findings and evaluated facility versions. Proposal
+revisions, evidence, decisions, and events form an append-only history with
+administrator read policies. The service-only reconciliation RPC validates the
+actor and case version and applies approved revisions through `manage_facility`
+in the same transaction as the application event. The proposal UUID uniquely
+identifies the application outcome. Verification reuses the facility quality RPC.

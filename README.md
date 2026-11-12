@@ -142,3 +142,8 @@ duplicate comparison, reviewed dismissal and version-aware re-evaluation. Migrat
 follows 018. Quality actions never merge facilities or change directory visibility.
 
 The original Day 23 catch-up adds integration acceptance and consolidated readiness. Apply migration 020 after 019. See the [scenario protocol](docs/acceptance/INTEGRATION_SCENARIO_PROTOCOL.md) for local execution and the six isolated database scenarios.
+
+Day 25: Administrator facility reconciliation with evidence-backed revisions,
+independent approval, audited directory corrections, and quality re-evaluation.
+See the [workflow](docs/facilities/RECONCILIATION_PROTOCOL.md) and
+[acceptance checks](docs/acceptance/DAY25_RECONCILIATION_ACCEPTANCE.md).
