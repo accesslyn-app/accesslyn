@@ -329,3 +329,7 @@ Day 24 preview: http://localhost:8094, API 8016, both returned 200. Final web/An
 Day 24 delivery: [PR #22](https://github.com/accesslyn-app/accesslyn/pull/22)
 merged as acca9e604cccea88c1f6f758990cb2dd8fb4b157. Tested local 4b1d816
 matches remote 0302ba6 source tree. Owner acceptance remains pending.
+
+## Original Day 23 catch-up
+
+Admin integration acceptance adds read-only cross-workflow checks, versioned synthetic scenarios and immutable consolidated demonstration reports. Migration 020 follows 019. See acceptance/ORIGINAL_DAY23_CATCHUP_ACCEPTANCE.md for actual outcomes and remaining verification.

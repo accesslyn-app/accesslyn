@@ -203,3 +203,5 @@ run fingerprint/request uniqueness, finding versions, transaction locks and appe
 events preserve quality evidence. facility_quality_source returns only directory metadata;
 facility_quality_action records derived evaluation and review decisions; quality_metrics
 is admin-only. No facility/scoring/publication writes by these operations.
+
+Migration 020 adds integration_acceptance_runs, integration_acceptance_results and demonstration_readiness_reports. Existing admins read via RLS. Server-only RPC writes evidence and audit metadata atomically. Unique request IDs and report fingerprints support retries.
