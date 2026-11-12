@@ -41,3 +41,8 @@ and Expo lint. The Expo web and Android exports succeeded. The web smoke check
 loaded the protected route and confirmed its sign-in guard. The local preview
 also passed the API CORS preflight. The SQL reconciliation fixture ran with
 populated immutable score and review history from the Day 20 fixture.
+
+[PR #24](https://github.com/accesslyn-app/accesslyn/pull/24) merged into main at
+`c209a57117b9e28f0c4a26f8a60e761204449db2`. The GitHub PR tree matched the tested local commit.
+GitHub reported no Actions workflow runs for the PR. Verification used the
+local automated suites and Supabase schema check.
