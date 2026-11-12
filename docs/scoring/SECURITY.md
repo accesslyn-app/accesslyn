@@ -46,3 +46,5 @@ Day 24 quality tables use existing-admin read RLS and backend-only transactional
 audited actions. No private report/image joins or public quality endpoints. Direct
 facility DML remains revoked; correction links use Day 23 RPC. Evaluation/decisions
 cannot change facility visibility, score snapshots, review evidence or publication.
+
+Original Day 23 acceptance runs use fixed synthetic inputs and an in-process HTTP mock. The runner is off by default. Admin JWT/RLS guard the consistency and evidence endpoints. The source excludes report photos and signed URLs. Live workflow records are read-only to acceptance operations.

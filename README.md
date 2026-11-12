@@ -140,3 +140,5 @@ Migration 018 follows 017. Directory verification is separate from accessibility
 Day 24 adds admin [facility data quality](docs/facilities/FACILITY_DATA_QUALITY_POLICY.md),
 duplicate comparison, reviewed dismissal and version-aware re-evaluation. Migration 019
 follows 018. Quality actions never merge facilities or change directory visibility.
+
+The original Day 23 catch-up adds integration acceptance and consolidated readiness. Apply migration 020 after 019. See the [scenario protocol](docs/acceptance/INTEGRATION_SCENARIO_PROTOCOL.md) for local execution and the six isolated database scenarios.

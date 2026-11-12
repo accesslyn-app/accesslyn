@@ -175,3 +175,5 @@ GET /metrics reports historical statuses and open/acknowledged severity counts.
 Lists/run detail/events accept limit 1–50, offset 0–10000. 401/403 unauthorized,
 404 unknown, 409 stale/reused request, 422 invalid, 429 throttled, 503 unavailable.
 Preview returns bounded deterministic findings; no client result or actor is trusted.
+
+Original Day 23 catch-up adds admin /api/v1/admin/integration-acceptance endpoints for scenarios, preview, consistency, runs and readiness-reports. Preview is read-only. Run execution requires the local synthetic runner flag and confirmation. Report saves recheck source fingerprints and preserve canonical hashes.

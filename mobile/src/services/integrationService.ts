@@ -1,0 +1,13 @@
+import {authenticatedGet,authenticatedRequest} from "./apiClient";
+export type IntegrationFinding={code:string;source:string;severity:string;explanation:string;recommendation:string};
+export type AcceptanceRun={id:string;scenario_version:string;baseline_commit:string;fixture_fingerprint:string;status:string;started_at:string;summary:{environment:string;seed:string};results?:{scenario_id:string;status:string;expected:string;actual:string;reason_codes:string[]}[]};
+export type DemoReport={policy_version:string;input_fingerprint:string;source_fingerprint:string;status:string;blockers:{code:string;source:string;severity:string}[];findings:IntegrationFinding[];metrics:Record<string,unknown>;provenance:Record<string,unknown>;calculated_at:string;deployment_allowed:false;public_scoring_allowed:false};
+export type StoredReport={id:string;policy_version:string;input_fingerprint:string;created_at:string;manifest_sha256:string;stale:boolean;manifest?:DemoReport};
+const root="/api/v1/admin/integration-acceptance";
+export const integrationScenarios=(signal:AbortSignal)=>authenticatedGet<{data:{id:string;name:string;version:string;environment:string}[];execution_enabled:boolean;environment:string;database_scenarios:string}>(`${root}/scenarios`,signal);
+export const acceptanceRuns=(offset:number,signal:AbortSignal)=>authenticatedGet<{data:AcceptanceRun[]}>(`${root}/runs?limit=20&offset=${offset}`,signal);
+export const acceptanceRun=(id:string,signal:AbortSignal)=>authenticatedGet<AcceptanceRun>(`${root}/runs/${id}`,signal);
+export const demoReports=(offset:number,signal:AbortSignal)=>authenticatedGet<{data:StoredReport[]}>(`${root}/readiness-reports?limit=20&offset=${offset}`,signal);
+export const demoReport=(id:string,signal:AbortSignal)=>authenticatedGet<StoredReport>(`${root}/readiness-reports/${id}`,signal);
+export const integrationAction=<T=unknown>(path:string,body:unknown,signal:AbortSignal)=>authenticatedRequest<T>(`${root}/${path}`,signal,{method:"POST",contentType:"application/json",body:JSON.stringify(body)});
+export const demoPreview=(runId:string|null,signal:AbortSignal)=>integrationAction<DemoReport>("preview",{acceptance_run_id:runId},signal);

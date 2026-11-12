@@ -1,0 +1,23 @@
+import {randomUUID} from "expo-crypto";
+import {useCallback,useState} from "react";
+import {ActivityIndicator,Text} from "react-native";
+import {Action,Notice} from "@/components/auth/AuthUI";
+import {AppScreen,AppCard,appScreenStyles as styles} from "@/components/layout/AppScreen";
+import {WorkspaceLink} from "@/components/layout/WorkspaceLinks";
+import {useReviewAction} from "@/components/scoring/ReviewUI";
+import {DemonstrationSummary} from "@/components/scoring/DemonstrationUI";
+import {useBackendRequest} from "@/hooks/useBackendRequest";
+import {integrationScenarios,acceptanceRuns,demoReports,demoPreview,integrationAction} from "@/services/integrationService";
+export default function IntegrationAcceptance(){
+ const [offset,setOffset]=useState(0);const [reportOffset,setReportOffset]=useState(0);const [selected,setSelected]=useState<string|null>(null);const [confirmed,setConfirmed]=useState(false);const [requestId]=useState(()=>randomUUID());
+ const load=useCallback(async(signal:AbortSignal)=>{const [scenarios,runs,reports,preview]=await Promise.all([integrationScenarios(signal),acceptanceRuns(offset,signal),demoReports(reportOffset,signal),demoPreview(selected,signal)]);return{scenarios,runs,reports,preview};},[offset,reportOffset,selected]);const {result,retry}=useBackendRequest(load);const action=useReviewAction(retry,"Assessment inputs changed. Refresh before recording evidence.");
+ return <AppScreen admin title="Original Day 23 · Integration acceptance" description="Cross-workflow consistency, isolated synthetic scenarios and consolidated internal demonstration evidence."><WorkspaceLink href="/(admin)/dashboard" label="Admin Overview"/><WorkspaceLink href="/internal-readiness" label="Day 22 readiness policy"/>{action.notice}<Action secondary label="Refresh acceptance evidence" onPress={retry}/>{result.kind==="loading"&&<ActivityIndicator/>}{result.kind==="error"&&<Notice error text={result.message}/>}
+ {result.kind==="success"&&<>
+ <AppCard title="Versioned scenario catalog"><Text style={styles.body}>integration-1.0.0 · {result.data.scenarios.environment}</Text><Notice text="Database-dependent scenarios remain blocked without a designated isolated PostgreSQL/PostGIS driver. No destructive fixtures run against live data."/>{result.data.scenarios.data.map(s=><Text key={s.id} style={styles.body}>{s.id} · {s.name} · {s.environment} · Not run until recorded below</Text>)}
+ {result.data.scenarios.execution_enabled?<><Action secondary label={confirmed?"Isolated synthetic run confirmed ✓":"Confirm isolated synthetic execution"} onPress={()=>setConfirmed(!confirmed)}/>{confirmed&&<Action label="Record isolated scenario run" busy={action.busy} onPress={()=>void action.run(signal=>integrationAction("runs",{request_id:requestId,confirmed:true},signal))}/>}</>:<Notice text="Scenario execution is disabled in this environment."/>}</AppCard>
+ <DemonstrationSummary report={result.data.preview}/><Text style={styles.body}>Selected run: {selected??"None — run evidence missing"}</Text><Action label="Save immutable demonstration report" busy={action.busy} onPress={()=>void action.run(signal=>integrationAction("readiness-reports",{input_fingerprint:result.data.preview.input_fingerprint,acceptance_run_id:selected},signal))}/>
+ <AppCard title="Acceptance run history">{!result.data.runs.data.length&&<Text style={styles.body}>No recorded acceptance runs.</Text>}{result.data.runs.data.map(r=><AppCard key={r.id} title={`${r.started_at} · ${r.status}`}><Text style={styles.body}>{r.baseline_commit} · {r.scenario_version}</Text><WorkspaceLink href={{pathname:"/integration-acceptance/runs/[runId]",params:{runId:r.id}}} label="Inspect scenario results"/><Action secondary label="Use this run in readiness preview" onPress={()=>setSelected(r.id)}/></AppCard>)}{offset>0&&<Action secondary label="Newer acceptance runs" onPress={()=>setOffset(offset-20)}/>}{result.data.runs.data.length===20&&offset<10000&&<Action secondary label="Older acceptance runs" onPress={()=>setOffset(offset+20)}/>}</AppCard>
+ <AppCard title="Immutable report history">{!result.data.reports.data.length&&<Text style={styles.body}>No consolidated reports yet.</Text>}{result.data.reports.data.map(r=><WorkspaceLink key={r.id} href={{pathname:"/integration-acceptance/readiness/[reportId]",params:{reportId:r.id}}} label={`${r.created_at} · ${r.stale?"Source changed":"Inspect historical report"}`}/>)}{reportOffset>0&&<Action secondary label="Newer readiness reports" onPress={()=>setReportOffset(reportOffset-20)}/>}{result.data.reports.data.length===20&&reportOffset<10000&&<Action secondary label="Older readiness reports" onPress={()=>setReportOffset(reportOffset+20)}/>}</AppCard>
+ </>}
+ </AppScreen>;
+}

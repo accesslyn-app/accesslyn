@@ -1,0 +1,186 @@
+{
+  "version": "integration-1.0.0",
+  "seed": "accesslyn-original-day23-fixed-1",
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Verified map visibility",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S02",
+      "name": "Hidden map visibility",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S03",
+      "name": "Unconfirmed facility update",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S04",
+      "name": "Concurrent facility edits",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S05",
+      "name": "UUID retry deduplication",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S06",
+      "name": "Published input scoring",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S07",
+      "name": "Changed scoring input",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S08",
+      "name": "Finalized review hash",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S09",
+      "name": "Review issue source linkage",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S10",
+      "name": "Independent remediation validation",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "isolated_postgresql_required",
+      "expected_default_status": "blocked"
+    },
+    {
+      "id": "S11",
+      "name": "Reopening escalation episode",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S12",
+      "name": "Critical escalation blocker",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S13",
+      "name": "Day20 acceptance pending",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S14",
+      "name": "Day22 acceptance pending",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S15",
+      "name": "Advisory duplicate candidate",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S16",
+      "name": "Stale quality after edit",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S17",
+      "name": "Admin API boundaries",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S18",
+      "name": "Read-only readiness preview",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S19",
+      "name": "Historical hash verification",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    },
+    {
+      "id": "S20",
+      "name": "No public scoring endpoint",
+      "version": "integration-1.0.0",
+      "seed": "accesslyn-original-day23-fixed-1",
+      "expected": "Required invariant preserved",
+      "environment": "synthetic_in_process",
+      "expected_default_status": "passed"
+    }
+  ]
+}
