@@ -41,6 +41,9 @@ function Routes() {
         <Stack.Screen name="integration-acceptance/readiness/[reportId]" />
         <Stack.Screen name="facility-quality/index" />
         <Stack.Screen name="facility-reconciliation/index" />
+        <Stack.Screen name="facility-reconciliation/analytics" />
+        <Stack.Screen name="facility-reconciliation/escalations" />
+        <Stack.Screen name="demonstration-readiness" />
         <Stack.Screen name="facility-reconciliation/cases/[caseId]" />
         <Stack.Screen name="facility-reconciliation/proposals/[proposalId]" />
         <Stack.Screen name="facility-quality/duplicates" />

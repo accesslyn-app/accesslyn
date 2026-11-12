@@ -5,3 +5,12 @@ Admin Overview opens the integration acceptance dashboard. Preview evaluates dir
 The outcome remains blocked while Day 20 or Day 22 owner acceptance is pending or required scenarios are blocked. Day 21 and the facility-management Day 23 acceptance were recorded separately.
 
 Saved reports preserve source and input fingerprints, scenario evidence, findings, blockers and provenance. The database hashes the canonical UTF-8 manifest with SHA-256. Historical reports are read-only and show source changes. The report confers no deployment or public scoring permission.
+
+## Day 26 assessment
+
+The **Demonstration readiness** workspace runs policy
+`demonstration-readiness-1.1.0` and reuses the Day 22 and Day 23 assessment.
+It includes reconciliation age, approved-correction provenance, audit and
+quality evidence, prior isolated scenario outcomes, and the pending Day 25
+owner gate. Saved reports include a canonical SHA-256 and a stale-input
+indicator. Earlier policy 1.0.0 reports remain in Integration acceptance.

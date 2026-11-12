@@ -147,3 +147,8 @@ Day 25: Administrator facility reconciliation with evidence-backed revisions,
 independent approval, audited directory corrections, and quality re-evaluation.
 See the [workflow](docs/facilities/RECONCILIATION_PROTOCOL.md) and
 [acceptance checks](docs/acceptance/DAY25_RECONCILIATION_ACCEPTANCE.md).
+
+Day 26 adds reconciliation analytics, advisory escalation, correction consistency,
+and internal demonstration readiness. See the
+[analytics policy](docs/reconciliation/RECONCILIATION_ANALYTICS_POLICY.md) and
+[acceptance checks](docs/acceptance/DAY26_RECONCILIATION_READINESS_ACCEPTANCE.md).

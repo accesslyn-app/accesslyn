@@ -16,6 +16,7 @@ from app.api.moderation import router as moderation_router
 from app.api.ontology import router as ontology_router
 from app.api.publication import router as publication_router
 from app.api.readiness import router as readiness_router
+from app.api.reconciliation_readiness import router as reconciliation_readiness_router
 from app.api.remediations import router as remediations_router
 from app.api.reports import router as reports_router
 from app.api.routes import router
@@ -80,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(facility_quality_router)
     app.include_router(facility_reconciliation_router)
     app.include_router(integration_acceptance_router)
+    app.include_router(reconciliation_readiness_router)
     app.include_router(reports_router)
     app.include_router(moderation_router)
     app.include_router(publication_router)

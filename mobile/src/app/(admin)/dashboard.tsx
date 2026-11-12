@@ -45,6 +45,7 @@ export default function Dashboard() {
           <WorkspaceLink href="/integration-acceptance" label="Integration acceptance and demonstration readiness" />
           <WorkspaceLink href="/facility-quality" label="Facility data quality" />
           <WorkspaceLink href="/facility-reconciliation" label="Facility reconciliation" />
+          <WorkspaceLink href="/demonstration-readiness" label="Demonstration readiness" />
           <WorkspaceLink href="/remediation-analytics" label="Remediation analytics" />
           <WorkspaceLink href="/internal-readiness" label="Internal readiness" />
           <WorkspaceLink href="/remediations" label="Remediation tracker" />

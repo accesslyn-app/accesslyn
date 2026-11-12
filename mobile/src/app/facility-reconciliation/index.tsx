@@ -37,6 +37,7 @@ export default function ReconciliationQueue() {
 
   return <AppScreen admin title="Facility reconciliation" description="Investigate quality findings and track evidence-backed directory corrections.">
     <WorkspaceLink href="/facility-quality" label="Browse source quality findings" />
+    <WorkspaceLink href="/facility-reconciliation/analytics" label="Reconciliation analytics" />
     <AppCard title="Case metrics">
       {metrics.result.kind === "loading" && <ActivityIndicator />}
       {metrics.result.kind === "error" && <Notice error text={metrics.result.message} />}

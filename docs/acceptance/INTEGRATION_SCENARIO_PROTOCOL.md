@@ -11,3 +11,9 @@ See the [Day 25 acceptance record](DAY25_RECONCILIATION_ACCEPTANCE.md) for their
 individual outcomes. The original report retains the blocked results from its
 original driver. The Day 25 reconciliation regression additionally compares
 historical scoring, review, report, and publication records across a correction.
+
+Day 26 adds the [reconciliation regression manifest](../../backend/app/integration/reconciliation_scenarios.json).
+Run the backend reconciliation-readiness tests and the rollback-only Day 25
+and Day 26 SQL fixtures in an isolated Postgres/PostGIS database. For the Day 25
+historical evidence check, run the Day 20 fixture through the statement before
+its rollback, then run the Day 25 fixture in the same transaction.

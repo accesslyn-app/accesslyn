@@ -194,3 +194,17 @@ current case version. `GET /cases/{id}/events` pages the immutable audit trail.
 All routes require an administrator JWT. The proposal UUID identifies the apply
 operation. Application requires confirmation and verified entries require public
 directory confirmation. Stale case, finding, or facility versions return 409.
+
+## Day 26 reconciliation analytics and readiness
+
+The administrator `/api/v1/admin/facility-reconciliation` endpoints add
+GET `/analytics`, `/aging`, `/escalations`, and `/consistency`.
+Analytics, aging, and escalation history accept facility, current case
+status, priority, investigator, creation window, finding type, and outcome
+filters. POST `/escalations/evaluate` records overdue thresholds, and POST
+`/escalations/{id}/acknowledge` records a reason.
+
+Under `/api/v1/admin/demonstration-readiness`, GET `/preview` is read-only,
+POST `/reports` saves the current preview by input fingerprint, and GET
+`/reports` and `/reports/{id}` expose immutable report history. A stale
+input returns 409 and saved details indicate current staleness.
