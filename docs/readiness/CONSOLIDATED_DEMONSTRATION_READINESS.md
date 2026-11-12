@@ -14,3 +14,9 @@ It includes reconciliation age, approved-correction provenance, audit and
 quality evidence, prior isolated scenario outcomes, and the pending Day 25
 owner gate. Saved reports include a canonical SHA-256 and a stale-input
 indicator. Earlier policy 1.0.0 reports remain in Integration acceptance.
+
+## Day 27 internal decision
+
+The [Day 27 assessment](../acceptance/DAY27_REHEARSAL_ACCEPTANCE.md) records
+automated rehearsal and reliability evidence. Internal release readiness
+remains blocked by the pending signed-in web and Android owner walkthroughs.

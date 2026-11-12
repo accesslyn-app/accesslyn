@@ -56,3 +56,14 @@ test("network failures receive a retryable message", async () => {
   await expect(authenticatedGet("/api/v1/users/me", signal()))
     .rejects.toThrow("Could not reach the Accesslyn API.");
 });
+
+test("a failed read can be retried after the connection returns", async () => {
+  mockFetch
+    .mockRejectedValueOnce(new TypeError("offline"))
+    .mockResolvedValueOnce(new Response('{"id":"test"}'));
+  await expect(authenticatedGet("/api/v1/users/me", signal()))
+    .rejects.toMatchObject({ problem: "unavailable" });
+  expect(mockFetch).toHaveBeenCalledTimes(1);
+  await expect(authenticatedGet("/api/v1/users/me", signal())).resolves.toEqual({ id: "test" });
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+});

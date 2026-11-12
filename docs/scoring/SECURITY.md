@@ -62,3 +62,9 @@ Day 26 analytics and readiness use administrator-checked read RPCs. Escalation
 and report writes use a separate service-only RPC. Both new tables enforce
 administrator-only RLS, and neither policy alters any facility, publication,
 score, review evidence, or reconciliation decision.
+
+Day 27 runs database rehearsals in a fresh local cluster bound to a private
+Unix socket. Only the disposable cluster receives synthetic users, role
+fixtures, and benchmark writes. The live project was queried for migration,
+RLS, and facility privilege metadata. Recovery tests verified community
+admin denial and that a retry preserves report ownership and identity.

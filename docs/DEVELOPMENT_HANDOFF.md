@@ -353,3 +353,11 @@ to evaluate and acknowledge overdue cases. In **Demonstration readiness**,
 review the blockers, save a report, and reopen it from history. See the
 [policy](reconciliation/RECONCILIATION_ANALYTICS_POLICY.md) and
 [acceptance record](acceptance/DAY26_RECONCILIATION_READINESS_ACCEPTANCE.md).
+
+## Day 27 — Demonstration rehearsal and reliability
+
+Run the [rehearsal script](demo/END_TO_END_DEMONSTRATION_SCRIPT.md) with a
+disposable Postgres/PostGIS cluster or a dedicated synthetic app environment.
+The [acceptance record](acceptance/DAY27_REHEARSAL_ACCEPTANCE.md) tracks owner
+gaps. The [performance record](performance/DAY27_PERFORMANCE_RELIABILITY.md)
+separates local statement, mock-backed API and computation timings.

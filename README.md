@@ -152,3 +152,7 @@ Day 26 adds reconciliation analytics, advisory escalation, correction consistenc
 and internal demonstration readiness. See the
 [analytics policy](docs/reconciliation/RECONCILIATION_ANALYTICS_POLICY.md) and
 [acceptance checks](docs/acceptance/DAY26_RECONCILIATION_READINESS_ACCEPTANCE.md).
+
+Day 27 adds a repeatable [demonstration rehearsal](docs/demo/END_TO_END_DEMONSTRATION_SCRIPT.md),
+[local performance measurements](docs/performance/DAY27_PERFORMANCE_RELIABILITY.md)
+and an [internal readiness decision](docs/acceptance/DAY27_REHEARSAL_ACCEPTANCE.md).
