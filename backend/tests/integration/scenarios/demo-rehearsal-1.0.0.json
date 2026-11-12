@@ -1,0 +1,169 @@
+{
+  "version": "demo-rehearsal-1.0.0",
+  "baseline": "5238a7a4270b75f9d37482fee49db620b0ecb2e2",
+  "environment": "isolated_postgresql_and_mock_transport",
+  "scenarios": [
+    {
+      "id": "R01",
+      "title": "Authentication and navigation",
+      "expected": "Session and role routes are correct",
+      "actual": "Mock Auth, session and navigation suites passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "mobile/__tests__/auth-service.test.ts"
+    },
+    {
+      "id": "R02",
+      "title": "Public facility map",
+      "expected": "Only eligible visible locations appear",
+      "actual": "Radius and bounds SQL excluded hidden locations",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day7_facilities.sql"
+    },
+    {
+      "id": "R03",
+      "title": "Facility details",
+      "expected": "Public metadata and accessibility fields are scoped",
+      "actual": "Facility detail SQL and API field checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day8_facility_details.sql"
+    },
+    {
+      "id": "R04",
+      "title": "Private report",
+      "expected": "Member can create and recover a private report",
+      "actual": "Member ownership and lost-response UUID recovery passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "backend/tests/test_demo_reliability.py"
+    },
+    {
+      "id": "R05",
+      "title": "Moderation",
+      "expected": "Administrator can decide and member cannot",
+      "actual": "Decision, member denial and audit rollback passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day10_moderation.sql"
+    },
+    {
+      "id": "R06",
+      "title": "Controlled publication",
+      "expected": "Explicit audited field selection is enforced",
+      "actual": "Publication and rollback checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day11_publication.sql"
+    },
+    {
+      "id": "R07",
+      "title": "Ontology",
+      "expected": "Published evidence yields a deterministic rule result",
+      "actual": "Fixed ontology rule tests passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "backend/tests/test_ontology.py"
+    },
+    {
+      "id": "R08",
+      "title": "Verification worker",
+      "expected": "Worker remains advisory in dry-run",
+      "actual": "Dry-run API guard and worker reliability checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "backend/tests/test_api.py"
+    },
+    {
+      "id": "R09",
+      "title": "Admin scoring",
+      "expected": "Existing model remains demo-1.0.0",
+      "actual": "Scoring snapshot and model checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day18_scoring.sql"
+    },
+    {
+      "id": "R10",
+      "title": "Review evidence",
+      "expected": "Finalized review manifest SHA-256 remains valid",
+      "actual": "Finalization and immutable history checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day20_scoring_reviews.sql"
+    },
+    {
+      "id": "R11",
+      "title": "Remediation",
+      "expected": "Owner cannot validate own resolution",
+      "actual": "Independent validation and reopen passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day21_remediation.sql"
+    },
+    {
+      "id": "R12",
+      "title": "Facility management",
+      "expected": "Versions and UUID retries are enforced",
+      "actual": "Create retry and simultaneous version conflict passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/rehearsal/concurrency.py"
+    },
+    {
+      "id": "R13",
+      "title": "Facility quality",
+      "expected": "Duplicate findings remain advisory and traceable",
+      "actual": "Duplicate detection, re-evaluation and history passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day24_facility_quality.sql"
+    },
+    {
+      "id": "R14",
+      "title": "Reconciliation",
+      "expected": "Apply approved revision through the audited RPC once",
+      "actual": "Concurrent apply and unchanged frozen review evidence passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "R15",
+      "title": "Escalation",
+      "expected": "Overdue evaluation and acknowledgment are deduplicated",
+      "actual": "Repeated evaluation and two-session acknowledgment passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/day26_reconciliation_readiness.sql"
+    },
+    {
+      "id": "R16",
+      "title": "Readiness",
+      "expected": "Pending gates block and reports preserve provenance",
+      "actual": "Read-only preview, stale save conflict and canonical hash passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    },
+    {
+      "id": "R17",
+      "title": "Unauthorized access",
+      "expected": "Invalid JWT gets 401 and community admin calls get 403",
+      "actual": "API guards and database RLS checks passed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "backend/tests/test_api.py"
+    },
+    {
+      "id": "R18",
+      "title": "Repeat rehearsal",
+      "expected": "Equivalent scenario outcomes across fresh runs",
+      "actual": "Two disposable SQL runs and repeat deterministic integration assertions agreed",
+      "automated_status": "passed",
+      "owner_status": "pending",
+      "evidence": "database/tests/rehearsal/run.sh"
+    }
+  ]
+}

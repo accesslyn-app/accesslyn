@@ -17,3 +17,7 @@ Run the backend reconciliation-readiness tests and the rollback-only Day 25
 and Day 26 SQL fixtures in an isolated Postgres/PostGIS database. For the Day 25
 historical evidence check, run the Day 20 fixture through the statement before
 its rollback, then run the Day 25 fixture in the same transaction.
+
+Day 27 adds the [demo rehearsal manifest](../../backend/tests/integration/scenarios/demo-rehearsal-1.0.0.json).
+The [rehearsal protocol](../demo/END_TO_END_DEMONSTRATION_SCRIPT.md) documents
+fixture reset, expected outcomes and owner evidence.
