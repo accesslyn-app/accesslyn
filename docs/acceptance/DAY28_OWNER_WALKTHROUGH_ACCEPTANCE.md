@@ -65,3 +65,7 @@ denial, sampled RLS tables, the private 5 MiB image bucket and its three
 Storage policies. No schema or production data writes were required.
 
 All 355 backend tests and Ruff checks passed.
+
+[PR #27](https://github.com/accesslyn-app/accesslyn/pull/27) merged into main at
+`d9945326872f9de15035ca00686b7741f44e1b6e`. GitHub reported no Actions runs for the PR. The remote
+implementation tree matched the locally tested tree.
