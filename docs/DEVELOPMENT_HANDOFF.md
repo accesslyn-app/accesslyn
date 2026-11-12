@@ -344,3 +344,12 @@ quality finding → Open reconciliation case**. For development testing, use a
 synthetic finding in a disposable database. The
 [protocol](facilities/RECONCILIATION_PROTOCOL.md) explains the workflow, and the
 [acceptance record](acceptance/DAY25_RECONCILIATION_ACCEPTANCE.md) records the checks.
+
+## Day 26 — Reconciliation analytics and readiness
+
+Apply migration 022 after 021. Open **Facility reconciliation → Reconciliation
+analytics** to review counts, age and consistency, then open escalation history
+to evaluate and acknowledge overdue cases. In **Demonstration readiness**,
+review the blockers, save a report, and reopen it from history. See the
+[policy](reconciliation/RECONCILIATION_ANALYTICS_POLICY.md) and
+[acceptance record](acceptance/DAY26_RECONCILIATION_READINESS_ACCEPTANCE.md).

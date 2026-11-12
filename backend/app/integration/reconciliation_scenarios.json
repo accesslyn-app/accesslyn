@@ -1,0 +1,133 @@
+{
+  "version": "reconciliation-regression-1.0.0",
+  "scenarios": [
+    {
+      "id": "D26-01",
+      "description": "Approved correction applied",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-02",
+      "description": "Stale proposal rejected",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-03",
+      "description": "Application UUID retry deduplicated",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-04",
+      "description": "Unapproved proposal rejected",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-05",
+      "description": "Self-approval denied",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-06",
+      "description": "Correction verified",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-07",
+      "description": "Unverified critical correction blocks readiness",
+      "status": "passed",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    },
+    {
+      "id": "D26-08",
+      "description": "Affected quality finding re-evaluated",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-09",
+      "description": "Public confirmation enforced",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-10",
+      "description": "Critical escalation recorded",
+      "status": "passed",
+      "evidence": "database/tests/day26_reconciliation_readiness.sql"
+    },
+    {
+      "id": "D26-11",
+      "description": "Escalation evaluation deduplicated",
+      "status": "passed",
+      "evidence": "database/tests/day26_reconciliation_readiness.sql"
+    },
+    {
+      "id": "D26-12",
+      "description": "Pending owner acceptance blocks readiness",
+      "status": "passed",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    },
+    {
+      "id": "D26-13",
+      "description": "Review evidence preserved",
+      "status": "passed",
+      "evidence": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "id": "D26-14",
+      "description": "Community analytics access denied",
+      "status": "passed",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    },
+    {
+      "id": "D26-15",
+      "description": "Readiness preview read-only",
+      "status": "passed",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    },
+    {
+      "id": "D26-16",
+      "description": "Repeated scenario results equivalent",
+      "status": "passed",
+      "evidence": "backend/tests/test_reconciliation_readiness.py"
+    }
+  ],
+  "original_isolated": [
+    {
+      "id": "S01",
+      "status": "passed",
+      "evidence": "database/tests/day23_facility_management.sql"
+    },
+    {
+      "id": "S02",
+      "status": "passed",
+      "evidence": "database/tests/day23_facility_management.sql"
+    },
+    {
+      "id": "S03",
+      "status": "passed",
+      "evidence": "database/tests/day23_facility_management.sql"
+    },
+    {
+      "id": "S04",
+      "status": "passed",
+      "evidence": "docs/acceptance/DAY26_RECONCILIATION_READINESS_ACCEPTANCE.md#day-26-reconciliation-and-readiness-acceptance"
+    },
+    {
+      "id": "S05",
+      "status": "passed",
+      "evidence": "database/tests/day23_facility_management.sql"
+    },
+    {
+      "id": "S10",
+      "status": "passed",
+      "evidence": "database/tests/day21_remediation.sql"
+    }
+  ]
+}

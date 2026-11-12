@@ -57,3 +57,8 @@ administrator actor. Proposal authors cannot review their own revisions.
 Facility corrections use the audited directory RPC and preserve its version
 and public confirmation rules. Evidence references are restricted to identifiers
 and titles, and historical scoring and review evidence are outside this workflow.
+
+Day 26 analytics and readiness use administrator-checked read RPCs. Escalation
+and report writes use a separate service-only RPC. Both new tables enforce
+administrator-only RLS, and neither policy alters any facility, publication,
+score, review evidence, or reconciliation decision.

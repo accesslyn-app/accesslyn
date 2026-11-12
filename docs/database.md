@@ -214,3 +214,11 @@ administrator read policies. The service-only reconciliation RPC validates the
 actor and case version and applies approved revisions through `manage_facility`
 in the same transaction as the application event. The proposal UUID uniquely
 identifies the application outcome. Verification reuses the facility quality RPC.
+
+### Migration 022 — Reconciliation analytics and readiness
+
+Adds administrator-read reconciliation escalation and acknowledgment tables.
+The service RPC deduplicates evaluations and serializes acknowledgments. It
+also saves version 1.1.0 readiness reports in the existing immutable report
+table after checking a locked source fingerprint. Earlier report versions
+retain their existing rows and API.
