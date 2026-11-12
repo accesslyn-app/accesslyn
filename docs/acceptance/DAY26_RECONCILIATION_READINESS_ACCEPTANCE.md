@@ -32,3 +32,7 @@ data, and the isolated regression verified community denial.
 352 backend tests and 88 app tests passed. Ruff, Expo lint, TypeScript, and
 web and Android builds passed. The local web preview showed the sign-in guard,
 and the API CORS preflight and Android manifest returned 200.
+
+[PR #25](https://github.com/accesslyn-app/accesslyn/pull/25) merged into main at
+`c4361710bdcb94a13e8d8fbe70331b60c1840cd8`. GitHub reported no Actions runs for this PR.
+The remote implementation tree matched the verified local tree.
