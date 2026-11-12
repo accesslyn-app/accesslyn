@@ -156,3 +156,7 @@ and internal demonstration readiness. See the
 Day 27 adds a repeatable [demonstration rehearsal](docs/demo/END_TO_END_DEMONSTRATION_SCRIPT.md),
 [local performance measurements](docs/performance/DAY27_PERFORMANCE_RELIABILITY.md)
 and an [internal readiness decision](docs/acceptance/DAY27_REHEARSAL_ACCEPTANCE.md).
+
+Day 28 adds the [university demonstration guide](docs/demo/FINAL_UNIVERSITY_DEMONSTRATION_GUIDE.md),
+[owner walkthrough register](docs/acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md)
+and [deployment-readiness assessment](docs/deployment/DEPLOYMENT_READINESS_ASSESSMENT.md).

@@ -39,3 +39,7 @@ for sample sizes, timing results, and recovery evidence.
 [PR #26](https://github.com/accesslyn-app/accesslyn/pull/26) merged into main at
 `93180c19ac330a48d332138a4cd48bdfbabd1d6e`. GitHub reported no Actions runs for the PR.
 The reviewed remote tree matched the tested local tree.
+
+Day 28 reran the isolated rehearsal and opened the
+[W01–W15 walkthrough register](DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md).
+Day 27 owner decisions remain pending.

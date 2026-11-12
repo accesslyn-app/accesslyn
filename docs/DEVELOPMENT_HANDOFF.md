@@ -361,3 +361,11 @@ disposable Postgres/PostGIS cluster or a dedicated synthetic app environment.
 The [acceptance record](acceptance/DAY27_REHEARSAL_ACCEPTANCE.md) tracks owner
 gaps. The [performance record](performance/DAY27_PERFORMANCE_RELIABILITY.md)
 separates local statement, mock-backed API and computation timings.
+
+## Day 28 — Owner walkthrough and deployment planning
+
+Use the [university demonstration guide](demo/FINAL_UNIVERSITY_DEMONSTRATION_GUIDE.md)
+and record each owner decision in the
+[walkthrough register](acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md).
+Future deployment requirements are in the
+[deployment assessment](deployment/DEPLOYMENT_READINESS_ASSESSMENT.md).

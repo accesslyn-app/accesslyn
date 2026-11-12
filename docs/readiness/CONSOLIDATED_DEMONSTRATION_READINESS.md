@@ -20,3 +20,10 @@ indicator. Earlier policy 1.0.0 reports remain in Integration acceptance.
 The [Day 27 assessment](../acceptance/DAY27_REHEARSAL_ACCEPTANCE.md) records
 automated rehearsal and reliability evidence. Internal release readiness
 remains blocked by the pending signed-in web and Android owner walkthroughs.
+
+## Day 28 owner acceptance
+
+The [Day 28 walkthrough record](../acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md)
+tracks W01–W15. Internal readiness remains blocked by pending owner acceptance.
+The [deployment assessment](../deployment/DEPLOYMENT_READINESS_ASSESSMENT.md)
+documents the remaining staging and approval requirements.

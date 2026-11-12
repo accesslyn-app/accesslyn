@@ -99,7 +99,12 @@ export function ReportForm({ id }: { id: string }) {
     } catch (error) {
       if (!controller.signal.aborted) {
         if (!reportId && error instanceof ApiError && error.problem === "invalid") setSubmission(undefined);
-        const message = error instanceof Error ? error.message : "Try again.";
+        let message = error instanceof Error ? error.message : "Try again.";
+        if (error instanceof ApiError && error.problem === "conflict") {
+          message = reportId ? "This photo slot is already in use." : "This submission is already in use.";
+        } else if (!reportId && error instanceof ApiError && error.problem === "invalid") {
+          message = "Check the observation and measurements.";
+        }
         setError(reportId ? `Report saved. Photo upload did not finish. ${message}` : message);
       }
     } finally {
