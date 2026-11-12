@@ -61,8 +61,8 @@ export async function authenticatedRequest<T>(
     }
     if (response.status === 413) throw new ApiError("invalid", "Choose a photo of 5 MB or less.");
     if (response.status === 415) throw new ApiError("invalid", "Choose a valid JPEG, PNG, or WebP photo.");
-    if (response.status === 422) throw new ApiError("invalid", "Check the observation and measurements.");
-    if (response.status === 409) throw new ApiError("conflict", "This submission or photo slot is already in use.");
+    if (response.status === 422) throw new ApiError("invalid", "Check the values you entered and try again.");
+    if (response.status === 409) throw new ApiError("conflict", "This information changed or the action was already completed. Refresh and try again.");
     if (!response.ok) {
       throw new ApiError("unavailable", "The Accesslyn API could not load this information. Try again.");
     }

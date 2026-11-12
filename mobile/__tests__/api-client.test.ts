@@ -67,3 +67,15 @@ test("a failed read can be retried after the connection returns", async () => {
   await expect(authenticatedGet("/api/v1/users/me", signal())).resolves.toEqual({ id: "test" });
   expect(mockFetch).toHaveBeenCalledTimes(2);
 });
+
+test("invalid analytics filters do not show report-form guidance or upstream details", async () => {
+  mockFetch.mockResolvedValue(new Response("private validation detail", { status: 422 }));
+  await expect(authenticatedGet("/api/v1/admin/facility-reconciliation/analytics", signal()))
+    .rejects.toMatchObject({ problem: "invalid", message: "Check the values you entered and try again." });
+});
+
+test("version conflicts tell the caller to refresh without exposing upstream details", async () => {
+  mockFetch.mockResolvedValue(new Response("private conflict detail", { status: 409 }));
+  await expect(authenticatedGet("/api/v1/admin/demonstration-readiness/reports/test", signal()))
+    .rejects.toMatchObject({ problem: "conflict", message: expect.stringContaining("Refresh") });
+});
