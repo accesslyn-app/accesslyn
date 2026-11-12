@@ -35,3 +35,7 @@ Earlier acceptance decisions and immutable records are preserved. See the
 [demonstration script](../demo/END_TO_END_DEMONSTRATION_SCRIPT.md) for owner
 steps and the [performance record](../performance/DAY27_PERFORMANCE_RELIABILITY.md)
 for sample sizes, timing results, and recovery evidence.
+
+[PR #26](https://github.com/accesslyn-app/accesslyn/pull/26) merged into main at
+`93180c19ac330a48d332138a4cd48bdfbabd1d6e`. GitHub reported no Actions runs for the PR.
+The reviewed remote tree matched the tested local tree.
