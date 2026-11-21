@@ -1,3 +1,4 @@
+import { GradientPanel } from "@/components/ui/GradientPanel";
 import { useState, type PropsWithChildren } from "react";
 import {
   ActivityIndicator,
@@ -18,9 +19,9 @@ import { Link, type Href } from "expo-router";
 import { MotionSurface, useReducedMotion } from "@/components/ui/MotionSurface";
 import { palette as c } from "@/constants/accesslyn";
 
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <View style={s.brand}>
+    <View style={[s.brand, compact && { marginBottom: 0 }]}>
       <View style={s.mark}>
         <Text style={s.markText}>a</Text>
         <View style={s.markDot} />
@@ -49,8 +50,8 @@ export function AuthFrame({
           keyboardShouldPersistTaps="handled"
         >
           {wide && (
-            <View style={s.story}>
-              <Text style={s.tag}>MADE FOR EVERYONE</Text>
+            <GradientPanel style={s.story}>
+              <Text style={s.tag}>ACCESS STARTS WITH US</Text>
               <Text style={s.hero}>
                 A more{`\n`}accessible{`\n`}everyday.
               </Text>
@@ -86,16 +87,16 @@ export function AuthFrame({
                 </View>
               </View>
               <View style={s.storyFeatures}>
-                <View style={s.feature}><Text style={s.featureIcon}>01</Text><Text style={s.featureText}>Discover local care</Text></View>
-                <View style={s.feature}><Text style={s.featureIcon}>02</Text><Text style={s.featureText}>Share what you know</Text></View>
-                <View style={s.feature}><Text style={s.featureIcon}>03</Text><Text style={s.featureText}>Make access better</Text></View>
+                <View style={s.feature}><Text style={s.featureIcon}>↗</Text><Text style={s.featureText}>Discover local care</Text></View>
+                <View style={s.feature}><Text style={s.featureIcon}>＋</Text><Text style={s.featureText}>Share what you know</Text></View>
+                <View style={s.feature}><Text style={s.featureIcon}>✓</Text><Text style={s.featureText}>Make access better</Text></View>
               </View>
               <Text style={s.storyFooter}>
                 COMMUNITY POWERED · YEREVAN, ARMENIA
               </Text>
-            </View>
+            </GradientPanel>
           )}
-          <View style={[s.formSide, wide && { padding: 48 }]}>
+          <GradientPanel style={[s.formSide, wide && { padding: 48 }]}>
             <MotionSurface style={s.form}>
               <Brand />
               <Text style={s.eyebrow}>{eyebrow}</Text>
@@ -108,7 +109,7 @@ export function AuthFrame({
                 Built around people. Open to everyone.
               </Text>
             </MotionSurface>
-          </View>
+          </GradientPanel>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -258,24 +259,24 @@ const s = StyleSheet.create({
   page: { flexGrow: 1 },
   wide: { flexDirection: "row", minHeight: "100%" },
   story: {
-    backgroundColor: "#103E3A",
+    backgroundColor: "#4940D7",
     flex: 1,
     padding: 60,
     overflow: "hidden",
     justifyContent: "center",
   },
-  tag: { color: "#A7D6C0", fontSize: 12, fontWeight: "700", letterSpacing: 2 },
+  tag: { color: "#E2E8FF", fontSize: 12, fontWeight: "700", letterSpacing: 2 },
   hero: {
     fontSize: 62,
     lineHeight: 66,
     letterSpacing: -3,
-    color: "#F5FAF6",
+    color: "#FFFFFF",
     fontWeight: "700",
     marginTop: 28,
   },
-  storyCopy: { color: "#BAD7CE", fontSize: 18, lineHeight: 28, marginTop: 24 },
+  storyCopy: { color: "#E8EBFF", fontSize: 18, lineHeight: 28, marginTop: 24 },
   storyFooter: {
-    color: "#A7C8BE",
+    color: "#D2DBFF",
     fontSize: 10,
     fontWeight: "600",
     letterSpacing: 1.4,
@@ -285,13 +286,13 @@ const s = StyleSheet.create({
   building: {
     width: 160,
     height: 150,
-    backgroundColor: "#FAFCF6",
+    backgroundColor: "#FFFFFF",
     borderRadius: 14,
     position: "absolute",
     left: 18,
     top: 0,
     borderWidth: 1,
-    borderColor: "#C2D8C7",
+    borderColor: "#DADEFC",
   },
   cross: {
     color: c.teal,
@@ -304,13 +305,13 @@ const s = StyleSheet.create({
   window: {
     width: 28,
     height: 30,
-    backgroundColor: "#B5D6C6",
+    backgroundColor: "#D1DDFF",
     borderRadius: 4,
   },
   door: {
     height: 44,
     width: 32,
-    backgroundColor: "#639E86",
+    backgroundColor: "#8274E9",
     alignSelf: "center",
     borderTopLeftRadius: 6,
     borderTopRightRadius: 6,
@@ -318,7 +319,7 @@ const s = StyleSheet.create({
   ramp: {
     height: 12,
     width: 190,
-    backgroundColor: "#729F86",
+    backgroundColor: "#AFABF4",
     position: "absolute",
     left: 105,
     top: 141,
@@ -348,12 +349,15 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: c.border,
   },
-  formSide: { flex: 1, justifyContent: "center", padding: 24, backgroundColor: "#F8FAF9" },
+  formSide: { flex: 1, justifyContent: "center", padding: 24, backgroundColor: "#F5F7FE" },
   form: {
     width: "100%",
     maxWidth: 440,
     alignSelf: "center",
-    paddingVertical: 32,
+    padding: 26,
+    backgroundColor: c.white,
+    borderRadius: 28,
+    boxShadow: "0 16px 48px rgba(30,24,90,0.14)",
   },
   brand: {
     flexDirection: "row",
@@ -377,7 +381,7 @@ const s = StyleSheet.create({
     marginTop: -3,
   },
   markDot: {
-    backgroundColor: "#BDD9A6",
+    backgroundColor: "#9CCFFF",
     width: 6,
     height: 6,
     borderRadius: 3,
@@ -416,7 +420,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     backgroundColor: c.white,
   },
-  inputFocus: { borderColor: c.teal, boxShadow: "0 0 0 3px rgba(8,121,108,0.12)" },
+  inputFocus: { borderColor: c.teal, boxShadow: "0 0 0 3px rgba(89,66,233,0.12)" },
   input: { flex: 1, padding: 15, minHeight: 52, fontSize: 16, color: c.ink },
   reveal: {
     minHeight: 48,
@@ -435,19 +439,19 @@ const s = StyleSheet.create({
     paddingHorizontal: 20,
     borderWidth: 1,
     borderColor: c.teal,
-    boxShadow: "0 3px 8px rgba(8,83,73,0.12)",
+    boxShadow: "0 3px 8px rgba(67,48,191,0.16)",
   },
   secondary: { backgroundColor: c.white, borderColor: c.border, borderWidth: 1, boxShadow: "none" },
   compact: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, alignSelf: "flex-start" },
   compactText: {fontSize: 13, lineHeight: 19},
   selected: {backgroundColor: c.mint, borderColor:c.teal},
-  actionHover: {borderColor:c.tealDark, boxShadow:"0 4px 12px rgba(8,83,73,0.12)"},
-  focusRing: {outlineStyle:"solid", outlineWidth:3, outlineColor:"#88BCAE", outlineOffset:3},
+  actionHover: {borderColor:c.tealDark, boxShadow:"0 4px 12px rgba(67,48,191,0.16)"},
+  focusRing: {outlineStyle:"solid", outlineWidth:3, outlineColor:"#A9A0FF", outlineOffset:3},
   busyRow: {flexDirection:"row", gap:10, alignItems:"center"},
   storyFeatures: {gap:12, marginTop:32},
   feature: {flexDirection:"row",alignItems:"center",gap:14},
-  featureIcon: {color:"#B8DFCC",fontSize:12,fontWeight:"700",borderWidth:1,borderColor:"#40645C",borderRadius:10,padding:9},
-  featureText: {color:"#E2F0E8",fontSize:14,fontWeight:"500"},
+  featureIcon: {color:"#DFE7FF",fontSize:12,fontWeight:"700",borderWidth:1,borderColor:"#8E8AF0",borderRadius:10,padding:9},
+  featureText: {color:"#EEF1FF",fontSize:14,fontWeight:"500"},
   actionText: { color: c.white, fontSize: 15, lineHeight:22, fontWeight: "700", textAlign:"center" },
   notice: { backgroundColor: c.mint, borderRadius: 10, padding: 14 },
   link: {

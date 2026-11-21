@@ -1,23 +1,26 @@
-# Interface refresh — 2026-11-09
+# Accesslyn interface design
 
-Shared authentication and workspace components now use a consistent forest/teal
-palette, quieter backgrounds, clearer typography, rounded cards and restrained shadows.
-Primary buttons use a 52px minimum height; compact filter controls retain 44px
-minimum touch targets. Secondary controls have lighter visual weight. Selection,
-keyboard focus, pointer hover, disabled and loading states remain distinct. Long
-labels wrap instead of truncating. Inputs preserve caller focus/blur handlers;
-multiline fields have room for longer content. Navigation links show an arrow.
+The application uses a blue-to-violet gradient, rounded white cards, pale
+backgrounds, and a shared hierarchy across authentication, community and
+administrator screens. The supplied responsive template informs the gradient
+panels and curved background shapes. Content remains specific to facility
+discovery, reporting and review.
 
-Button presses animate over 110ms, new content enters over 220ms, and native stack
-screen changes fade over 180ms. Device reduced motion disables these effects;
-content starts visible while the preference is loading, with no mandatory delay.
-Native animations use the native driver; web uses the supported JS driver.
+Shared workspace headers use white text on the gradient. Account forms use
+a bounded white card, with a wider story panel on desktop. Community and
+administrator tabs use consistent outline icons, selected backgrounds and
+labels. Links have chevrons and pointer/press feedback.
 
-Authentication stacks on small screens and shows the dark editorial panel at 950px.
-Forms have bounded width. Workspace content is bounded to 1100px. Tab controls have
-larger spacing and selected backgrounds. Existing routes, roles and data flows
-remain unchanged. No package or private configuration is added to Git.
+Primary buttons have a 52px minimum height. Compact filter controls have
+44px minimum touch targets. Inputs show focus, loading and validation
+feedback. Selection and important statuses include text. Content wraps
+for narrow screens and is bounded on desktop.
 
-Browser review covered phone-width sign-in and registration navigation. Signed-in
-admin flows and physical Android visual acceptance remain owner checks. Automated
-check results and delivery reference are recorded in DEVELOPMENT_HANDOFF.md.
+Button presses animate over 110ms, content enters over 220ms and stack
+navigation fades over 180ms. Device reduced-motion preferences disable
+these effects. The shared gradient uses the SDK-compatible
+expo-linear-gradient component on web and native platforms.
+
+Physical Android and signed-in visual acceptance remain part of the owner
+walkthrough. The README describes completed implementation and tracks
+deployment and final acceptance as delivery milestones.

@@ -18,9 +18,8 @@ the initial architecture to an integrated university demonstration candidate.
 We developed the application, database, review workflows, validation tools, and
 technical documentation as one coordinated project.
 
-Engineering work through Day 29 is implemented. Day 30 is the planned final
-acceptance and delivery milestone. The day-by-day record below reflects that
-status.
+The application implementation and exam package are complete. Deployment and
+final owner acceptance form the remaining delivery milestones.
 
 ## What Accesslyn provides
 
@@ -86,7 +85,7 @@ status.
 | 27 | Demonstration rehearsal | Created reproducible synthetic rehearsals, measured local performance, tested failure recovery and concurrency, and documented acceptance gaps. |
 | 28 | Demonstration hardening | Improved validation and conflict guidance, prepared the university presentation guide, recorded owner walkthroughs, and assessed future deployment requirements. |
 | 29 | Exam candidate packaging | Produced clean setup tooling, versioned fixtures, diagrams, an exam script, backup evidence, and a package with SHA-256 integrity checks. |
-| 30 | Final acceptance and delivery — planned | Complete the remaining owner walkthroughs, resolve any final findings, rehearse the frozen candidate, and confirm delivery requirements before a release decision. |
+| 30 | Final design and delivery preparation | Unified the application around a responsive blue-and-violet design, consistent cards, navigation, accessible controls, and a professional project handoff. Deployment and final acceptance follow. |
 
 ## Architecture and review model
 
