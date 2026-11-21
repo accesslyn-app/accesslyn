@@ -27,3 +27,10 @@ The [Day 28 walkthrough record](../acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE
 tracks W01–W15. Internal readiness remains blocked by pending owner acceptance.
 The [deployment assessment](../deployment/DEPLOYMENT_READINESS_ASSESSMENT.md)
 documents the remaining staging and approval requirements.
+
+## Day 29 candidate decision
+
+The [Day 29 decision](../acceptance/DAY29_RELEASE_CANDIDATE_DECISION.md)
+packages the technical evidence while final internal acceptance remains
+blocked by W01–W15. The [candidate manifest](../exam/EXAM_RELEASE_CANDIDATE_MANIFEST.md)
+identifies the tested runtime and exact packaged source commit.

@@ -160,3 +160,9 @@ and an [internal readiness decision](docs/acceptance/DAY27_REHEARSAL_ACCEPTANCE.
 Day 28 adds the [university demonstration guide](docs/demo/FINAL_UNIVERSITY_DEMONSTRATION_GUIDE.md),
 [owner walkthrough register](docs/acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md)
 and [deployment-readiness assessment](docs/deployment/DEPLOYMENT_READINESS_ASSESSMENT.md).
+
+Day 29 provides the [exam setup guide](docs/exam/EXAM_SETUP_AND_REPRODUCIBILITY.md),
+[15-minute demonstration](docs/exam/UNIVERSITY_EXAM_DEMO_SCRIPT.md), and
+[release candidate manifest](docs/exam/EXAM_RELEASE_CANDIDATE_MANIFEST.md).
+The [internal decision](docs/acceptance/DAY29_RELEASE_CANDIDATE_DECISION.md)
+records the pending owner acceptance gates.

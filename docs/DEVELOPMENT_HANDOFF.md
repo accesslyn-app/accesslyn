@@ -369,3 +369,13 @@ and record each owner decision in the
 [walkthrough register](acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md).
 Future deployment requirements are in the
 [deployment assessment](deployment/DEPLOYMENT_READINESS_ASSESSMENT.md).
+
+## Day 29 exam package
+
+The [setup guide](exam/EXAM_SETUP_AND_REPRODUCIBILITY.md) documents a clean
+install and startup. The [exam script](exam/UNIVERSITY_EXAM_DEMO_SCRIPT.md)
+includes architecture, database relationships and a 15-minute presentation.
+Build and verify the supporting evidence archive with
+`scripts/exam/package.py`. The
+[internal candidate decision](acceptance/DAY29_RELEASE_CANDIDATE_DECISION.md)
+keeps owner walkthroughs pending. Use `docs/exam/backup.html` offline.

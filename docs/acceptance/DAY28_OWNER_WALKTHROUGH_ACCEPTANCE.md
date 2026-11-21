@@ -69,3 +69,7 @@ All 355 backend tests and Ruff checks passed.
 [PR #27](https://github.com/accesslyn-app/accesslyn/pull/27) merged into main at
 `d9945326872f9de15035ca00686b7741f44e1b6e`. GitHub reported no Actions runs for the PR. The remote
 implementation tree matched the locally tested tree.
+
+On 2026-11-22 the owner confirmed that no W01–W15 walkthrough had been
+completed and requested finishing Day 29 before testing. All decisions
+remain pending in the Day 29 candidate package.

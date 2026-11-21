@@ -1,0 +1,59 @@
+{
+  "version": "exam-fixtures-1.0.0",
+  "environment": "disposable PostgreSQL/PostGIS",
+  "reset": "bash database/tests/rehearsal/run.sh",
+  "persistent_hosted_accounts": false,
+  "components": [
+    {
+      "name": "visible and pending clinics, synthetic report",
+      "source": "database/tests/rehearsal/dataset.sql"
+    },
+    {
+      "name": "rejected hidden facility",
+      "source": "database/tests/day7_facilities.sql"
+    },
+    {
+      "name": "moderated report and controlled publication",
+      "source": "database/tests/day11_publication.sql"
+    },
+    {
+      "name": "ontology example",
+      "source": "backend/tests/test_ontology.py"
+    },
+    {
+      "name": "score snapshot and finalized review",
+      "source": "database/tests/day20_scoring_reviews.sql"
+    },
+    {
+      "name": "independent remediation",
+      "source": "database/tests/day21_remediation.sql"
+    },
+    {
+      "name": "duplicate candidates and quality finding",
+      "source": "database/tests/day24_facility_quality.sql"
+    },
+    {
+      "name": "proposal, evidence, independent approval and correction",
+      "source": "database/tests/day25_facility_reconciliation.sql"
+    },
+    {
+      "name": "escalation and blocked readiness report",
+      "source": "database/tests/day26_reconciliation_readiness.sql"
+    }
+  ],
+  "accounts": [
+    {
+      "identity": "day27-member@example.invalid",
+      "role": "user"
+    },
+    {
+      "identity": "day27-admin@example.invalid",
+      "role": "admin"
+    },
+    {
+      "identity": "day27-reviewer@example.invalid",
+      "role": "admin"
+    }
+  ],
+  "limitations": "SQL-only synthetic auth rows have no hosted login password. Use existing authorized test accounts for live Supabase walkthroughs."
+}

@@ -1,0 +1,19 @@
+day7_facilities passed
+day8_facility_details passed
+day9_reports passed
+day10_moderation passed
+day11_publication passed
+day14_verification passed
+day16_worker_reliability passed
+day18_scoring passed
+day20_scoring_reviews passed
+day21_remediation passed
+day22_readiness passed
+day23_facility_management passed
+day24_facility_quality passed
+day26_reconciliation_readiness passed
+day25_facility_reconciliation with frozen review evidence passed
+[{"errors": 0, "max_ms": 0.426, "p50_ms": 0.346, "p95_ms": 0.398, "requests": 30, "operation": "analytics_source"}, {"errors": 0, "max_ms": 0.391, "p50_ms": 0.211, "p95_ms": 0.303, "requests": 30, "operation": "directory_update"}, {"errors": 0, "max_ms": 0.066, "p50_ms": 0.061, "p95_ms": 0.064, "requests": 30, "operation": "facility_details"}, {"errors": 0, "max_ms": 0.504, "p50_ms": 0.282, "p95_ms": 0.417, "requests": 30, "operation": "map_bounds"}, {"errors": 0, "max_ms": 0.393, "p50_ms": 0.298, "p95_ms": 0.348, "requests": 30, "operation": "map_radius"}, {"errors": 0, "max_ms": 0.243, "p50_ms": 0.112, "p95_ms": 0.149, "requests": 30, "operation": "moderation"}, {"errors": 0, "max_ms": 16.305, "p50_ms": 13.858, "p95_ms": 14.961, "requests": 30, "operation": "readiness_source"}, {"errors": 0, "max_ms": 0.752, "p50_ms": 0.538, "p95_ms": 0.719, "requests": 30, "operation": "reconciliation_apply"}, {"errors": 0, "max_ms": 0.914, "p50_ms": 0.255, "p95_ms": 0.344, "requests": 30, "operation": "reconciliation_approval"}, {"errors": 0, "max_ms": 0.312, "p50_ms": 0.192, "p95_ms": 0.260, "requests": 30, "operation": "report_insert"}]
+Day 25 simultaneous apply: one update, one audit, identical responses
+S04 simultaneous facility edits: one winner, one PT409
+Day 26 simultaneous acknowledgments: one immutable record, one PT409
