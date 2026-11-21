@@ -46,10 +46,16 @@
     "W15": "pending"
   },
   "hosted_project": {
-    "status": "RESTORING",
-    "live_database_check": "blocked",
+    "status": "ACTIVE_HEALTHY",
+    "live_database_check": "passed",
     "source": "Supabase get_project",
-    "resume_requested": true
+    "resume_requested": true,
+    "checks": {
+      "migration_022": true,
+      "facility_dml_denied": true,
+      "private_bucket": true,
+      "verified_rls_tables": 3
+    }
   },
   "clean_setups": [
     {
@@ -110,5 +116,6 @@
       "http_status": 200,
       "seconds_to_http_ready": 1.863
     }
-  }
+  },
+  "engineering_merge_sha": "1ae1b5f43922387d34ebd18701968b4b2e088021"
 }

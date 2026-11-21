@@ -38,8 +38,9 @@ See the [exam setup guide](../exam/EXAM_SETUP_AND_REPRODUCIBILITY.md), the
 [manifest](../exam/EXAM_RELEASE_CANDIDATE_MANIFEST.md), and the
 [owner walkthrough register](DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md).
 
-Supabase returned project status INACTIVE on 2026-11-22. Hosted database
-verification is blocked until the project is available. Local isolated
+Supabase was initially INACTIVE on 2026-11-22 and was resumed to ACTIVE_HEALTHY.
+A live read-only probe then verified migration 022, three sampled RLS tables,
+private report-image Storage and revoked direct facility updates. Local isolated
 PostgreSQL/PostGIS checks passed.
 
 The tested local baseline maps to GitHub main e059a3161ef874408eec2805e17904e907f89216
@@ -51,3 +52,8 @@ and 91 app tests. FastAPI health and Expo web returned 200 in each copy.
 TypeScript passed after Expo generated routes. These runs establish fresh
 workspace reproducibility on this toolchain. A second operating system and
 physical Android remain untested.
+
+[PR #28](https://github.com/accesslyn-app/accesslyn/pull/28) merged into main at
+`1ae1b5f43922387d34ebd18701968b4b2e088021`. GitHub reported no Actions runs for the PR.
+The remote implementation tree matched the local source tree. Owner testing
+remains pending.

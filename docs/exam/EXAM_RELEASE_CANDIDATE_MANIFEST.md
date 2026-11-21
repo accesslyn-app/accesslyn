@@ -32,8 +32,9 @@ screen capture are pending the owner walkthrough. Regenerate it with the
 script and optional development package `imageio-ffmpeg==0.6.0` in the
 backend environment, using the documented DejaVu font on Linux.
 
-Supabase returned project status INACTIVE on 2026-11-22. Hosted database
-verification is blocked until the project is available. Local isolated
+Supabase was initially INACTIVE on 2026-11-22 and was resumed to ACTIVE_HEALTHY.
+A live read-only probe then verified migration 022, three sampled RLS tables,
+private report-image Storage and revoked direct facility updates. Local isolated
 PostgreSQL/PostGIS checks passed.
 
 The tested local baseline maps to GitHub main e059a3161ef874408eec2805e17904e907f89216
