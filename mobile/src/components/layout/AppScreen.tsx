@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MotionSurface } from "@/components/ui/MotionSurface";
 import { Brand } from "@/components/auth/AuthUI";
+import { GradientPanel } from "@/components/ui/GradientPanel";
 import { palette } from "@/constants/accesslyn";
 
 type ScreenProps = PropsWithChildren<{
@@ -16,13 +17,13 @@ export function AppScreen({ title, description, admin, children }: ScreenProps) 
     <SafeAreaView edges={["top", "left", "right"]} style={styles.safe}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}><MotionSurface style={{gap:20}}>
         <View style={styles.header}>
-          <Brand />
+          <Brand compact />
           <Text style={styles.label}>{admin ? "ADMIN WORKSPACE" : "COMMUNITY"}</Text>
         </View>
-        <View style={styles.hero}>
+        <GradientPanel style={styles.hero}>
           <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-          <Text style={styles.body}>{description}</Text>
-        </View>
+          <Text style={styles.heroBody}>{description}</Text>
+        </GradientPanel>
         {children}
       </MotionSurface></ScrollView>
     </SafeAreaView>
@@ -63,12 +64,14 @@ export const appScreenStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: palette.paper },
-  content: { width: "100%", maxWidth: 1100, alignSelf: "center", padding: 20, paddingBottom: 40 },
+  content: { width: "100%", maxWidth: 1160, alignSelf: "center", padding: 20, paddingBottom: 56 },
   header: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 },
   label: { color: palette.tealDark, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
-  hero: { backgroundColor: palette.white, borderRadius: 24, padding: 28, gap: 12, borderWidth:1, borderColor:palette.border, borderLeftWidth:5, borderLeftColor:palette.teal },
-  title: { color: palette.ink, fontSize: 32, lineHeight:40, letterSpacing:-1, fontWeight: "700" },
+  hero: { borderRadius: 28, padding: 30, gap: 12, minHeight: 180, justifyContent: "center",
+    boxShadow: "0 12px 32px rgba(73,55,196,0.18)" },
+  title: { color: palette.white, fontSize: 32, lineHeight: 40, letterSpacing: -1, fontWeight: "700" },
+  heroBody: { color: "#EEF1FF", fontSize: 16, lineHeight: 25, maxWidth: 720 },
   body: appScreenStyles.body,
-  card: { backgroundColor: palette.white, borderWidth: 1, borderColor: palette.border, borderRadius: 20, padding: 22, gap: 16, boxShadow:"0 3px 18px rgba(20,47,50,0.035)" },
+  card: { backgroundColor: palette.white, borderWidth: 1, borderColor: palette.border, borderRadius: 24, padding: 24, gap: 16, boxShadow:"0 3px 18px rgba(44,54,114,0.055)" },
   cardTitle: { color: palette.ink, fontSize: 18, lineHeight:26, letterSpacing:-0.3, fontWeight: "700" },
 });
