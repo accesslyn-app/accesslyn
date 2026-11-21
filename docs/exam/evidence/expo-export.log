@@ -1,0 +1,130 @@
+env: load .env
+env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY EXPO_PUBLIC_SUPABASE_URL
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+| (node:15) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:15) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| Importing local resources in CSS is not supported yet. (node_modules/leaflet/dist/leaflet.css:359:24):
+|   357 | 	}
+|   358 | .leaflet-control-layers-toggle {
+| > 359 | 	background-image: url(images/layers.png);
+|       | 	                      ^
+|   360 | 	width: 36px;
+|   361 | 	height: 36px;
+|   362 | 	}
+| Importing local resources in CSS is not supported yet. (node_modules/leaflet/dist/leaflet.css:364:24):
+|   362 | 	}
+|   363 | .leaflet-retina .leaflet-control-layers-toggle {
+| > 364 | 	background-image: url(images/layers-2x.png);
+|       | 	                      ^
+|   365 | 	background-size: 26px 26px;
+|   366 | 	}
+|   367 | .leaflet-touch .leaflet-control-layers-toggle {
+| Importing local resources in CSS is not supported yet. (node_modules/leaflet/dist/leaflet.css:407:24):
+|   405 | /* Default icon URLs */
+|   406 | .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+| > 407 | 	background-image: url(images/marker-icon.png);
+|       | 	                      ^
+|   408 | 	}
+|   409 |
+|   410 |
+Web Bundled 58276ms node_modules/expo-router/entry.js (1031 modules)
+Android Bundled 74484ms node_modules/expo-router/entry.js (1541 modules)
+
+› Assets (45):
+node_modules/@expo-google-fonts/material-symbols/400Regular/MaterialSymbols_400Regular.ttf (973KB)
+node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+node_modules/expo-router/assets/arrow_down.png (9.5KB)
+node_modules/expo-router/assets/arrow_right.xml (307B)
+node_modules/expo-router/assets/checkmark.xml (312B)
+node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+node_modules/expo-router/assets/error.png (469B)
+node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+node_modules/expo-router/assets/file.png (138B)
+node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+node_modules/expo-router/assets/forward.png (188B)
+node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+node_modules/expo-router/assets/pkg.png (364B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.png (653B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon.png (4 variations | 152B)
+node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+node_modules/expo-router/assets/react-navigation/elements/clear-icon.png (4 variations | 425B)
+node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+node_modules/expo-router/assets/react-navigation/elements/close-icon.png (4 variations | 235B)
+node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+node_modules/expo-router/assets/react-navigation/elements/search-icon.png (4 variations | 599B)
+node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+node_modules/expo-router/assets/sitemap.png (465B)
+node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+node_modules/expo-router/assets/unmatched.png (4.8KB)
+
+› web bundles (53):
+_expo/static/css/leaflet-df687fead8c4838a4e6b8bcb2f176a0e.css (11KB)
+_expo/static/js/web/__common-6c8542a92ffbe088204b46ed0a7aec00.js (493KB)
+_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js (3.5KB)
+_expo/static/js/web/_layout-118a69ce78816ce610311787481ab55e.js (361B)
+_expo/static/js/web/_layout-84603aa78e07d563c09ce5ea84c63e4d.js (4.8KB)
+_expo/static/js/web/_layout-956fcee2dc0302bdfdf504c78d5cfdca.js (369B)
+_expo/static/js/web/_layout-a3a5c59fd312604299f01aeb89aa0aff.js (383B)
+_expo/static/js/web/[caseId]-219d57408f436de4377cf3bd64a36130.js (10KB)
+_expo/static/js/web/[findingId]-757d86555d7b2c2b60cec270bfeacc21.js (6.4KB)
+_expo/static/js/web/[id]-02e4b6b230062c188a1bf329e40fa72d.js (6.8KB)
+_expo/static/js/web/[id]-2b04c862e26707ab2077d504e054819c.js (4.4KB)
+_expo/static/js/web/[id]-33cc719015fde7e01870bd690d1404e7.js (11KB)
+_expo/static/js/web/[id]-6a906b5aaf8f778cf7bc239b825f3781.js (6.6KB)
+_expo/static/js/web/[id]-8ed08b53bb132b70a5c55cd9633a49ce.js (3.5KB)
+_expo/static/js/web/[id]-ab75c572d9551172de38e2fb671ffc70.js (5.7KB)
+_expo/static/js/web/[id]-b7d6064c544c492b811f94974c1ca4b3.js (5.7KB)
+_expo/static/js/web/[id]-eea643bcc4dc70b74c7d60b29adc84a5.js (10KB)
+_expo/static/js/web/[proposalId]-22a8894a375a3df500a358b6b846bc2f.js (4.3KB)
+_expo/static/js/web/[reportId]-3be372a33c191639e59e227fdee94629.js (1.8KB)
+_expo/static/js/web/[runId]-aca13dbf69569c07a8ffef2f98a7a6ed.js (2.3KB)
+_expo/static/js/web/admin-profile-913447613ad65320e2fa3ebaa8c00ee7.js (369B)
+_expo/static/js/web/analytics-99e38f2cfbfc7acdff44e652310daddb.js (5.8KB)
+_expo/static/js/web/callback-21b575592653959df26f92ccfe25ca48.js (2.2KB)
+_expo/static/js/web/dashboard-b68ee99f99480e48c59fc81a36af3f4a.js (4.4KB)
+_expo/static/js/web/demonstration-readiness-e9111a368b7f449a89eda3a704d385b4.js (4.5KB)
+_expo/static/js/web/duplicates-b6114ba4d39a3e74bb46cd45cf85bc17.js (1.9KB)
+_expo/static/js/web/entry-f1231d78f0742ab6d7b34b02db4fd639.js (1.1MB)
+_expo/static/js/web/escalations-fb0c0f86f049680cac3bdc4492a095ea.js (3.6KB)
+_expo/static/js/web/explore-9fc33b0574087dcf903cec15e74b4e6e.js (241B)
+_expo/static/js/web/facilities-2341dcaa74e9e878fa8f96669fe32474.js (2.6KB)
+_expo/static/js/web/forgot-password-08955e952f6f1dfea752bdb939ab7a94.js (1.3KB)
+_expo/static/js/web/home-9107fe57845141cae0be9662b01f279c.js (1.8KB)
+_expo/static/js/web/index-30fd36e50aa8c13625ba3b589081493d.js (9.5KB)
+_expo/static/js/web/index-37d629cb24424fe0568e4c0c279aef2b.js (363B)
+_expo/static/js/web/index-748b449546927c18d1fdc51be9501dbd.js (6.7KB)
+_expo/static/js/web/index-798ad85716cdf1ce20d4eaa2d82fe113.js (2.9KB)
+_expo/static/js/web/index-92ee865d54c8d830078ebe14d7c8e459.js (2.9KB)
+_expo/static/js/web/index-c504048388badae0513579792b86f926.js (5.4KB)
+_expo/static/js/web/index-e189baed35f40b01192b5c8fb23a6eae.js (5.2KB)
+_expo/static/js/web/index-e7683bdbee0d965c8dd48cf9eaeb0627.js (3.7KB)
+_expo/static/js/web/internal-readiness-1f3d0e11aa0caf2274b1da3aeedacb01.js (5.1KB)
+_expo/static/js/web/login-7959d9e93a0a48c17f1b1ef01f43e174.js (1.7KB)
+_expo/static/js/web/manage-facilities-0126412aa7571857eac3dbf4b5263cd2.js (11KB)
+_expo/static/js/web/map-a4a36094a03cde20ed4c0c06a4c5ff25.js (185KB)
+_expo/static/js/web/profile-0f38171c7bb9b17945fc741b7763c94f.js (361B)
+_expo/static/js/web/publication-history-b02a36c65be9952e4c03dc9afaeff549.js (373B)
+_expo/static/js/web/register-53ded952625a3b4b808e5d34b25a26ce.js (2.6KB)
+_expo/static/js/web/remediation-analytics-d8a54ef7ffd1a7131899bf7014479349.js (7.9KB)
+_expo/static/js/web/report-da1753dcdc498bd860d9f59ec7aa5362.js (16KB)
+_expo/static/js/web/reports-9d03cdfcb2147f008d3331fc6a62da5a.js (3.2KB)
+_expo/static/js/web/review-reports-4fb2ae8f2f2c2a2b05407cd05a61534f.js (3.6KB)
+_expo/static/js/web/update-password-d47b4730bc5d19dd3297c860b0c83a87.js (1.2KB)
+_expo/static/js/web/verification-automation-df0a8bb3174bd26d76bc31b33ae0141a.js (10KB)
+
+› android bundles (1):
+_expo/static/js/android/entry-b5a057a4ae862cb2084e148ac24ab227.hbc (4.2MB)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.6KB)
+metadata.json (1.9KB)
+
+Exported: /tmp/accesslyn-day29-build

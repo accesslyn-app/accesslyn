@@ -1,0 +1,114 @@
+{
+  "version": "accesslyn-exam-rc1",
+  "date": "2026-11-22",
+  "tested_runtime_commit": "99f1f4c00b13c7af6aba644ac6c5813f74e5078b",
+  "toolchain": {
+    "python": "3.14.4",
+    "node": "22.22.1",
+    "npm": "9.2.0",
+    "postgresql": "18.6",
+    "postgis": "3.6.2",
+    "os": "Ubuntu 26.04 x86-64"
+  },
+  "checks": {
+    "backend_tests": 355,
+    "app_tests": 91,
+    "typecheck": "passed",
+    "expo_lint": "passed",
+    "web_export": "passed",
+    "android_export": "passed",
+    "isolated_rehearsal_runs": 2,
+    "rehearsal": "passed",
+    "six_isolated_scenarios": "passed",
+    "day26_scenarios": 16,
+    "day27_automated_scenarios": 18,
+    "package_integrity": "passed",
+    "tampered_manifest": "rejected",
+    "tampered_archive": "rejected",
+    "secret_pattern_scan": "no findings among tracked files",
+    "private_env_git_ignore": "passed"
+  },
+  "owner_walkthroughs": {
+    "W01": "pending",
+    "W02": "pending",
+    "W03": "pending",
+    "W04": "pending",
+    "W05": "pending",
+    "W06": "pending",
+    "W07": "pending",
+    "W08": "pending",
+    "W09": "pending",
+    "W10": "pending",
+    "W11": "pending",
+    "W12": "pending",
+    "W13": "pending",
+    "W14": "pending",
+    "W15": "pending"
+  },
+  "hosted_project": {
+    "status": "RESTORING",
+    "live_database_check": "blocked",
+    "source": "Supabase get_project",
+    "resume_requested": true
+  },
+  "clean_setups": [
+    {
+      "id": "clean5",
+      "source_commit": "99f1f4c00b13c7af6aba644ac6c5813f74e5078b",
+      "backend_tests": 355,
+      "app_tests": 91,
+      "result": "passed",
+      "duration_seconds": 142.13,
+      "startup": {
+        "api_health": 200,
+        "expo_web": 200,
+        "typecheck": "passed"
+      },
+      "environment": "fresh archive, independent venv and node_modules on same host"
+    },
+    {
+      "id": "clean7",
+      "source_commit": "99f1f4c00b13c7af6aba644ac6c5813f74e5078b",
+      "backend_tests": 355,
+      "app_tests": 91,
+      "result": "passed",
+      "duration_seconds": 147.55,
+      "startup": {
+        "api_health": 200,
+        "expo_web": 200,
+        "typecheck": "passed"
+      },
+      "environment": "second fresh archive, independent venv and node_modules on same host"
+    }
+  ],
+  "backup": {
+    "type": "recorded synthetic evidence presentation",
+    "duration_seconds": 108,
+    "live_app_capture": "pending",
+    "sha256": "464c29f17493075434170105929f4fb36e2366093d3d73efb7f03a638449854a"
+  },
+  "decision": "blocked",
+  "deployment_authorized": false,
+  "tested_runtime_tree": "132a787e9f037ddea4aa3ddfd8fb09f8338e19a2",
+  "github_baseline_commit": "e059a3161ef874408eec2805e17904e907f89216",
+  "clean_setup_recoveries": [
+    {
+      "failure": "shared npm cache is read-only",
+      "resolution": "per-copy npm cache"
+    },
+    {
+      "failure": "temporary workspace quota during multiple retained installs",
+      "resolution": "remove disposable copies and run sequentially"
+    }
+  ],
+  "startup_timing": {
+    "backend": {
+      "http_status": 200,
+      "seconds_to_http_ready": 1.048
+    },
+    "expo": {
+      "http_status": 200,
+      "seconds_to_http_ready": 1.863
+    }
+  }
+}
