@@ -40,3 +40,6 @@ Thumbs.db
 *.log
 # Local preview supervisor state
 .local-preview/
+
+# Vercel local project state
+.vercel/

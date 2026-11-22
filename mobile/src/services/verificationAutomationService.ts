@@ -15,6 +15,7 @@ export type Job = {
 
 type Summary = Record<QueueState, number> & {
   health: "online" | "offline" | "stale" | "disabled"; last_heartbeat_at: string | null; active_workers: number;
+  execution_mode?: "continuous" | "on_demand";
   enqueue_configured: boolean; last_completed_at: string | null; success_rate_24h: number | null;
 };
 
@@ -54,5 +55,12 @@ export function retryVerificationJob(id: string, reason: string, signal: AbortSi
   return authenticatedRequest<{ new_job_id: string; status: "queued" | "completed" }>(
     `${jobs}/${id}/retry`, signal,
     { method: "POST", contentType: "application/json", body: JSON.stringify({ reason }) },
+  );
+}
+
+export function runNextVerificationJob(signal: AbortSignal) {
+  return authenticatedRequest<{ processed: boolean; job_id: string | null }>(
+    "/api/v1/admin/verification-worker/run", signal,
+    { method: "POST", timeoutMs: 150000 },
   );
 }

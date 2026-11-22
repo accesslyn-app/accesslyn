@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import AnyHttpUrl, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -18,6 +19,7 @@ class Settings(BaseSettings):
     ai_evidence_enabled: bool = False
     ai_evidence_timeout: float = Field(15, gt=0, le=30)
     verification_worker_enabled: bool = True
+    verification_execution_mode: Literal["continuous", "on_demand"] = "continuous"
     verification_heartbeat_seconds: int = Field(15, ge=1, le=300)
     verification_stale_seconds: int = Field(45, ge=2, le=1800)
     verification_offline_seconds: int = Field(120, ge=3, le=3600)

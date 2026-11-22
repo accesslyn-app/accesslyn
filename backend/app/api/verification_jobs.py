@@ -54,6 +54,7 @@ class BatchResult(BaseModel):
 
 class Summary(BaseModel):
     configured_enabled: bool
+    execution_mode: Literal["continuous", "on_demand"] = "continuous"
     health: Literal["online", "stale", "offline", "disabled"]
     last_heartbeat_at: datetime | None
     heartbeat_age_seconds: float | None
@@ -170,6 +171,7 @@ async def worker_status(caller: AdminCaller, supabase: SupabaseClient) -> Summar
     age = ops.heartbeat_age_seconds
     return_summary = {
         "configured_enabled": settings.verification_worker_enabled,
+        "execution_mode": settings.verification_execution_mode,
         "health": health_state(
             settings.verification_worker_enabled,
             age,
@@ -191,6 +193,29 @@ async def worker_status(caller: AdminCaller, supabase: SupabaseClient) -> Summar
         if terminal
         else None,
     )
+
+
+
+@router.post("/verification-worker/run")
+async def run_next_job(caller: AdminCaller, supabase: SupabaseClient):
+    # AdminCaller verifies both identity and the database administrator role.
+    settings = supabase.settings
+    if not settings.verification_worker_enabled:
+        raise HTTPException(409, "Verification processing is disabled.")
+    if settings.verification_execution_mode != "on_demand":
+        raise HTTPException(409, "This deployment uses a continuous worker.")
+    dsn = settings.verification_worker_dsn.get_secret_value()
+    if not dsn:
+        raise unavailable()
+    import psycopg
+
+    from app.workers.verification_worker import run_once
+
+    try:
+        return await run_once(dsn, settings)
+    except (psycopg.Error, TimeoutError):
+        # Never return connection strings or database error details to the client.
+        raise unavailable() from None
 
 
 def health_state(enabled, age, stale, offline):

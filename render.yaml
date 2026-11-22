@@ -55,7 +55,7 @@ services:
     runtime: static
     branch: main
     rootDir: mobile
-    buildCommand: npm ci && node scripts/render-build.mjs
+    buildCommand: npm ci && node scripts/hosted-build.mjs
     staticPublishPath: dist
     autoDeployTrigger: commit
     envVars:
