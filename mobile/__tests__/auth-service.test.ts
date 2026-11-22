@@ -79,3 +79,24 @@ test('resend avoids exposing whether an account exists and logout only affects t
   await signOut();
   expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
 });
+
+
+test('only an unconfirmed sign-in requests confirmation automatically and repeated attempts do not send duplicate emails', async () => {
+  mockAuth.signInWithPassword.mockResolvedValue({ error: { code: 'email_not_confirmed' }, data: { session: null } });
+  expect(await signIn(' pending@example.invalid ', 'test-only-value')).toBe('confirmation-required');
+  expect(mockAuth.resend).toHaveBeenCalledWith({ type: 'signup', email: 'pending@example.invalid', options: { emailRedirectTo: 'accesslyn://auth/callback?next=welcome' } });
+  await signIn('pending@example.invalid', 'test-only-value');
+  expect(mockAuth.resend).toHaveBeenCalledTimes(1);
+});
+test('confirmed accounts sign in and incorrect credentials never send confirmation emails', async () => {
+  expect(await signIn('confirmed@example.invalid', 'test-only-value')).toBe('signed-in');
+  expect(mockAuth.resend).not.toHaveBeenCalled();
+  mockAuth.signInWithPassword.mockResolvedValue({ error: { code: 'invalid_credentials' }, data: { session: null } });
+  await expect(signIn('unknown@example.invalid', 'incorrect')).rejects.toThrow('Sign-in failed');
+  expect(mockAuth.resend).not.toHaveBeenCalled();
+});
+test('automatic confirmation respects mail throttling rather than pretending delivery succeeded', async () => {
+  mockAuth.signInWithPassword.mockResolvedValue({ error: { code: 'email_not_confirmed' }, data: { session: null } });
+  mockAuth.resend.mockResolvedValue({ error: { status: 429 }, data: { session: null } });
+  await expect(signIn('throttled@example.invalid', 'test-only-value')).rejects.toThrow('Too many email requests');
+});

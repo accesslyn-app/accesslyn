@@ -24,15 +24,26 @@ export function authRedirect(recovery = false) {
         queryParams: { next },
       });
 }
+let lastConfirmation: { email: string; sentAt: number } | undefined;
+
 export async function signIn(email: string, password: string) {
   const { error } = await getSupabase().auth.signInWithPassword({
     email: email.trim(),
     password,
   });
+  if (error?.code === "email_not_confirmed") {
+    const normalized = email.trim().toLowerCase();
+    if (lastConfirmation?.email !== normalized || Date.now() - lastConfirmation.sentAt >= 60000) {
+      await resendConfirmation(email);
+      lastConfirmation = { email: normalized, sentAt: Date.now() };
+    }
+    return "confirmation-required" as const;
+  }
   if (error)
     throw new Error(
       "Sign-in failed. Check your email and password, and confirm your email if needed.",
     );
+  return "signed-in" as const;
 }
 export async function register(
   fullName: string,
