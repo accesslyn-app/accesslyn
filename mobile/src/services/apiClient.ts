@@ -14,7 +14,7 @@ export function authenticatedGet<T>(path: string, signal: AbortSignal) {
 }
 
 export async function authenticatedRequest<T>(
-  path: string, signal: AbortSignal, options: { method?: "POST" | "PUT" | "PATCH"; body?: string | ArrayBuffer; contentType?: string } = {},
+  path: string, signal: AbortSignal, options: { method?: "POST" | "PUT" | "PATCH"; body?: string | ArrayBuffer; contentType?: string; timeoutMs?: number } = {},
 ): Promise<T> {
   let apiUrl: URL;
   try {
@@ -32,7 +32,7 @@ export async function authenticatedRequest<T>(
   const cancel = () => controller.abort();
   if (signal.aborted) cancel();
   signal.addEventListener("abort", cancel, { once: true });
-  const timeout = setTimeout(cancel, 12000);
+  const timeout = setTimeout(cancel, Math.min(150000, Math.max(12000, options.timeoutMs ?? 12000)));
   try {
     const { data, error } = await getSupabase().auth.getSession();
     if (error || !data.session) {
@@ -59,7 +59,7 @@ export async function authenticatedRequest<T>(
     if (response.status === 404) {
       throw new ApiError("not_found", "This information could not be found.");
     }
-    if (response.status === 413) throw new ApiError("invalid", "Choose a photo of 5 MB or less.");
+    if (response.status === 413) throw new ApiError("invalid", "Choose a photo of 4 MB or less.");
     if (response.status === 415) throw new ApiError("invalid", "Choose a valid JPEG, PNG, or WebP photo.");
     if (response.status === 422) throw new ApiError("invalid", "Check the values you entered and try again.");
     if (response.status === 409) throw new ApiError("conflict", "This information changed or the action was already completed. Refresh and try again.");

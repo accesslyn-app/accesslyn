@@ -76,3 +76,36 @@ def test_operational_health_thresholds(enabled, age, expected):
     from app.api.verification_jobs import health_state
 
     assert health_state(enabled, age, 45, 120) == expected
+
+
+@pytest.mark.parametrize("job", [None, {"id": "leased-job", "claim_token": "owned"}])
+def test_serverless_runner_claims_at_most_one_and_settles_before_return(job):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock, patch
+
+    from app.workers.verification_worker import run_once
+
+    connection = MagicMock()
+    connection.__aenter__ = AsyncMock(return_value=connection)
+    connection.__aexit__ = AsyncMock(return_value=False)
+    queue = MagicMock()
+    queue.scalar = AsyncMock(return_value=job)
+    process = AsyncMock()
+    settings = SimpleNamespace(
+        verification_heartbeat_seconds=15, verification_timeout_seconds=60
+    )
+    with (
+        patch("psycopg.AsyncConnection.connect", AsyncMock(return_value=connection)),
+        patch("app.workers.verification_worker.Queue", return_value=queue),
+        patch("app.workers.verification_worker.record_heartbeats", AsyncMock()),
+        patch("app.workers.verification_worker.process_job", process),
+    ):
+        result = asyncio.run(run_once("private-test-dsn", settings))
+    assert queue.scalar.await_count == 1
+    if job:
+        process.assert_awaited_once_with(queue, job, 60)
+        assert result == {"processed": True, "job_id": "leased-job"}
+    else:
+        process.assert_not_awaited()
+        assert result == {"processed": False, "job_id": None}
+    connection.__aexit__.assert_awaited_once()

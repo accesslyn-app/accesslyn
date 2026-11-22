@@ -4,7 +4,7 @@ import { authenticatedGet, authenticatedRequest } from "./apiClient";
 import { featureLabels, type FeatureType, measurements } from "./facilityService";
 
 export const reportPageSize = 20;
-export const maxPhotoBytes = 5 * 1024 * 1024;
+export const maxPhotoBytes = 4 * 1024 * 1024;
 export const reportStatuses = {
   pending: "Pending", under_review: "Under review", verified: "Verified", rejected: "Rejected",
 };
@@ -66,9 +66,9 @@ export function loadReportImages(id: string, signal: AbortSignal) {
 
 export async function uploadPhoto(id: string, slot: number, photo: ImagePickerAsset, signal: AbortSignal) {
   const file = photo.file ?? new File(photo.uri);
-  if (file.size > maxPhotoBytes) throw new Error("Choose a photo of 5 MB or less.");
+  if (file.size > maxPhotoBytes) throw new Error("Choose a photo of 4 MB or less.");
   const bytes = await file.arrayBuffer();
-  if (bytes.byteLength > maxPhotoBytes) throw new Error("Choose a photo of 5 MB or less.");
+  if (bytes.byteLength > maxPhotoBytes) throw new Error("Choose a photo of 4 MB or less.");
   return authenticatedRequest<{ id: string }>(`/api/v1/reports/${id}/images/${slot}`, signal, {
     method: "PUT", body: bytes, contentType: "application/octet-stream",
   });

@@ -5,7 +5,7 @@ import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layo
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
 import { AssessmentDetails } from "@/components/reports/VerificationAssessment";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
-import { enqueueVerificationBatch, loadAutomation, loadJobEvents, loadVerificationJob, queueStates, retryVerificationJob, stateLabels } from "@/services/verificationAutomationService";
+import { enqueueVerificationBatch, runNextVerificationJob, loadAutomation, loadJobEvents, loadVerificationJob, queueStates, retryVerificationJob, stateLabels } from "@/services/verificationAutomationService";
 
 function JobDetails({ id, onSelect, canRecover }: { id: string; onSelect: (id: string) => void; canRecover: boolean }) {
   const [offset, setOffset] = useState(0);
@@ -117,6 +117,27 @@ function Automation() {
     }
   }
 
+  async function runNext() {
+    if (attempt.current) return;
+    const controller = new AbortController();
+    attempt.current = controller;
+    setBusy(true);
+    setNotice(undefined);
+    try {
+      const outcome = await runNextVerificationJob(controller.signal);
+      if (!controller.signal.aborted) {
+        setNotice({ text: outcome.processed ? "Processed one job. Review its assessment or failure details below." : "No queued job is ready to process." });
+        retry();
+        setRevision((value) => value + 1);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) setNotice({ error: true, text: error instanceof Error ? error.message : "Could not process the job." });
+    } finally {
+      attempt.current = null;
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+
   return <>
     <AppCard title="Verification worker · Dry-run">
       <Text style={styles.body}>Jobs create advisory assessments. Moderation and publication require separate decisions.</Text>
@@ -125,7 +146,10 @@ function Automation() {
       {result.kind === "loading" && <Text style={styles.body}>Loading automation…</Text>}
       {result.kind === "error" && <Notice error text={result.message} />}
       {result.kind === "success" && <>
-        <Text style={styles.body}>Worker health: {result.data.summary.health} · Active workers: {result.data.summary.active_workers}</Text>
+        {result.data.summary.execution_mode === "on_demand" ? <>
+          <Text style={styles.body}>On-demand verification: run one queued job at a time. A permanent worker is not required.</Text>
+          <Action label="Run next verification job" busy={busy} onPress={() => void runNext()} />
+        </> : <Text style={styles.body}>Worker health: {result.data.summary.health} · Active workers: {result.data.summary.active_workers}</Text>}
         <Text style={styles.body}>Last heartbeat: {result.data.summary.last_heartbeat_at ? new Date(result.data.summary.last_heartbeat_at).toLocaleString() : "None yet"}</Text>
         <Text style={styles.body}>Ready: {result.data.metrics.ready} · Expired leases: {result.data.metrics.stale_leases}</Text>
         <Text style={styles.body}>Average job duration: {result.data.metrics.average_duration_seconds?.toFixed(1) ?? "—"} seconds</Text>

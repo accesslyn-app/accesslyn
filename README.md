@@ -117,11 +117,15 @@ accesslyn/
 
 ## Public hosting
 
-The app is prepared for a GitHub-based Render deployment with a static website,
-an always-on API, and a separate verification worker. Public availability is
-pending hosting-account setup and deployment. Follow the
-[Render deployment guide](docs/render-deployment.md) for costs, environment
-settings, authentication redirects, and final verification.
+The free hosting target is Vercel Hobby: one project for the Expo website and
+one for the Python API, with Supabase for authentication, data, and photographs.
+Verification jobs run on demand from the administrator's automation panel;
+a paid permanent worker is not required. Photos are limited to 4 MB to fit the
+free function upload limit. Availability is subject to the providers' free quotas.
+
+Follow the [Vercel deployment guide](docs/vercel-deployment.md) for environment
+settings, authentication redirects, and final verification. The optional
+[Render guide](docs/render-deployment.md) describes a paid continuous-worker setup.
 
 ## Local setup
 

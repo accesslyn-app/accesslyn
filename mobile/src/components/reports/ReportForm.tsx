@@ -40,7 +40,7 @@ export function ReportForm({ id }: { id: string }) {
       });
       if (result.canceled) return;
       if (result.assets.some((asset) => (asset.fileSize ?? asset.file?.size ?? 0) > maxPhotoBytes)) {
-        setError("Choose photos of 5 MB or less.");
+        setError("Choose photos of 4 MB or less.");
         return;
       }
       setError("");
@@ -153,7 +153,7 @@ export function ReportForm({ id }: { id: string }) {
         })}
       </AppCard>
       <AppCard title="Private photos (optional)">
-        <Text style={styles.body}>Attach up to 3 JPEG, PNG, or WebP photos, each 5 MB or smaller.</Text>
+        <Text style={styles.body}>Attach up to 3 JPEG, PNG, or WebP photos, each 4 MB or smaller.</Text>
         {!locked && photos.length < 3 && <Action secondary label="Choose photos" onPress={() => void pickPhotos()} />}
         {photos.map((photo, index) => <View key={index} style={styles.row}>
           <Image source={photo.uri} accessibilityLabel={`Selected photo ${index + 1}`} style={{ width: 110, height: 84, borderRadius: 8 }} />

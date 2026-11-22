@@ -870,3 +870,38 @@ def test_concurrent_identical_score_requests_reuse_one_upstream_snapshot(api):
         ).status_code
         == 422
     )
+
+
+def test_on_demand_worker_cannot_be_run_by_public_or_community_callers(api):
+    client, _, state, headers = api
+    path = "/api/v1/admin/verification-worker/run"
+    assert client.post(path).status_code == 401
+    assert client.post(path, headers=headers).status_code == 403
+    state["role"] = "admin"
+    # Continuous-worker deployments reject this operation without touching the DB.
+    assert client.post(path, headers=headers).status_code == 409
+
+
+def test_on_demand_worker_uses_private_configuration_and_sanitizes_errors(api):
+    from unittest.mock import AsyncMock
+
+    import psycopg
+    from pydantic import SecretStr
+
+    client, _, state, headers = api
+    state["role"] = "admin"
+    settings = client.app.state.supabase.settings
+    settings.verification_execution_mode = "on_demand"
+    path = "/api/v1/admin/verification-worker/run"
+    assert client.post(path, headers=headers).status_code == 503
+    settings.verification_worker_dsn = SecretStr("private-scoped-dsn")
+    with patch("app.workers.verification_worker.run_once", AsyncMock()) as run:
+        run.return_value = {"processed": False, "job_id": None}
+        response = client.post(path, headers=headers)
+        assert response.status_code == 200
+        assert response.json() == {"processed": False, "job_id": None}
+        run.assert_awaited_once_with("private-scoped-dsn", settings)
+        run.side_effect = psycopg.OperationalError("private-scoped-dsn")
+        failed = client.post(path, headers=headers)
+        assert failed.status_code == 503
+        assert "private-scoped-dsn" not in failed.text

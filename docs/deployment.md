@@ -90,5 +90,6 @@ should include the deployed URL and an acceptance check from a separate device.
 
 ## Production hosting
 
-Use the [Render deployment guide](render-deployment.md) and root `render.yaml`
-to deploy from GitHub independently of this computer.
+Use the [free Vercel deployment guide](vercel-deployment.md) to deploy from
+GitHub independently of this computer. The [Render guide](render-deployment.md)
+and root `render.yaml` are an optional paid alternative.

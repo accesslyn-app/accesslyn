@@ -94,6 +94,39 @@ async def record_heartbeats(connect, worker, active, stop, interval, connection_
     await send("stopping")
 
 
+async def run_once(dsn, settings):
+    """Claim at most one durable job within a serverless request's lifetime."""
+    import psycopg
+
+    async def connect():
+        return await psycopg.AsyncConnection.connect(
+            dsn, autocommit=True, connect_timeout=5,
+            options="-c statement_timeout=10000 -c lock_timeout=5000",
+        )
+
+    worker = uuid4()
+    stop = asyncio.Event()
+    active = [None]
+    heartbeat = asyncio.create_task(record_heartbeats(
+        connect, worker, active, stop, settings.verification_heartbeat_seconds,
+        psycopg.Error,
+    ))
+    try:
+        async with await connect() as connection:
+            queue = Queue(connection, psycopg.Error, worker)
+            job = await queue.scalar(
+                "SELECT public.claim_verification_job(%s)", (worker,),
+            )
+            if not job:
+                return {"processed": False, "job_id": None}
+            active[0] = job["id"]
+            await process_job(queue, job, settings.verification_timeout_seconds)
+            return {"processed": True, "job_id": str(job["id"])}
+    finally:
+        stop.set()
+        await heartbeat
+
+
 async def run(dsn, settings):
     import psycopg
 
