@@ -431,7 +431,7 @@ const s = StyleSheet.create({
   revealText: { color: c.teal, fontSize: 12, fontWeight: "700" },
   action: {
     minHeight: 52,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: c.teal,
     alignItems: "center",
     justifyContent: "center",
@@ -441,7 +441,7 @@ const s = StyleSheet.create({
     borderColor: c.teal,
     boxShadow: "0 3px 8px rgba(67,48,191,0.16)",
   },
-  secondary: { backgroundColor: c.white, borderColor: c.border, borderWidth: 1, boxShadow: "none" },
+  secondary: { backgroundColor: "#F2F0FF", borderColor: "#D8D3FB", borderWidth: 1, boxShadow: "none" },
   compact: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, alignSelf: "flex-start" },
   compactText: {fontSize: 13, lineHeight: 19},
   selected: {backgroundColor: c.mint, borderColor:c.teal},
