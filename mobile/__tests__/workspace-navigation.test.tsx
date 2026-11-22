@@ -2,6 +2,7 @@ jest.mock("@/lib/supabase",()=>({getSupabase:jest.fn()}));
 import { beforeEach, expect, jest, test } from "@jest/globals";
 import { renderRouter } from "expo-router/testing-library";
 import { Text } from "react-native";
+import AccountSettings from "@/app/account-settings";
 import Root from "@/app/_layout";
 import Entry from "@/app/index";
 import UserLayout from "@/app/(user)/_layout";
@@ -62,6 +63,7 @@ const routes = {
   "facility-quality/findings/[findingId]": () => <Text>Protected finding</Text>,
   "remediation-analytics": () => <Text>Protected analytics</Text>,
   "internal-readiness": () => <Text>Protected readiness</Text>,
+  "account-settings": AccountSettings,
   _layout: Root,
   index: Entry,
   "(auth)/_layout": AuthLayout,
@@ -168,3 +170,16 @@ test.each(["/remediations", "/remediations/94cc7100-65f3-5635-923d-07fdde6923f1"
  test.each(["/remediation-analytics","/internal-readiness"])("community denied Day22 %s",async(path)=>{mockRole="user";const app=await renderRouter(routes,{initialUrl:path});expect(await app.findByText("Hello, Test.")).toBeTruthy();});
 
 test.each(["/facility-quality","/facility-quality/duplicates","/facility-quality/findings/d2400024-0000-4000-8000-000000000003"])("community cannot open quality %s",async(path)=>{mockRole="user";const app=await renderRouter(routes,{initialUrl:path});expect(await app.findByText("Hello, Test.")).toBeTruthy();expect(app.getPathname()).toBe("/home");});
+
+
+test("account settings cannot be opened by a signed-out visitor", async () => {
+  mockRole = undefined;
+  const app = await renderRouter(routes, { initialUrl: "/account-settings" });
+  expect(app.getByText("Sign in")).toBeTruthy();
+  expect(app.queryByLabelText("Current password")).toBeNull();
+});
+test("community members can open their account settings", async () => {
+  mockRole = "user";
+  const app = await renderRouter(routes, { initialUrl: "/account-settings" });
+  expect(app.getByLabelText("Current password")).toBeTruthy();
+});

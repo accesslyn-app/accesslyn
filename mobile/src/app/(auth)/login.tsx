@@ -8,13 +8,14 @@ import {
   TextLink,
   textStyles,
 } from "@/components/auth/AuthUI";
-import { signIn } from "@/services/authService";
+import { signIn, resendConfirmation } from "@/services/authService";
 import { emailIsValid } from "@/lib/auth-rules";
 export default function Login() {
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
     [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [sent, setSent] = useState("");
   async function submit() {
     if (busy) return;
     if (!emailIsValid(email) || !password) {
@@ -63,6 +64,13 @@ export default function Login() {
       </View>
       {!!error && <Notice text={error} error />}
       <Action label="Sign in" busy={busy} onPress={() => void submit()} />
+      {!!sent && <Notice text={sent} />}
+      <Action secondary label="Resend confirmation email" disabled={busy} onPress={() => {
+        if (!emailIsValid(email)) { setError("Enter your email address first."); return; }
+        setBusy(true); setError(""); setSent("");
+        void resendConfirmation(email).then(() => setSent("If this account needs confirmation, a new email will arrive. Check your inbox and spam folder."))
+          .catch((e: Error) => setError(e.message)).finally(() => setBusy(false));
+      }} />
       <View style={textStyles.row}>
         <Text style={textStyles.body}>New here?</Text>
         <TextLink href="/(auth)/register">Join the community</TextLink>

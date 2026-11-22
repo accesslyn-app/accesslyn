@@ -70,3 +70,32 @@ export async function signOut() {
   const { error } = await getSupabase().auth.signOut({ scope: "local" });
   if (error) throw new Error("Sign-out could not finish. Please try again.");
 }
+
+function accountFailure(error: { code?: string; status?: number }) {
+  if (error.status === 429) return "Too many requests. Please wait before trying again.";
+  if (error.code === "same_password") return "Choose a password different from your current password.";
+  if (error.code === "weak_password") return "Choose a stronger password and try again.";
+  if (error.code === "reauthentication_needed") return "For your security, sign in again or use a password reset email.";
+  if (error.code === "invalid_credentials") return "Your current password is incorrect. Please try again.";
+  return "Your account could not be updated. Check your connection and try again. You can also request a password reset email.";
+}
+
+export async function changePassword(currentPassword: string, password: string) {
+  const auth = getSupabase().auth;
+  const { data, error: userError } = await auth.getUser();
+  if (userError || !data.user?.email) throw new Error("Sign in again before changing your password.");
+  const { error: signInError } = await auth.signInWithPassword({ email: data.user.email, password: currentPassword });
+  if (signInError) throw new Error("Your current password could not be verified. Check it and try again, or use a password reset email.");
+  const { error } = await auth.updateUser({ current_password: currentPassword, password });
+  if (error) throw new Error(accountFailure(error));
+}
+
+export async function changeEmail(email: string) {
+  const { error } = await getSupabase().auth.updateUser({ email: email.trim() }, { emailRedirectTo: authRedirect() });
+  if (error) throw new Error(accountFailure(error));
+}
+
+export async function resendConfirmation(email: string) {
+  const { error } = await getSupabase().auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: authRedirect() } });
+  if (error) throw new Error(error.status === 429 ? "Too many email requests. Please wait before trying again." : "We could not send the request. Please try again later.");
+}

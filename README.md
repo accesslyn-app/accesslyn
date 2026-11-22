@@ -91,6 +91,7 @@ of the delivery handoff.
 | 29 | Exam candidate packaging | Produced clean setup tooling, versioned fixtures, diagrams, an exam script, backup evidence, and a package with SHA-256 integrity checks. |
 | 30 | Final design and delivery preparation | Unified the application around a responsive blue-and-violet design, consistent cards, navigation, accessible controls, and a professional project handoff. Deployment and final acceptance follow. |
 | 31 | Profile improvements | Added optional private profile photos with initials fallback, editable names and short bios, real report contribution counts, membership dates, and responsive community/admin profile panels. Added owner-only storage rules, upload validation, conflict handling, and profile tests. |
+| 32 | Account settings | Added a shared account settings panel with current-password verification, password changes, reset emails, reviewed email-change requests and confirmation guidance, device sign-out, and clear success/error states. Added service, screen, and protected-navigation tests. |
 
 ## Architecture and review model
 

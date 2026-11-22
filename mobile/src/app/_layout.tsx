@@ -22,10 +22,10 @@ function Routes() {
         <Stack.Screen name="facilities/[id]" />
         <Stack.Screen name="facilities/[id]/report" />
         <Stack.Screen name="reports/[id]" />
-      </Stack.Protected>
-      <Stack.Protected guard={!!session && !!profile && !loading}>
+        <Stack.Screen name="account-settings" />
         <Stack.Screen name="update-password" />
       </Stack.Protected>
+
       <Stack.Protected
         guard={loading || (!!session && canOpenAdmin(profile?.role))}
       >
