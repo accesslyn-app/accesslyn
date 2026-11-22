@@ -6,6 +6,7 @@ import { palette } from "@/constants/accesslyn";
 import { appScreenStyles } from "./AppScreen";
 
 export function WorkspaceLink({ href, label }: { href: Href; label: string }) {
+  const back = /^back\b|^return\b/i.test(label.trim());
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -17,10 +18,10 @@ export function WorkspaceLink({ href, label }: { href: Href; label: string }) {
         onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}
         style={StyleSheet.flatten([styles.button, hovered && styles.hover, focused && styles.focus,
           pressed && styles.pressed])}>
-        <View style={styles.content}>
+        <View style={[styles.content, back && { flexDirection: "row-reverse" }]}>
           <Text style={styles.label}>{label}</Text>
           <View style={styles.icon}>
-            <Ionicons name="arrow-forward" size={18} color={palette.tealDark} />
+            <Ionicons name={back ? "arrow-back" : "arrow-forward"} size={18} color={palette.tealDark} />
           </View>
         </View>
       </Pressable>
@@ -36,7 +37,7 @@ export function FutureControl({ label }: { label: string }) {
 
 const styles = StyleSheet.create({
   button: {
-    display: "flex", width: "100%", flexShrink: 1,
+    display: "flex", flexGrow: 1, width: "100%", flexShrink: 1,
     maxWidth: "100%", minHeight: 58, borderRadius: 16, padding: 14,
     paddingLeft: 20, borderWidth: 1, borderColor: "#D8D3FB",
     backgroundColor: "#F2F0FF", textDecorationLine: "none",

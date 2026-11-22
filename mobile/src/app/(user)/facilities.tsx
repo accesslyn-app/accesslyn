@@ -1,5 +1,6 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -33,12 +34,12 @@ export default function Facilities() {
           />
         </AppCard>
       ))}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Previous page" onPress={() => setOffset((value) => value - facilityPageSize)} />}
         {offset + facilityPageSize <= 10000 && result.kind === "success" && result.data.length === facilityPageSize && (
           <Action secondary label="Next page" onPress={() => setOffset((value) => value + facilityPageSize)} />
         )}
-      </View>
+      </ResponsiveGrid>
     </AppScreen>
   );
 }

@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -15,7 +16,7 @@ export default function Reports() {
   const reports = result.kind === "success" ? result.data.data : [];
   return (
     <AppScreen title="My Reports" description="Track your private accessibility observations and their review status.">
-      <View style={styles.row}><WorkspaceLink href="/(user)/facilities" label="Choose a facility to report on" /></View>
+      <ResponsiveGrid><WorkspaceLink href="/(user)/facilities" label="Choose a facility to report on" /></ResponsiveGrid>
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading reports" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry reports" onPress={retry} /></>}
       {result.kind === "success" && reports.length === 0 && (
@@ -28,13 +29,13 @@ export default function Reports() {
           <WorkspaceLink href={{ pathname: "/reports/[id]", params: { id: report.id } }} label="View report" />
         </AppCard>
       ))}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Previous page" onPress={() => setOffset((value) => value - reportPageSize)} />}
         {offset + reportPageSize <= 10000 && reports.length === reportPageSize && (
           <Action secondary label="Next page" onPress={() => setOffset((value) => value + reportPageSize)} />
         )}
         {result.kind === "success" && <Action secondary label="Refresh reports" onPress={retry} />}
-      </View>
+      </ResponsiveGrid>
     </AppScreen>
   );
 }

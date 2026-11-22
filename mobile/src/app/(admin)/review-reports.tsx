@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -21,13 +22,13 @@ export default function ReviewReports() {
 
   return (
     <AppScreen admin title="Review Reports" description="Review private observations and supporting evidence before deciding a report.">
-      <View style={styles.row}>{filters.map((filter) => (
+      <ResponsiveGrid minItemWidth={120} maxColumns={3}>{filters.map((filter) => (
         <Pressable key={filter} accessibilityRole="button" accessibilityState={{ selected: filter === status }}
-          style={[styles.control, filter === status && { backgroundColor: palette.mint }]}
+          style={[styles.control, { alignItems: "center", minHeight: 52 }, filter === status && { backgroundColor: palette.mint }]}
           onPress={() => { setStatus(filter); setOffset(0); }}>
           <Text style={styles.link}>{reportStatuses[filter]}</Text>
         </Pressable>
-      ))}</View>
+      ))}</ResponsiveGrid>
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading review queue" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry queue" onPress={retry} /></>}
       {result.kind === "success" && reports.length === 0 && (
@@ -40,13 +41,13 @@ export default function ReviewReports() {
           <WorkspaceLink href={{ pathname: "/review-reports/[id]", params: { id: report.id } }} label="Open report for review" />
         </AppCard>
       ))}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Previous page" onPress={() => setOffset((value) => value - reviewPageSize)} />}
         {offset + reviewPageSize <= 10000 && reports.length === reviewPageSize && (
           <Action secondary label="Next page" onPress={() => setOffset((value) => value + reviewPageSize)} />
         )}
         {result.kind === "success" && <Action secondary label="Refresh queue" onPress={retry} />}
-      </View>
+      </ResponsiveGrid>
     </AppScreen>
   );
 }

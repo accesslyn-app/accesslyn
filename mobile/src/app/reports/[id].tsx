@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -17,13 +18,13 @@ function Details({ id, submitted }: { id: string; submitted: boolean }) {
   const report = result.kind === "success" ? result.data : null;
   return (
     <AppScreen title="Report details" description="This observation is private to its owner and authorized reviewers.">
-      <View style={styles.row}>
+      <ResponsiveGrid>
         <Action secondary label="Back" onPress={() => {
           if (router.canGoBack()) router.back();
           else router.replace("/(user)/reports");
         }} />
         <WorkspaceLink href="/(user)/reports" label="My Reports" />
-      </View>
+      </ResponsiveGrid>
       {submitted && report && <Notice text="Your report was submitted for review." />}
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading report" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry report" onPress={retry} /></>}

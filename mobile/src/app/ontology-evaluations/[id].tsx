@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
-import { ActivityIndicator, Linking, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Text } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -23,7 +24,7 @@ function EvaluationPage({ id }: { id: string }) {
   const evaluation = result.kind === "success" ? result.data : null;
   return (
     <AppScreen admin title={evaluation?.facility_name ?? "Ontology evaluation"} description="Read-only evaluation of published accessibility observations.">
-      <View style={styles.row}><WorkspaceLink href="/ontology-evaluations" label="Choose another facility" /></View>
+      <ResponsiveGrid><WorkspaceLink href="/ontology-evaluations" label="Choose another facility" /></ResponsiveGrid>
       <Notice text="Demonstration comparisons do not establish Armenian legal compliance or a facility accessibility rating." />
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading evaluation" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry evaluation" onPress={retry} /></>}

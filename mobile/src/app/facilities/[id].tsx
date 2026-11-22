@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
@@ -12,12 +13,12 @@ import { isFacilityId } from "@/services/mapService";
 
 function Back() {
   return (
-    <View style={styles.row}>
+    <ResponsiveGrid>
       <Action secondary label="Back" onPress={() => {
         if (router.canGoBack()) router.back();
         else router.replace("/(user)/facilities");
       }} />
-    </View>
+    </ResponsiveGrid>
   );
 }
 
@@ -93,9 +94,9 @@ function Details({ id }: { id: string }) {
             {!!facility.description && <Text style={styles.body}>{facility.description}</Text>}
             <Text style={styles.body}>Map coordinates: {facility.latitude.toFixed(5)}, {facility.longitude.toFixed(5)}</Text>
           </AppCard>
-          <View style={styles.row}>
+          <ResponsiveGrid>
             <WorkspaceLink href={{ pathname: "/facilities/[id]/report", params: { id } }} label="Report accessibility" />
-          </View>
+          </ResponsiveGrid>
           <Accessibility id={id} />
         </>
       )}

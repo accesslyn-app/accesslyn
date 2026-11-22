@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
@@ -37,6 +38,6 @@ export function QualitySummary({ summary }: { summary: ReviewSummary }) {
   </AppCard>;
 }
 export function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (value: T) => void }) {
-  return <View><Text style={styles.link}>{label}</Text><View style={styles.row}>{options.map(option =>
-    <Action key={option} secondary compact selected={value === option} label={`${label}: ${option}${value === option ? " ✓" : ""}`} onPress={() => onChange(option)} />)}</View></View>;
+  return <View><Text style={styles.link}>{label}</Text><ResponsiveGrid minItemWidth={120} maxColumns={3}>{options.map(option =>
+    <Action key={option} secondary compact selected={value === option} label={`${label}: ${option}${value === option ? " ✓" : ""}`} onPress={() => onChange(option)} />)}</ResponsiveGrid></View>;
 }

@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
+import { Text } from "react-native";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
 import { useAuth } from "@/contexts/AuthContext";
@@ -14,16 +15,16 @@ export default function Home() {
     >
       <AppCard title="Discover accessible care">
         <Text style={styles.body}>Explore Yerevan on the map or visit the facilities directory preview.</Text>
-        <View style={styles.row}>
+        <ResponsiveGrid>
           <WorkspaceLink href="/(user)/map" label="Open map" />
           <WorkspaceLink href="/(user)/facilities" label="Browse facilities" />
-        </View>
+        </ResponsiveGrid>
       </AppCard>
       <AppCard title="Contribute to the community">
         <Text style={styles.body}>Share an accessibility observation from a facility page and track its review status in My Reports.</Text>
-        <View style={styles.row}>
+        <ResponsiveGrid>
           <WorkspaceLink href="/(user)/reports" label="Go to My Reports" />
-        </View>
+        </ResponsiveGrid>
       </AppCard>
     </AppScreen>
   );

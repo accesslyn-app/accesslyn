@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -21,10 +22,10 @@ function List({ history }: { history: boolean }) {
   return (
     <AppScreen admin title={history ? "Publication history" : "Publication queue"}
       description={history ? "Audit records of published and dismissed reports." : "Verified reports awaiting a separate publication decision."}>
-      <View style={styles.row}>
+      <ResponsiveGrid>
         <WorkspaceLink href="/(admin)/dashboard" label="Admin Overview" />
         <WorkspaceLink href={history ? "/publication-queue" : "/publication-history"} label={history ? "Publication queue" : "Publication history"} />
-      </View>
+      </ResponsiveGrid>
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading publication records" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry" onPress={retry} /></>}
       {result.kind === "success" && !items.length && <EmptyState title="No records on this page" description={history ? "Decisions will appear here." : "Verified reports awaiting publication will appear here."} />}
@@ -44,12 +45,12 @@ function List({ history }: { history: boolean }) {
           </>}
         </AppCard>
       ))}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Previous page" onPress={() => setOffset((value) => value - publicationPageSize)} />}
         {offset + publicationPageSize <= 10000 && items.length === publicationPageSize && (
           <Action secondary label="Next page" onPress={() => setOffset((value) => value + publicationPageSize)} />
         )}
-      </View>
+      </ResponsiveGrid>
     </AppScreen>
   );
 }

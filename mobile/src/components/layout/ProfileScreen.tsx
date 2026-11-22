@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import { ResponsiveGrid } from "./ResponsiveGrid";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBackendRequest } from "@/hooks/useBackendRequest";
@@ -97,11 +98,11 @@ function ProfileDetails({ account, refresh }: { account: AccountProfile; refresh
       </View>
       {saved.contribution_count === null && <Action secondary label="Retry contribution count" onPress={refresh} />}
       <Text style={s.help}>Your profile details are not displayed on public facility pages. Your photo uses private storage. Photos are cropped to a square and stored without location metadata.</Text>
-      <View style={s.actions}>
+      <ResponsiveGrid>
         <Action secondary label={saved.has_avatar ? "Change profile photo" : "Add profile photo"} busy={busy === "photo"} disabled={!!busy || editing} onPress={() => void choosePhoto()} />
         {saved.has_avatar && !confirmRemove && <Action secondary label="Remove profile photo" disabled={!!busy || editing} onPress={() => setConfirmRemove(true)} />}
         {!editing && <Action label="Edit profile" disabled={!!busy} onPress={() => { setNotice(undefined); setEditing(true); }} />}
-      </View>
+      </ResponsiveGrid>
       <Text style={s.help}>JPEG, PNG, or WebP · Up to 2 MB</Text>
       {confirmRemove && <View style={s.editor}>
         <Text style={styles.body}>Remove your photo and use your initials instead?</Text>
@@ -116,11 +117,11 @@ function ProfileDetails({ account, refresh }: { account: AccountProfile; refresh
         <TextInput accessibilityLabel="Short bio" value={bio} onChangeText={setBio} maxLength={280} multiline numberOfLines={4} editable={!busy}
           placeholder="A little about you and what accessibility means to you" style={[styles.control, s.bio]} />
         <Text style={s.help}>{bio.length}/280 characters</Text>
-        <View style={s.actions}>
+        <ResponsiveGrid>
           <Action label="Save profile" busy={busy === "save"} disabled={!!busy || !nameValid}
             onPress={() => void perform("save", (signal) => saveAccountProfile(name, bio, saved.updated_at, signal))} />
           <Action secondary label="Cancel editing" disabled={!!busy} onPress={() => { setName(saved.full_name ?? ""); setBio(saved.bio); setEditing(false); setNotice(undefined); }} />
-        </View>
+        </ResponsiveGrid>
       </View>}
       {notice && <Notice text={notice.text} error={notice.error} />}
       {notice?.error && <Action secondary label="Reload saved profile" disabled={!!busy} onPress={refresh} />}

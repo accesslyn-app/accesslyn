@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, TextInput } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -78,14 +79,14 @@ function Decision({ preview, reload }: { preview: Preview; reload: (message: str
       {!!message && <Notice error text={message} />}
       {decision ? <>
         <Text style={styles.body}>{decision === "publish" ? "Publish the selected fields to the facility page?" : "Dismiss this candidate from publication?"}</Text>
-        <View style={styles.row}>
+        <ResponsiveGrid>
           <Action label={decision === "publish" ? "Confirm publication" : "Confirm dismissal"} busy={busy} onPress={() => void submit()} />
           {!busy && <Action secondary label="Cancel" onPress={() => setDecision(undefined)} />}
-        </View>
-      </> : <View style={styles.row}>
+        </ResponsiveGrid>
+      </> : <ResponsiveGrid>
         <Action label="Publish selected fields" onPress={() => confirm("publish")} />
         <Action secondary label="Dismiss candidate" onPress={() => confirm("dismiss")} />
-      </View>}
+      </ResponsiveGrid>}
     </AppCard>
   );
 }
@@ -97,7 +98,7 @@ function PreviewPage({ id }: { id: string }) {
   const preview = result.kind === "success" ? result.data : null;
   return (
     <AppScreen admin title="Publication preview" description="Compare the current facility information with the verified report.">
-      <View style={styles.row}><WorkspaceLink href="/publication-queue" label="Back to publication queue" /></View>
+      <ResponsiveGrid><WorkspaceLink href="/publication-queue" label="Back to publication queue" /></ResponsiveGrid>
       {!!message && <Notice text={message} />}
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading publication preview" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry preview" onPress={retry} /></>}

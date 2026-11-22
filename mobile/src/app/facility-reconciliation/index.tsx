@@ -1,5 +1,6 @@
+import { StatGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, Field, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -41,13 +42,10 @@ export default function ReconciliationQueue() {
     <AppCard title="Case metrics">
       {metrics.result.kind === "loading" && <ActivityIndicator />}
       {metrics.result.kind === "error" && <Notice error text={metrics.result.message} />}
-      {metrics.result.kind === "success" && <View style={styles.row}>
-        {Object.entries(metrics.result.data.by_status).map(([label, count]) =>
-          <Text key={label} style={styles.body}>{label.replaceAll("_", " ")} · {count}</Text>)}
-        {Object.entries(metrics.result.data.by_priority).map(([label, count]) =>
-          <Text key={label} style={styles.body}>{label} · {count}</Text>)}
+      {metrics.result.kind === "success" && <>
+        <StatGrid items={[...Object.entries(metrics.result.data.by_status), ...Object.entries(metrics.result.data.by_priority)].map(([label, count]) => [label.replaceAll("_", " "), count] as const)} />
         {!Object.keys(metrics.result.data.by_status).length && <Text style={styles.body}>No cases recorded.</Text>}
-      </View>}
+      </>}
       <Action secondary label="Refresh metrics" onPress={metrics.retry} />
     </AppCard>
     <AppCard title="Filter cases">
