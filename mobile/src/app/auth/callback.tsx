@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import * as Linking from "expo-linking";
 import { router, useLocalSearchParams } from "expo-router";
-import { Platform } from "react-native";
 import { useAuth } from "@/contexts/AuthContext";
 import { completeEmailLink, parseEmailLink, type EmailLink, type LinkResult } from "@/services/authCallbackService";
 import { AuthFrame, Notice, TextLink, LoadingScreen, Action } from "@/components/auth/AuthUI";
@@ -18,8 +17,7 @@ export default function AuthCallback() {
     void completeEmailLink(link).then(value => {
       if (!active) return;
       setResult(value);
-      if (Platform.OS === "web" && typeof window !== "undefined")
-        window.history.replaceState(window.history.state, "", "/auth/callback");
+      router.setParams({ "#": undefined, code: undefined, token_hash: undefined, type: undefined, next: undefined, error: undefined, error_code: undefined, error_description: undefined, access_token: undefined, refresh_token: undefined });
     });
     return () => { active = false; };
   }, [link]);
