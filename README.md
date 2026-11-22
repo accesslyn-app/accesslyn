@@ -1,5 +1,7 @@
 # Accesslyn
 
+[Open the public app](https://accesslyn.vercel.app)
+
 ### Crowdsourced accessibility mapping for medical facilities in Yerevan
 
 Accesslyn helps people find medical facilities and understand the accessibility
@@ -18,8 +20,9 @@ the initial architecture to an integrated university demonstration candidate.
 We developed the application, database, review workflows, validation tools, and
 technical documentation as one coordinated project.
 
-The application implementation and exam package are complete. Deployment and
-final owner acceptance form the remaining delivery milestones.
+The application implementation and exam package are complete. The public web
+app and API are deployed on Vercel Hobby. Final owner acceptance remains part
+of the delivery handoff.
 
 ## What Accesslyn provides
 
@@ -117,7 +120,10 @@ accesslyn/
 
 ## Public hosting
 
-The free hosting target is Vercel Hobby: one project for the Expo website and
+The public app is live at **https://accesslyn.vercel.app**. Its API is hosted at
+**https://accesslyn-api.vercel.app**.
+
+Both projects use Vercel Hobby: one project for the Expo website and
 one for the Python API, with Supabase for authentication, data, and photographs.
 Verification jobs run on demand from the administrator's automation panel;
 a paid permanent worker is not required. Photos are limited to 4 MB to fit the

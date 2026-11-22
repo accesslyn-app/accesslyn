@@ -1,5 +1,18 @@
 # Free public hosting on Vercel
 
+## Live services
+
+- Website: https://accesslyn.vercel.app
+- API health: https://accesslyn-api.vercel.app/health
+- API project: https://vercel.com/accesslyn/accesslyn-api
+- Website project: https://vercel.com/accesslyn/accesslyn
+
+Both production projects were deployed from GitHub `main` on November 22, 2026,
+using Vercel Hobby. HTTPS, direct SPA routes, API health, unauthenticated
+access rejection, and exact-origin CORS were checked. Sign-in callbacks and
+authenticated acceptance should be verified whenever production settings change.
+
+
 Deploy two Vercel Hobby projects from `accesslyn-app/accesslyn`, branch `main`.
 Do not select a Pro trial or add paid compute. Supabase remains the existing
 backend datastore; no database migration is performed by deployment.
