@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai.evidence import MockEvidenceProvider
+from app.api.account_profile import router as account_profile_router
 from app.api.ai_analysis import router as ai_analysis_router
 from app.api.facilities import router as facilities_router
 from app.api.facility_management import router as facility_management_router
@@ -76,6 +77,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return Health()
 
     app.include_router(router)
+    app.include_router(account_profile_router)
     app.include_router(facilities_router)
     app.include_router(facility_management_router)
     app.include_router(facility_quality_router)

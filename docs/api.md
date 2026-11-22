@@ -208,3 +208,8 @@ Under `/api/v1/admin/demonstration-readiness`, GET `/preview` is read-only,
 POST `/reports` saves the current preview by input fingerprint, and GET
 `/reports` and `/reports/{id}` expose immutable report history. A stale
 input returns 409 and saved details indicate current staleness.
+
+## Day 31 account profiles
+
+See [profile improvements](day31-profile-improvements.md) for owner-only profile
+editing, private avatars, report counts, version conflicts, and membership dates.

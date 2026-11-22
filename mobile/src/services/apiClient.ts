@@ -59,7 +59,7 @@ export async function authenticatedRequest<T>(
     if (response.status === 404) {
       throw new ApiError("not_found", "This information could not be found.");
     }
-    if (response.status === 413) throw new ApiError("invalid", "Choose a photo of 4 MB or less.");
+    if (response.status === 413) throw new ApiError("invalid", path === "/api/v1/users/me/avatar" ? "Choose a profile photo of 2 MB or less." : "Choose a photo of 4 MB or less.");
     if (response.status === 415) throw new ApiError("invalid", "Choose a valid JPEG, PNG, or WebP photo.");
     if (response.status === 422) throw new ApiError("invalid", "Check the values you entered and try again.");
     if (response.status === 409) throw new ApiError("conflict", "This information changed or the action was already completed. Refresh and try again.");

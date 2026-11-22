@@ -43,6 +43,10 @@ jest.mock("@/services/moderationService", () => ({
 }));
 jest.mock("@/services/facilityService", () => ({ facilityPageSize: 25, loadFacilityPage: async () => [] }));
 jest.mock("@/services/mapService", () => ({ loadMapMarkers: async () => [] }));
+jest.mock("@/services/accountProfileService", () => ({
+  getAccountProfile: async () => ({ id: "test-profile", full_name: "Test Member", role: mockRole, bio: "", avatar_url: null, has_avatar: false,
+    created_at: "2026-11-01T12:00:00Z", updated_at: "2026-11-01T12:00:00Z", contribution_count: 0 }),
+}));
 jest.mock("@/services/backendService", () => ({
   getBackendProfile: async () => ({ full_name: "Test Member", role: mockRole }),
   getAdminStatus: async () => ({ authorized: true, role: "admin" }),
@@ -112,7 +116,7 @@ test.each([
   ["/dashboard", "Admin Overview"],
   ["/review-reports", "No reports on this page"],
   ["/manage-facilities", "Manage Facilities"],
-  ["/admin-profile", "Email: test@example.invalid"],
+  ["/admin-profile", "test@example.invalid"],
 ])("an administrator can open %s directly", async (path, visibleText) => {
   mockRole = "admin";
   const app = await renderRouter(routes, { initialUrl: path });
