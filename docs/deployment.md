@@ -87,3 +87,8 @@ access to `/map` and the authentication callback. Run FastAPI on a Python-capabl
 host over HTTPS, set the production API URL at web build time, and configure
 backend CORS and Supabase email redirects for the web domain. The final handoff
 should include the deployed URL and an acceptance check from a separate device.
+
+## Production hosting
+
+Use the [Render deployment guide](render-deployment.md) and root `render.yaml`
+to deploy from GitHub independently of this computer.
