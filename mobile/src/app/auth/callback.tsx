@@ -31,7 +31,7 @@ export default function AuthCallback() {
   </AuthFrame>;
   if (!result || result.kind === "complete") return <LoadingScreen />;
   if (result.kind === "signin") return <AuthFrame eyebrow="CONTINUE TO ACCESSLYN" title="Sign in to continue." subtitle="Your email link has been opened. Sign in to check your account status.">
-    <Notice text="If your email is already confirmed, you can sign in now. A link opened in another browser cannot automatically sign you in. If confirmation is still needed, request a new email from the sign-in screen." />
+    <Notice text="If your email is already confirmed, sign in normally. If confirmation is still needed, enter your account details at sign-in and we’ll send the next step automatically." />
     <Action label="Continue to Accesslyn" onPress={() => router.replace("/")} />
   </AuthFrame>;
   return <AuthFrame eyebrow="LET’S TRY THAT AGAIN" title="Request a fresh link." subtitle="This link could not start a secure session.">
