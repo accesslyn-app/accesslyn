@@ -175,7 +175,7 @@ export function Action({
     Animated.timing(scale,{toValue:value,duration:110,useNativeDriver:Platform.OS!=="web"}).start();
   };
   return (
-    <Animated.View style={{alignSelf:compact?"flex-start":"stretch",transform:[{scale}]}}>
+    <Animated.View style={{flexGrow:compact?0:1, width:compact?undefined:"100%", alignSelf:"stretch",transform:[{scale}]}}>
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -432,6 +432,7 @@ const s = StyleSheet.create({
   },
   revealText: { color: c.teal, fontSize: 12, fontWeight: "700" },
   action: {
+    flexGrow: 1,
     minHeight: 52,
     borderRadius: 16,
     backgroundColor: c.teal,
@@ -444,7 +445,7 @@ const s = StyleSheet.create({
     boxShadow: "0 3px 8px rgba(67,48,191,0.16)",
   },
   secondary: { backgroundColor: "#F2F0FF", borderColor: "#D8D3FB", borderWidth: 1, boxShadow: "none" },
-  compact: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, alignSelf: "flex-start" },
+  compact: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, alignSelf: "stretch" },
   compactText: {fontSize: 13, lineHeight: 19},
   selected: {backgroundColor: c.mint, borderColor:c.teal},
   actionHover: {borderColor:c.tealDark, boxShadow:"0 4px 12px rgba(67,48,191,0.16)"},

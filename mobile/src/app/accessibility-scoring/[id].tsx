@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Linking, Text, View } from "react-native";
@@ -143,10 +144,10 @@ function ScoringPage({ id }: { id: string }) {
         {result.data.history.map((record) => <Action secondary key={record.id}
           label={`${new Date(record.calculated_at).toLocaleString()} · ${scoreStatuses[record.result.status]}${record.stale ? " · Stale" : ""}`}
           onPress={() => { setSelected(record.id); setRevision((value) => value + 1); }} />)}
-        <View style={styles.row}>
+        <ResponsiveGrid>
           {offset > 0 && <Action secondary label="Newer scores" onPress={() => setOffset(offset - 20)} />}
           {result.data.history.length === 20 && offset < 10000 && <Action secondary label="Older scores" onPress={() => setOffset(offset + 20)} />}
-        </View>
+        </ResponsiveGrid>
       </AppCard>
     </>}
     {selected && <Snapshot id={selected} key={`${selected}-${revision}`} />}

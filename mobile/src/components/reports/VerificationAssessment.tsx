@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
@@ -109,11 +110,11 @@ export function VerificationAssessment({ reportId }: { reportId: string }) {
       {result.data.data.map((item) => <Action key={item.id} secondary
         label={`${assessmentLabels[item.outcome]} · ${new Date(item.created_at).toLocaleString()}${item.stale ? " · Stale" : ""}`}
         onPress={() => { setSelected(item.id); setRevision((value) => value + 1); }} />)}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Newer assessments" onPress={() => setOffset(offset - assessmentPageSize)} />}
         {result.data.data.length === assessmentPageSize &&
           <Action secondary label="Older assessments" onPress={() => setOffset(offset + assessmentPageSize)} />}
-      </View>
+      </ResponsiveGrid>
     </>}
     {selected && <AssessmentDetails id={selected} key={`${selected}-${revision}`} />}
   </AppCard>;

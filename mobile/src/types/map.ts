@@ -20,4 +20,6 @@ export type AccesslynMapProps = {
   onSelect: (id: string) => void;
   onViewport: (bounds: Bounds) => void;
   resetVersion: number;
+  initialViewport?: Bounds;
+  expanded?: boolean;
 };

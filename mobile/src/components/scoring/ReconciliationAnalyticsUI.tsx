@@ -1,3 +1,4 @@
+import { ResponsiveGrid, StatGrid } from "@/components/layout/ResponsiveGrid";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
 import { AppCard, appScreenStyles as styles } from "@/components/layout/AppScreen";
@@ -11,14 +12,11 @@ export function RatioText({ label, ratio }: { label: string; ratio: Ratio }) {
 }
 export function MetricSummary({ metrics }: { metrics: Metrics }) {
   return <AppCard title="Reconciliation performance">
-    <View style={styles.row}>
-      <Text style={styles.link}>Open · {metrics.open_cases}</Text>
-      <Text style={styles.link}>Awaiting review · {metrics.awaiting_review}</Text>
-      <Text style={styles.link}>Approved, unapplied · {metrics.approved_unapplied}</Text>
-      <Text style={styles.link}>Awaiting verification · {metrics.awaiting_verification}</Text>
-      <Text style={styles.link}>Verified · {metrics.verified_cases}</Text>
-      <Text style={styles.link}>Closed distinct · {metrics.closed_distinct}</Text>
-    </View>
+    <StatGrid items={[
+      ["Open", metrics.open_cases], ["Awaiting review", metrics.awaiting_review],
+      ["Approved, unapplied", metrics.approved_unapplied], ["Awaiting verification", metrics.awaiting_verification],
+      ["Verified", metrics.verified_cases], ["Closed distinct", metrics.closed_distinct],
+    ]} />
     <Text style={styles.body}>{metrics.eligible_cases} eligible cases · {metrics.proposal_count} proposals · {metrics.rejected_proposals} rejected proposals</Text>
     <RatioText label="Completion" ratio={metrics.completion_rate} />
     <RatioText label="Rework" ratio={metrics.rework_rate} />
@@ -54,8 +52,8 @@ export function LoadState({ result, retry }: {
 export function PageControls({ offset, next, onChange }: {
   offset: number; next: boolean; onChange: (offset: number) => void;
 }) {
-  return <View style={styles.row}>
+  return <ResponsiveGrid>
     {offset > 0 && <Action secondary compact label="Previous page" onPress={() => onChange(offset - 20)} />}
     {next && offset < 10000 && <Action secondary compact label="Next page" onPress={() => onChange(offset + 20)} />}
-  </View>;
+  </ResponsiveGrid>;
 }

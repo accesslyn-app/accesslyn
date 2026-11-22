@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
@@ -20,7 +21,7 @@ export function FeedbackForm({id, revision, refresh}: {id:string;revision:number
     <Choice label="Calculation" value={input.correctness} options={["correct","incorrect","uncertain"]} onChange={correctness=>setInput({...input,correctness})}/>
     <Choice label="Explanation" value={input.explanation_quality} options={["clear","needs_improvement","unclear"]} onChange={explanation_quality=>setInput({...input,explanation_quality})}/>
     <Choice label="Coverage" value={input.coverage_assessment} options={["appropriate","inappropriate","uncertain"]} onChange={coverage_assessment=>setInput({...input,coverage_assessment})}/>
-    <Text style={styles.link}>Issue codes (optional)</Text><View style={styles.row}>{issueCodes.map(code=><Action secondary key={code} label={`${code}${input.issue_codes.includes(code)?" ✓":""}`} onPress={()=>setInput({...input,issue_codes:input.issue_codes.includes(code)?input.issue_codes.filter(c=>c!==code):[...input.issue_codes,code]})}/>)}</View>
+    <Text style={styles.link}>Issue codes (optional)</Text><ResponsiveGrid>{issueCodes.map(code=><Action secondary key={code} label={`${code}${input.issue_codes.includes(code)?" ✓":""}`} onPress={()=>setInput({...input,issue_codes:input.issue_codes.includes(code)?input.issue_codes.filter(c=>c!==code):[...input.issue_codes,code]})}/>)}</ResponsiveGrid>
     <Field label="Review comment" value={input.comment} onChangeText={comment=>setInput({...input,comment})} maxLength={2000} multiline/>
     {commentRequired && !input.comment.trim() ? <Notice text="Add a comment for an incorrect judgment or OTHER issue."/> : <Action label="Submit review feedback" busy={action.busy} onPress={()=>void action.run(signal=>submitFeedback(id,input,signal))}/>}
     <Text style={styles.body}>Use reviewed evidence only. Do not include private photos, credentials or personal medical information.</Text>

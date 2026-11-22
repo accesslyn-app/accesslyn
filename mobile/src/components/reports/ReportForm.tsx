@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { randomUUID } from "expo-crypto";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
@@ -117,25 +118,25 @@ export function ReportForm({ id }: { id: string }) {
     <>
       <AppCard title="Your observation">
         <Text style={styles.body}>Choose a feature</Text>
-        <View style={styles.row}>
+        <ResponsiveGrid minItemWidth={120} maxColumns={3}>
           {(Object.keys(featureLabels) as FeatureType[]).map((type) => (
             <Pressable key={type} accessibilityRole="button" accessibilityState={{ selected: feature === type, disabled: locked }}
-              disabled={locked} style={[styles.control, feature === type && { backgroundColor: palette.mint }]}
+              disabled={locked} style={[styles.control, { minHeight: 52, paddingVertical: 12, alignItems: "center", flexGrow: 1 }, feature === type && { backgroundColor: palette.mint }]}
               onPress={() => { setFeature(type); setValues({}); }}>
               <Text style={styles.link}>{featureLabels[type]}</Text>
             </Pressable>
           ))}
-        </View>
+        </ResponsiveGrid>
         <Text style={styles.body}>Did you observe this feature?</Text>
-        <View style={styles.row}>
+        <ResponsiveGrid minItemWidth={120} maxColumns={3}>
           {availabilityOptions.map(({ label, value }) => (
             <Pressable key={label} accessibilityRole="button" accessibilityState={{ selected: availability === value, disabled: locked }}
-              disabled={locked} style={[styles.control, availability === value && { backgroundColor: palette.mint }]}
+              disabled={locked} style={[styles.control, { minHeight: 52, paddingVertical: 12, alignItems: "center", flexGrow: 1 }, availability === value && { backgroundColor: palette.mint }]}
               onPress={() => setAvailability(value)}>
               <Text style={styles.link}>{label}</Text>
             </Pressable>
           ))}
-        </View>
+        </ResponsiveGrid>
         <Text style={styles.body}>Describe what you observed</Text>
         <TextInput accessibilityLabel="Observation" editable={!locked} multiline maxLength={2000} value={observation} onChangeText={setObservation}
           placeholder="Describe the feature or obstacle" placeholderTextColor={palette.muted}

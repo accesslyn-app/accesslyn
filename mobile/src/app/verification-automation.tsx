@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
@@ -77,10 +78,10 @@ function JobDetails({ id, onSelect, canRecover }: { id: string; onSelect: (id: s
         {event.details.reason && <Text style={styles.body}>{event.details.reason}</Text>}
         {event.details.replacement_id && <Action secondary label="Open replacement job" onPress={() => onSelect(event.details.replacement_id!)} />}
       </View>)}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Newer execution events" onPress={() => setOffset(offset - 20)} />}
         {events.data.data.length === 20 && <Action secondary label="Older execution events" onPress={() => setOffset(offset + 20)} />}
-      </View>
+      </ResponsiveGrid>
     </>}
   </AppCard>;
 }
@@ -160,11 +161,11 @@ function Automation() {
         <Text style={styles.body}>Success rate over 24 hours: {result.data.metrics.terminal_success_rate === null ? "No terminal jobs" : `${result.data.metrics.terminal_success_rate}%`}</Text>
         {result.data.summary.enqueue_configured ? <>
           <Text style={styles.body}>Candidate batch {batchOffset / 25 + 1} · Up to 25 reports</Text>
-          <View style={styles.row}>
+          <ResponsiveGrid>
             <Action secondary label="Enqueue advisory batch" busy={busy} onPress={() => void enqueue()} />
             {batchOffset > 0 && <Action secondary label="Previous candidate batch" busy={busy} onPress={() => setBatchOffset(batchOffset - 25)} />}
             {batchOffset < 10000 && <Action secondary label="Next candidate batch" busy={busy} onPress={() => setBatchOffset(batchOffset + 25)} />}
-          </View>
+          </ResponsiveGrid>
         </> : <Text style={styles.body}>Batch enqueue requires server configuration.</Text>}
       </>}
     </AppCard>
@@ -173,10 +174,10 @@ function Automation() {
       {result.data.jobs.map((job) => <Action secondary key={job.id}
         label={`${stateLabels[job.status]} · ${job.report_id.slice(0, 8)} · ${new Date(job.created_at).toLocaleString()}`}
         onPress={() => { setSelected(job.id); setRevision((value) => value + 1); }} />)}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Newer jobs" onPress={() => setOffset(offset - 20)} />}
         {result.data.jobs.length === 20 && offset < 10000 && <Action secondary label="Older jobs" onPress={() => setOffset(offset + 20)} />}
-      </View>
+      </ResponsiveGrid>
     </AppCard>}
     {selected && <JobDetails id={selected} key={`${selected}-${revision}`}
       canRecover={result.kind === "success" && result.data.summary.enqueue_configured}

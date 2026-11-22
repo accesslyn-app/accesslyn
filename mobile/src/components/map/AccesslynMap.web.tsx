@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { divIcon } from "leaflet";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -22,8 +22,10 @@ const selectedPin = pin(palette.teal);
 
 function Viewport({ resetVersion, onViewport }: { resetVersion: number; onViewport: (bounds: Bounds) => void }) {
   const map = useMap();
+  const previousReset = useRef(resetVersion);
   useEffect(() => {
-    if (resetVersion > 0) map.setView(center, yerevanZoom);
+    if (resetVersion !== previousReset.current) map.setView(center, yerevanZoom);
+    previousReset.current = resetVersion;
   }, [map, resetVersion]);
 
   useEffect(() => {
@@ -51,16 +53,18 @@ function Viewport({ resetVersion, onViewport }: { resetVersion: number; onViewpo
   return null;
 }
 
-export function AccesslynMap({ markers, selectedId, onSelect, onViewport, resetVersion }: AccesslynMapProps) {
+export function AccesslynMap({ markers, selectedId, onSelect, onViewport, resetVersion, initialViewport, expanded = false }: AccesslynMapProps) {
   const [tileFailure, setTileFailure] = useState(false);
   const [tileAttempt, setTileAttempt] = useState(0);
 
   return (
-    <div style={{ position: "absolute", inset: 0 }} aria-label="Map of Yerevan" role="region">
+    <div className="accesslyn-map" style={{ position: "absolute", inset: 0 }} aria-label="Map of Yerevan" role="region">
+      <style>{`.accesslyn-map .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font-size: 24px; } .accesslyn-map .leaflet-control-zoom a:focus-visible { outline: 3px solid #5942E9; outline-offset: 2px; }`}</style>
       <MapContainer
         center={center}
         zoom={yerevanZoom}
-        scrollWheelZoom={false}
+        bounds={initialViewport ? [[initialViewport.min_lat, initialViewport.min_lon], [initialViewport.max_lat, initialViewport.max_lon]] : undefined}
+        scrollWheelZoom={expanded}
         style={{ width: "100%", height: "100%", background: palette.mint, isolation: "isolate" }}
       >
         <Viewport resetVersion={resetVersion} onViewport={onViewport} />

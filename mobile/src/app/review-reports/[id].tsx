@@ -1,6 +1,7 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Text, TextInput } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -62,12 +63,12 @@ function Review({ id }: { id: string }) {
 
   return (
     <AppScreen admin title="Report review" description="Review the private evidence and record a decision.">
-      <View style={styles.row}>
+      <ResponsiveGrid>
         <Action secondary label="Back to queue" onPress={() => {
           if (router.canGoBack()) router.back();
           else router.replace("/(admin)/review-reports");
         }} />
-      </View>
+      </ResponsiveGrid>
       {message && <Notice text={message.text} error={message.error} />}
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading report" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry report" onPress={retry} /></>}
@@ -93,14 +94,14 @@ function Review({ id }: { id: string }) {
               style={[styles.control, styles.body, { minHeight: 95, paddingVertical: 12, textAlignVertical: "top" }]} />
             {decision ? <>
               <Text style={styles.body}>{decision === "approve" ? "Approve" : "Reject"} this report? This decision is final.</Text>
-              <View style={styles.row}>
+              <ResponsiveGrid>
                 <Action label={decision === "approve" ? "Confirm approval" : "Confirm rejection"} busy={busy} onPress={() => void decide()} />
                 {!busy && <Action secondary label="Cancel decision" onPress={() => setDecision(undefined)} />}
-              </View>
-            </> : <View style={styles.row}>
+              </ResponsiveGrid>
+            </> : <ResponsiveGrid>
               <Action label="Approve" onPress={() => confirm("approve")} />
               <Action secondary label="Reject" onPress={() => confirm("reject")} />
-            </View>}
+            </ResponsiveGrid>}
           </AppCard>
         ) : (
           <AppCard title="Review history">

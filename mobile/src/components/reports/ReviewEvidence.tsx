@@ -1,3 +1,4 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Action, Notice } from "@/components/auth/AuthUI";
@@ -106,10 +107,10 @@ export function ReviewEvidence({ id }: { id: string }) {
                 </View>)}
               </View>;
             })}
-            <View style={styles.row}>
+            <ResponsiveGrid>
               {offset > 0 && <Action secondary label="Newer analyses" onPress={() => setOffset(offset - 20)} />}
               {page.data.length === 20 && <Action secondary label="Older analyses" onPress={() => setOffset(offset + 20)} />}
-            </View>
+            </ResponsiveGrid>
           </>}
         </AppCard>
       )}

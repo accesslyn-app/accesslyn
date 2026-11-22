@@ -1,5 +1,6 @@
+import { ResponsiveGrid } from "@/components/layout/ResponsiveGrid";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Text } from "react-native";
 import { Action, LoadingScreen, Notice } from "@/components/auth/AuthUI";
 import { AppCard, AppScreen, EmptyState, appScreenStyles as styles } from "@/components/layout/AppScreen";
 import { WorkspaceLink } from "@/components/layout/WorkspaceLinks";
@@ -14,7 +15,7 @@ function FacilityPicker() {
   const facilities = result.kind === "success" ? result.data : [];
   return (
     <AppScreen admin title="Ontology evaluations" description="Choose a facility to inspect its published accessibility measurements.">
-      <View style={styles.row}><WorkspaceLink href="/(admin)/dashboard" label="Admin Overview" /></View>
+      <ResponsiveGrid><WorkspaceLink href="/(admin)/dashboard" label="Admin Overview" /></ResponsiveGrid>
       {result.kind === "loading" && <ActivityIndicator accessibilityLabel="Loading facilities" />}
       {result.kind === "error" && <><Notice error text={result.message} /><Action secondary label="Retry facilities" onPress={retry} /></>}
       {result.kind === "success" && !facilities.length && <EmptyState title="No facilities on this page" description="Published facilities appear here when available." />}
@@ -24,12 +25,12 @@ function FacilityPicker() {
           <WorkspaceLink href={{ pathname: "/ontology-evaluations/[id]", params: { id: facility.id } }} label={`Inspect ${facility.name}`} />
         </AppCard>
       ))}
-      <View style={styles.row}>
+      <ResponsiveGrid>
         {offset > 0 && <Action secondary label="Previous page" onPress={() => setOffset((value) => value - facilityPageSize)} />}
         {offset + facilityPageSize <= 10000 && facilities.length === facilityPageSize && (
           <Action secondary label="Next page" onPress={() => setOffset((value) => value + facilityPageSize)} />
         )}
-      </View>
+      </ResponsiveGrid>
     </AppScreen>
   );
 }
