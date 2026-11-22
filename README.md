@@ -115,6 +115,14 @@ accesslyn/
 └── docs/         Architecture, protocols, acceptance, and demonstration guides
 ```
 
+## Public hosting
+
+The app is prepared for a GitHub-based Render deployment with a static website,
+an always-on API, and a separate verification worker. Public availability is
+pending hosting-account setup and deployment. Follow the
+[Render deployment guide](docs/render-deployment.md) for costs, environment
+settings, authentication redirects, and final verification.
+
 ## Local setup
 
 Use Python 3.14, Node.js 22, and npm. The isolated database rehearsal uses
