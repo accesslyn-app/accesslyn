@@ -9,8 +9,22 @@
 
 Both production projects were deployed from GitHub `main` on November 22, 2026,
 using Vercel Hobby. HTTPS, direct SPA routes, API health, unauthenticated
-access rejection, and exact-origin CORS were checked. Sign-in callbacks and
-authenticated acceptance should be verified whenever production settings change.
+access rejection, and exact-origin CORS were checked.
+
+Production sign-in was then checked in the public website. The administrator
+dashboard loaded five facility records; the map loaded its markers, the facility
+directory listed all five locations, and My Reports correctly showed an empty
+list. The on-demand runner connected through its scoped database login, recorded
+a fresh heartbeat, and returned "No queued job is ready to process." No report
+was created or published for this check, and processing a non-empty queue was
+not exercised.
+
+Supabase's Site URL is `https://accesslyn.vercel.app`. Its exact welcome,
+recovery, and plain `/auth/callback` production redirects were saved and verified
+after reload; the four existing mobile and localhost redirects remain. New
+confirmation and recovery email delivery was not exercised during this smoke
+check. Repeat those email flows with an authorized account whenever SMTP or
+production redirect settings change.
 
 
 Deploy two Vercel Hobby projects from `accesslyn-app/accesslyn`, branch `main`.
