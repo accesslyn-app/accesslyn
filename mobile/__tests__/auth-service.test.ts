@@ -1,11 +1,14 @@
 import { beforeEach, expect, jest, test } from '@jest/globals';
-import { register, requestPasswordReset, signIn, updatePassword } from '@/services/authService';
+import { register, requestPasswordReset, signIn, updatePassword, changePassword, changeEmail, resendConfirmation, signOut } from '@/services/authService';
 
 type Result = { error: unknown; data: { session: object | null } };
 const mockAuth = {
   signUp: jest.fn<(...args: unknown[]) => Promise<Result>>(),
   signInWithPassword: jest.fn<(...args: unknown[]) => Promise<Result>>(),
   resetPasswordForEmail: jest.fn<(...args: unknown[]) => Promise<Result>>(),
+  getUser: jest.fn<(...args: unknown[]) => Promise<any>>(),
+  resend: jest.fn<(...args: unknown[]) => Promise<Result>>(),
+  signOut: jest.fn<(...args: unknown[]) => Promise<Result>>(),
   updateUser: jest.fn<(...args: unknown[]) => Promise<Result>>(),
 };
 jest.mock('@/lib/supabase', () => ({ getSupabase: () => ({ auth: mockAuth }) }));
@@ -54,4 +57,25 @@ test('signup email throttling gives an actionable non-enumerating response', asy
 test('recovery email throttling explains why another request cannot be sent', async () => {
   mockAuth.resetPasswordForEmail.mockResolvedValue({ error: { status: 429 }, data: { session: null } });
   await expect(requestPasswordReset('member@example.invalid')).rejects.toThrow('Too many email requests. Please wait');
+});
+
+
+test('changing a password verifies the current password before any update', async () => {
+  mockAuth.getUser.mockResolvedValue({ error: null, data: { user: { email: 'member@example.invalid' } } });
+  mockAuth.signInWithPassword.mockResolvedValueOnce({ error: new Error('Wrong password'), data: { session: null } });
+  await expect(changePassword('wrong', 'new-secret')).rejects.toThrow('Your current password could not be verified');
+  expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  await changePassword('correct', 'new-secret');
+  expect(mockAuth.signInWithPassword).toHaveBeenLastCalledWith({ email: 'member@example.invalid', password: 'correct' });
+  expect(mockAuth.updateUser).toHaveBeenCalledWith({ current_password: 'correct', password: 'new-secret' });
+});
+test('email updates use confirmation redirects and never directly mark an address verified', async () => {
+  await changeEmail(' new@example.invalid ');
+  expect(mockAuth.updateUser).toHaveBeenCalledWith({ email: 'new@example.invalid' }, { emailRedirectTo: 'accesslyn://auth/callback?next=welcome' });
+});
+test('resend avoids exposing whether an account exists and logout only affects this device', async () => {
+  await resendConfirmation(' member@example.invalid ');
+  expect(mockAuth.resend).toHaveBeenCalledWith({ type: 'signup', email: 'member@example.invalid', options: { emailRedirectTo: 'accesslyn://auth/callback?next=welcome' } });
+  await signOut();
+  expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
 });

@@ -146,7 +146,8 @@ export function ProfileScreen({ admin = false }: { admin?: boolean }) {
     <AppCard title="Account and workspace">
       <Text style={s.label}>Email address</Text>
       <Text style={styles.body}>{session?.user.email || "Email unavailable"}</Text>
-      <Text style={s.help}>Your email and account role cannot be changed from this profile editor.</Text>
+      <Text style={s.help}>Manage your sign-in details in Account settings. Your account role is managed by an administrator.</Text>
+      <WorkspaceLink href="/account-settings" label="Account settings" />
       <WorkspaceLink href="/(user)/reports" label="Go to My Reports" />
       {profile?.role === "admin" && <WorkspaceLink href={admin ? "/(user)/home" : "/(admin)/dashboard"} label={admin ? "Open community workspace" : "Open admin workspace"} />}
       <Action secondary label="Sign out" busy={busy} onPress={() => void leave()} />

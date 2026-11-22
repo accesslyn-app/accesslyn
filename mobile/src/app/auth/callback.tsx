@@ -1,87 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import * as Linking from "expo-linking";
 import { router, useLocalSearchParams } from "expo-router";
 import { Platform } from "react-native";
 import { useAuth } from "@/contexts/AuthContext";
-import { getSupabase } from "@/lib/supabase";
-import {
-  AuthFrame,
-  Notice,
-  TextLink,
-  LoadingScreen,
-  Action,
-} from "@/components/auth/AuthUI";
+import { completeEmailLink, parseEmailLink, type EmailLink, type LinkResult } from "@/services/authCallbackService";
+import { AuthFrame, Notice, TextLink, LoadingScreen, Action } from "@/components/auth/AuthUI";
 
 export default function AuthCallback() {
-  const params = useLocalSearchParams<{
-    code?: string;
-    next?: string;
-    error?: string;
-  }>();
+  const params = useLocalSearchParams<EmailLink>();
   const url = Linking.useLinkingURL();
   const { profile, loading, error: profileError, retry } = useAuth();
-  const [destination, setDestination] = useState<
-    "/" | "/update-password" | null
-  >(null);
-  const [exchangeError, setExchangeError] = useState("");
-  const handled = useRef(false);
-  const incoming = url ? new URL(url) : null;
-  const code = params.code || incoming?.searchParams.get("code");
-  const recovery =
-    (params.next || incoming?.searchParams.get("next")) === "recovery";
-  const linkError =
-    params.error || incoming?.searchParams.get("error")
-      ? "This link is invalid or has expired. Please request a new one."
-      : !code && url && !destination
-        ? "No confirmation code was found. Request a new link on this device."
-        : "";
-
+  const [result, setResult] = useState<LinkResult>();
+  // Freeze the incoming payload before removing sensitive values from the URL.
+  const [link] = useState(() => parseEmailLink(url, params));
   useEffect(() => {
-    if (destination && profile && !loading) router.replace(destination);
-  }, [destination, profile, loading]);
+    let active = true;
+    void completeEmailLink(link).then(value => {
+      if (!active) return;
+      setResult(value);
+      if (Platform.OS === "web" && typeof window !== "undefined")
+        window.history.replaceState(window.history.state, "", "/auth/callback");
+    });
+    return () => { active = false; };
+  }, [link]);
   useEffect(() => {
-    if (handled.current || !code || linkError) return;
-    handled.current = true;
-    async function complete() {
-      try {
-        const { error } = await getSupabase().auth.exchangeCodeForSession(
-          code!,
-        );
-        if (error) throw error;
-        setDestination(recovery ? "/update-password" : "/");
-        if (Platform.OS === "web" && typeof window !== "undefined")
-          window.history.replaceState({}, "", "/auth/callback");
-      } catch {
-        setExchangeError(
-          "This link is invalid or expired, or was opened on a different device. Request a new link here.",
-        );
-      }
-    }
-    void complete();
-  }, [code, linkError, recovery]);
+    if (result?.kind === "complete" && profile && !loading)
+      router.replace(result.recovery ? "/update-password" : "/");
+  }, [result, profile, loading]);
 
-  if (profileError)
-    return (
-      <AuthFrame
-        eyebrow="LET’S RECONNECT"
-        title="We couldn’t load your profile."
-        subtitle="Your email link was processed. Please retry your connection."
-      >
-        <Notice text={profileError} error />
-        <Action label="Try again" onPress={retry} />
-        <TextLink href="/">Back to Accesslyn</TextLink>
-      </AuthFrame>
-    );
-  const error = exchangeError || linkError;
-  if (!error) return <LoadingScreen />;
-  return (
-    <AuthFrame
-      eyebrow="LET’S TRY THAT AGAIN"
-      title="We couldn’t open this link."
-      subtitle="Confirmation and reset links are time limited."
-    >
-      <Notice text={error} error />
-      <TextLink href="/">Back to Accesslyn</TextLink>
-    </AuthFrame>
-  );
+  if (result?.kind === "complete" && profileError) return <AuthFrame eyebrow="LET’S RECONNECT" title="We couldn’t load your profile." subtitle="Please retry your connection to continue.">
+    <Notice text={profileError} error /><Action label="Try again" onPress={retry} /><TextLink href="/">Back to Accesslyn</TextLink>
+  </AuthFrame>;
+  if (!result || result.kind === "complete") return <LoadingScreen />;
+  if (result.kind === "signin") return <AuthFrame eyebrow="CONTINUE TO ACCESSLYN" title="Sign in to continue." subtitle="Your email link has been opened. Sign in to check your account status.">
+    <Notice text="If your email is already confirmed, you can sign in now. A link opened in another browser cannot automatically sign you in. If confirmation is still needed, request a new email from the sign-in screen." />
+    <Action label="Continue to Accesslyn" onPress={() => router.replace("/")} />
+  </AuthFrame>;
+  return <AuthFrame eyebrow="LET’S TRY THAT AGAIN" title="Request a fresh link." subtitle="This link could not start a secure session.">
+    <Notice text="The link may have expired, already been used, or been opened in another browser. Request a new confirmation or password reset email and open its latest link where you made the request." error />
+    <TextLink href="/">Back to Accesslyn</TextLink>
+  </AuthFrame>;
 }

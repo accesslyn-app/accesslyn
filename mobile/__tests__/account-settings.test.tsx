@@ -1,0 +1,48 @@
+import { beforeEach, expect, jest, test } from "@jest/globals";
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import AccountSettings from "@/app/account-settings";
+import { changeEmail, changePassword, requestPasswordReset, signOut } from "@/services/authService";
+jest.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ session: { user: { email: "member@example.invalid" } }, profile: { role: "user" } }) }));
+jest.mock("@/components/layout/WorkspaceLinks", () => ({ WorkspaceLink: () => null }));
+jest.mock("@/services/authService", () => ({ changeEmail: jest.fn(), changePassword: jest.fn(), requestPasswordReset: jest.fn(), signOut: jest.fn() }));
+beforeEach(() => { jest.clearAllMocks(); jest.mocked(changePassword).mockResolvedValue(undefined); jest.mocked(changeEmail).mockResolvedValue(undefined); });
+test("validates password confirmation and clears credentials after saving", async () => {
+  await render(<AccountSettings />);
+  await fireEvent.press(screen.getByRole("button", { name: "Update password" }));
+  expect(changePassword).not.toHaveBeenCalled();
+  await fireEvent.changeText(screen.getByLabelText("Current password"), "old-secret");
+  await fireEvent.changeText(screen.getByLabelText("New password"), "new-secret");
+  await fireEvent.changeText(screen.getByLabelText("Confirm new password"), "mismatch");
+  await fireEvent.press(screen.getByRole("button", { name: "Update password" }));
+  await screen.findByText("Your passwords do not match.");
+  expect(changePassword).not.toHaveBeenCalled();
+  await fireEvent.changeText(screen.getByLabelText("Confirm new password"), "new-secret");
+  await fireEvent.press(screen.getByRole("button", { name: "Update password" }));
+  await screen.findByText(/Password updated/);
+  expect(changePassword).toHaveBeenCalledWith("old-secret", "new-secret");
+  expect(screen.getByLabelText("Current password").props.value).toBe("");
+});
+test("email change requires review and cancellation sends nothing", async () => {
+  await render(<AccountSettings />);
+  await fireEvent.changeText(screen.getByLabelText("New email address"), "member@example.invalid");
+  await fireEvent.press(screen.getByRole("button", { name: "Review email change" }));
+  expect(screen.queryByRole("button", { name: "Confirm email change" })).toBeNull();
+  await fireEvent.changeText(screen.getByLabelText("New email address"), "new@example.invalid");
+  await fireEvent.press(screen.getByRole("button", { name: "Review email change" }));
+  await fireEvent.press(screen.getByRole("button", { name: "Cancel email change" }));
+  expect(changeEmail).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByRole("button", { name: "Review email change" }));
+  await fireEvent.press(screen.getByRole("button", { name: "Confirm email change" }));
+  await screen.findByText(/Email change requested/);
+  expect(changeEmail).toHaveBeenCalledWith("new@example.invalid");
+  expect(screen.getByText(/Current email: member/)).toBeTruthy();
+});
+test("reset targets the signed-in address and errors remain actionable", async () => {
+  jest.mocked(requestPasswordReset).mockRejectedValue(new Error("Too many email requests. Please wait."));
+  await render(<AccountSettings />);
+  await fireEvent.press(screen.getByRole("button", { name: "Send password reset email" }));
+  await screen.findByText("Too many email requests. Please wait.");
+  expect(requestPasswordReset).toHaveBeenCalledWith("member@example.invalid");
+  await fireEvent.press(screen.getByRole("button", { name: "Sign out of this device" }));
+  expect(signOut).toHaveBeenCalledTimes(1);
+});
