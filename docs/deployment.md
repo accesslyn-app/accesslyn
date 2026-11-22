@@ -1,5 +1,42 @@
 # Local web and Android setup
 
+## Managed local preview (recommended)
+
+From the repository root, create `backend/.venv` and install
+`backend/requirements.txt` as described in the backend README, and run `npm ci`
+in `mobile`. Keep your existing private `.env` files in place. Then run:
+
+```bash
+python3 scripts/local-preview.py start
+python3 scripts/local-preview.py status
+```
+
+Open `http://localhost:8108`. The supervisor runs FastAPI on port 8026 and Expo
+on port 8108, supplies matching CORS origins and the current LAN API address,
+restarts stopped processes, and restarts both services when the LAN IP changes.
+After a two-minute startup grace period, three consecutive failed health checks
+also restart the affected process. Logs and status are in ignored
+`.local-preview/`; private environment files are never copied into source control.
+
+On a Linux desktop, enable automatic startup at sign-in with:
+
+```bash
+python3 scripts/local-preview.py install-autostart
+```
+
+Stop both services with `python3 scripts/local-preview.py stop`. To disable
+startup, remove `~/.config/autostart/accesslyn-preview.desktop`. In environments
+that clean up detached child processes, keep `python3 scripts/local-preview.py run`
+running in a terminal instead of `start`. Do not start a second Expo process on
+8108. The status command includes the current LAN preview URL for a phone on the
+same network. Reload the browser or Expo Go after a network change.
+
+The local preview requires the computer to remain awake and connected. Public
+availability while this computer is off requires deployment of both the web app
+and API. This supervisor does not publish the app or configure production hosting.
+
+## Manual startup
+
 1. Start FastAPI using the [backend instructions](../backend/README.md).
 2. Add `EXPO_PUBLIC_API_URL` to your ignored `mobile/.env`. Retain the two
    existing Supabase settings.

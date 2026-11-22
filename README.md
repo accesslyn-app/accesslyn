@@ -128,7 +128,20 @@ cd mobile
 npm ci
 ```
 
-Start the backend from `backend/`.
+For a managed preview that restarts both services, run from the repository root:
+
+```bash
+python3 scripts/local-preview.py start
+python3 scripts/local-preview.py status
+```
+
+Open `http://localhost:8108`. On a Linux desktop, run
+`python3 scripts/local-preview.py install-autostart` to start it at sign-in.
+See [local preview management](docs/deployment.md#managed-local-preview-recommended)
+for logs, stop controls, phone access, and the foreground alternative for
+restricted terminals. The computer must remain awake until production deployment.
+
+For manual startup, start the backend from `backend/`.
 
 ```bash
 .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
