@@ -13,12 +13,13 @@ The project brings together geospatial discovery, secure reporting, accessibilit
 knowledge engineering, advisory analysis, and human review in a shared web and
 Android application.
 
-## A collaborative 30-day project
+## A collaborative project: 30-day foundation and continued improvements
 
 Our team organized Accesslyn around a 30-day development cycle, progressing from
 the initial architecture to an integrated university demonstration candidate.
 We developed the application, database, review workflows, validation tools, and
-technical documentation as one coordinated project.
+technical documentation as one coordinated project. Improvements after the initial
+cycle continue with sequential day numbers; the first improvement day is Day 31.
 
 The application implementation and exam package are complete. The public web
 app and API are deployed on Vercel Hobby. Final owner acceptance remains part
@@ -89,6 +90,7 @@ of the delivery handoff.
 | 28 | Demonstration hardening | Improved validation and conflict guidance, prepared the university presentation guide, recorded owner walkthroughs, and assessed future deployment requirements. |
 | 29 | Exam candidate packaging | Produced clean setup tooling, versioned fixtures, diagrams, an exam script, backup evidence, and a package with SHA-256 integrity checks. |
 | 30 | Final design and delivery preparation | Unified the application around a responsive blue-and-violet design, consistent cards, navigation, accessible controls, and a professional project handoff. Deployment and final acceptance follow. |
+| 31 | Profile improvements | Added optional private profile photos with initials fallback, editable names and short bios, real report contribution counts, membership dates, and responsive community/admin profile panels. Added owner-only storage rules, upload validation, conflict handling, and profile tests. |
 
 ## Architecture and review model
 

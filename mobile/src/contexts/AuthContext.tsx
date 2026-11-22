@@ -18,7 +18,7 @@ type Snapshot = {
   loading: boolean;
   error: string | null;
 };
-type AuthState = Snapshot & { retry: () => void };
+type AuthState = Snapshot & { retry: () => void; refreshProfile: () => Promise<void> };
 const AuthContext = createContext<AuthState | undefined>(undefined);
 
 export function AuthProvider({ children }: PropsWithChildren) {
@@ -39,6 +39,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
     }));
     setAttempt((value) => value + 1);
   }, []);
+
+  const refreshProfile = useCallback(async () => {
+    const current = state.session;
+    if (!current) return;
+    const updated = await loadProfile(current.user.id);
+    setState((previous) => previous.session?.user.id === current.user.id && previous.session.access_token === current.access_token
+      ? { ...previous, profile: updated } : previous);
+  }, [state.session]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -122,7 +130,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, [attempt]);
 
   return (
-    <AuthContext.Provider value={{ ...state, retry }}>
+    <AuthContext.Provider value={{ ...state, retry, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

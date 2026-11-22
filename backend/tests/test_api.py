@@ -905,3 +905,10 @@ def test_on_demand_worker_uses_private_configuration_and_sanitizes_errors(api):
         failed = client.post(path, headers=headers)
         assert failed.status_code == 503
         assert "private-scoped-dsn" not in failed.text
+
+
+def test_profile_editor_requires_authentication(api):
+    client, _, _, _ = api
+    assert client.get('/api/v1/users/me/account').status_code == 401
+    assert client.put('/api/v1/users/me/avatar', content=b'not-a-photo').status_code == 401
+    assert client.post('/api/v1/users/me/avatar/remove').status_code == 401

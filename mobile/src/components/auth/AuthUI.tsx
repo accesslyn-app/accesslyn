@@ -153,6 +153,7 @@ export function Action({
   label,
   onPress,
   busy = false,
+  disabled = false,
   secondary = false,
   compact = false,
   selected = false,
@@ -160,6 +161,7 @@ export function Action({
   label: string;
   onPress: () => void;
   busy?: boolean;
+  disabled?: boolean;
   secondary?: boolean;
   compact?: boolean;
   selected?: boolean;
@@ -177,8 +179,8 @@ export function Action({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: busy, busy, ...(compact ? {selected} : {}) }}
-      disabled={busy}
+      accessibilityState={{ disabled: busy || disabled, busy, ...(compact ? {selected} : {}) }}
+      disabled={busy || disabled}
       onPress={onPress}
       onPressIn={()=>animate(0.985)}
       onPressOut={()=>animate(1)}
@@ -186,9 +188,9 @@ export function Action({
       onBlur={()=>setFocused(false)}
       style={({ hovered }) => [
         s.action, secondary && s.secondary, compact && s.compact,
-        selected && s.selected, hovered && !busy && s.actionHover,
+        selected && s.selected, hovered && !busy && !disabled && s.actionHover,
         focused && s.focusRing,
-        { opacity: busy ? 0.65 : 1 },
+        { opacity: busy || disabled ? 0.65 : 1 },
       ]}
     >
       {busy ? (
