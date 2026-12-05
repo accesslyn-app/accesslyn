@@ -174,6 +174,8 @@ the repository also contains the Expo Android application.
 
 ## Teamwork
 
+The project team consists of **Arman Nazaryan** and **Mariam Tonoyan**.
+
 Accesslyn is a collaborative Computer Science university project. Our team
 jointly developed its requirements, application, backend, database, knowledge
 model, review processes, tests, and documentation. The daily milestones describe
