@@ -13,22 +13,23 @@ The project brings together geospatial discovery, secure reporting, accessibilit
 knowledge engineering, advisory analysis, and human review in a shared web and
 Android application.
 
-## A collaborative project: 30-day foundation and continued improvements
+## Built together over 30 days
 
-Our team organized Accesslyn around a 30-day development cycle, progressing from
-the initial architecture to an integrated university demonstration candidate.
-We developed the application, database, review workflows, validation tools, and
-technical documentation as one coordinated project. Improvements after the initial
-cycle continue with sequential day numbers; the first improvement day is Day 31.
+Accesslyn began as a collaborative, 30-day Computer Science university project.
+Our team developed the application, API, database, accessibility knowledge model,
+review workflows, tests, and technical documentation together. The timeline below
+summarizes the original 30-day development cycle; current capabilities also
+include subsequent product improvements.
 
-The application implementation and exam package are complete. The public web
-app and API are deployed on Vercel Hobby. Final owner acceptance remains part
-of the delivery handoff.
+**The web app is publicly deployed.** Open
+[Accesslyn](https://accesslyn.vercel.app) in your browser to explore the application.
 
 ## What Accesslyn provides
 
-- **Facility discovery** through a map, directory, location filters, and detailed
-  medical facility profiles.
+- **Facility discovery** through an interactive map with a full-screen view,
+  directory, location filters, and detailed medical facility profiles.
+- **Personal accounts** with secure sign-in, email confirmation, password
+  recovery, account settings, editable profiles, and optional private avatars.
 - **Community reporting** with structured accessibility observations, private
   photographs, validation, and submission history.
 - **Administrator review** with moderation, controlled publication, audit trails,
@@ -56,7 +57,7 @@ of the delivery handoff.
 | Verification | Pytest, Jest, React Native Testing Library, isolated SQL fixtures |
 | Quality checks | Ruff, TypeScript, Expo lint, web and Android exports |
 
-## Day-by-day development
+## The 30-day development timeline
 
 | Day | Focus | Team accomplishments |
 | --- | --- | --- |
@@ -82,16 +83,14 @@ of the delivery handoff.
 | 20 | Scoring quality review | Built review batches, assignments, feedback revisions, quality metrics, and frozen evidence manifests. |
 | 21 | Remediation | Added cases linked to finalized reviews, assigned ownership, resolution evidence, independent validation, and lifecycle metrics. |
 | 22 | Analytics and readiness | Added remediation aging, escalation acknowledgments, and immutable internal readiness assessments. |
-| 23 | Facility management and integration | Connected audited facility creation and editing, public-change confirmation, version protection, and retry handling. Completed the original integration checklist through a later catch-up covering consistency and consolidated readiness. |
+| 23 | Facility management and integration | Connected audited facility creation and editing, public-change confirmation, version protection, retry handling, consistency checks, and consolidated readiness. |
 | 24 | Facility data quality | Added explainable quality findings, duplicate comparison, reviewed decisions, and version-aware re-evaluation. |
 | 25 | Controlled reconciliation | Built evidence-backed correction proposals, independent review, confirmed application through the facility RPC, and verification history. |
 | 26 | Reconciliation analytics | Added throughput metrics, case aging, advisory escalation, post-correction consistency checks, and demonstration readiness reports. |
 | 27 | Demonstration rehearsal | Created reproducible synthetic rehearsals, measured local performance, tested failure recovery and concurrency, and documented acceptance gaps. |
-| 28 | Demonstration hardening | Improved validation and conflict guidance, prepared the university presentation guide, recorded owner walkthroughs, and assessed future deployment requirements. |
+| 28 | Demonstration hardening | Improved validation and conflict guidance, prepared the university presentation guide and owner walkthrough checklist, and assessed hosting requirements. |
 | 29 | Exam candidate packaging | Produced clean setup tooling, versioned fixtures, diagrams, an exam script, backup evidence, and a package with SHA-256 integrity checks. |
-| 30 | Final design and delivery preparation | Unified the application around a responsive blue-and-violet design, consistent cards, navigation, accessible controls, and a professional project handoff. Deployment and final acceptance follow. |
-| 31 | Profile improvements | Added optional private profile photos with initials fallback, editable names and short bios, real report contribution counts, membership dates, and responsive community/admin profile panels. Added owner-only storage rules, upload validation, conflict handling, and profile tests. |
-| 32 | Account settings | Added a shared account settings panel with current-password verification, password changes, reset emails, reviewed email-change requests and confirmation guidance, device sign-out, and clear success/error states. Added service, screen, and protected-navigation tests. |
+| 30 | Final design and project handoff | Unified the application around a responsive blue-and-violet design, consistent cards, navigation, accessible controls, and a professional project handoff. |
 
 ## Architecture and review model
 
@@ -121,80 +120,43 @@ accesslyn/
 └── docs/         Architecture, protocols, acceptance, and demonstration guides
 ```
 
-## Public hosting
+## Public access and hosting
 
-The public app is live at **https://accesslyn.vercel.app**. Its API is hosted at
-**https://accesslyn-api.vercel.app**.
+| Service | Public address |
+| --- | --- |
+| Web application | [accesslyn.vercel.app](https://accesslyn.vercel.app) |
+| API health check | [accesslyn-api.vercel.app/health](https://accesslyn-api.vercel.app/health) |
 
-Both projects use Vercel Hobby: one project for the Expo website and
-one for the Python API, with Supabase for authentication, data, and photographs.
-Verification jobs run on demand from the administrator's automation panel;
-a paid permanent worker is not required. Photos are limited to 4 MB to fit the
-free function upload limit. Availability is subject to the providers' free quotas.
+The Expo website and Python API are deployed as separate Vercel projects.
+Supabase provides authentication, PostgreSQL/PostGIS data, and private image
+storage. The hosted website runs independently of the development computer.
 
-Follow the [Vercel deployment guide](docs/vercel-deployment.md) for environment
-settings, authentication redirects, and final verification. The optional
-[Render guide](docs/render-deployment.md) describes a paid continuous-worker setup.
+Community members can create an account, confirm their email, browse facilities,
+and submit accessibility observations. Administrator tools require an authorized
+administrator account. Verification jobs run on demand from the automation panel.
 
-## Local setup
+Production configuration and authentication redirects are described in the
+[Vercel deployment guide](docs/vercel-deployment.md). Server credentials stay in
+private hosting environment settings and are excluded from the repository and
+public client builds. Availability and capacity depend on the hosting providers'
+service limits.
 
-Use Python 3.14, Node.js 22, and npm. The isolated database rehearsal uses
-PostgreSQL 18 and PostGIS 3.6. Configure the backend and app from their
-`.env.example` files using an authorized Supabase environment.
+## Validation and scope
 
-```bash
-python3 -m venv backend/.venv
-backend/.venv/bin/python -m pip install -r backend/requirements-dev.txt
-cd mobile
-npm ci
-```
+The project includes backend and application tests, TypeScript and lint checks,
+web and Android build validation, and isolated database security rehearsals.
+Test coverage includes authentication, role-based access, private evidence,
+moderation, publication, scoring, reconciliation, and failure recovery.
 
-For a managed preview that restarts both services, run from the repository root:
+The archived Day 29 exam package records its original test results, synthetic
+fixtures, performance rehearsals, and integrity checks. Historical release
+candidate evidence is available in the
+[candidate manifest](docs/exam/EXAM_RELEASE_CANDIDATE_MANIFEST.md).
 
-```bash
-python3 scripts/local-preview.py start
-python3 scripts/local-preview.py status
-```
-
-Open `http://localhost:8108`. On a Linux desktop, run
-`python3 scripts/local-preview.py install-autostart` to start it at sign-in.
-See [local preview management](docs/deployment.md#managed-local-preview-recommended)
-for logs, stop controls, phone access, and the foreground alternative for
-restricted terminals. The computer must remain awake until production deployment.
-
-For manual startup, start the backend from `backend/`.
-
-```bash
-.venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
-
-Start Expo from `mobile/`.
-
-```bash
-npm start -- --port 8082
-```
-
-Use the computer's LAN address for the API when testing on a physical phone.
-Configure the backend CORS origins and Supabase Auth redirects for the
-demonstration environment. Keep private environment files and server credentials
-outside Git and client builds.
-
-The setup guide includes environment variables, clean installation, startup
-checks, troubleshooting, and fixture reset instructions. [Exam setup and reproducibility](docs/exam/EXAM_SETUP_AND_REPRODUCIBILITY.md)
-
-## Verification and current status
-
-The Day 29 evidence records **355 passing backend tests and 91 passing app tests**.
-Two fresh source copies completed independent installations and passed the
-suites on the same Ubuntu toolchain. Web and Android exports, repeated isolated
-database rehearsals, concurrency checks, and archive integrity verification
-also passed.
-
-All 15 owner walkthroughs remain pending. Signed-in web and physical Android
-acceptance, live workflow screenshots, and final delivery confirmation are
-tracked in the acceptance records. The backup presentation covers recorded
-automated evidence. Final internal acceptance remains blocked by those owner
-gates, and public deployment remains deferred. [Candidate decision](docs/acceptance/DAY29_RELEASE_CANDIDATE_DECISION.md)
+Facility accessibility information is based on reviewed observations. Advisory
+analysis and internal demonstration scores support human review and do not
+replace an on-site accessibility assessment. The web release is publicly hosted;
+the repository also contains the Expo Android application.
 
 ## Project documentation
 
@@ -207,7 +169,8 @@ gates, and public deployment remains deferred. [Candidate decision](docs/accepta
 | [Fixture inventory](docs/exam/EXAM_FIXTURE_MANIFEST.json) | Synthetic examples and repeatable reset sources |
 | [Candidate manifest](docs/exam/EXAM_RELEASE_CANDIDATE_MANIFEST.md) | Version, evidence, integrity, and acceptance status |
 | [Owner walkthrough register](docs/acceptance/DAY28_OWNER_WALKTHROUGH_ACCEPTANCE.md) | Workflow testing and explicit acceptance decisions |
-| [Deployment assessment](docs/deployment/DEPLOYMENT_READINESS_ASSESSMENT.md) | Hosting, configuration, security, backup, and rollback requirements |
+| [Production deployment](docs/vercel-deployment.md) | Vercel hosting, environment settings, authentication redirects, and verification |
+| [Developer and exam setup](docs/exam/EXAM_SETUP_AND_REPRODUCIBILITY.md) | Optional development setup and reproducible demonstration checks |
 
 ## Teamwork
 
